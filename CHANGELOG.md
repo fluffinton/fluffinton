@@ -2,6 +2,12 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.7.2 — 2026-10-13 · A quieter click
+
+### Changed
+- **The paw only pounces on toys:** the yarn balls, the hero cat and the Suites drag strip (`data-cursor="play"`).
+- **Every other click is subtle:** one faint ring of laser light spreads from the dot and fades in 0.55s, and the halo flickers.
+
 ## 1.7.1 — 2026-10-13 · Real contact details
 
 ### Changed

@@ -148,7 +148,8 @@ The cursor is the red dot a cat would chase.
 - **Dot:** 10px, a white-hot centre burning out to Laser Red, in a tight glow. It's the native cursor image (drawn once on a canvas at 1× and 2×, set with `image-set()`), so the OS moves it with the pointer and it never waits for the page to render. A 56px soft halo follows it on the page.
 - **Streak:** fast moves leave a tapered red streak that fades within 0.12s.
 - **Speckle:** a 44px grain of red and pink specks around the dot, redrawn ~14×/s. It's the shimmer real laser light has on a matte surface, and it echoes the film grain.
-- **Pounce (every press):** the Persian's white paw drops onto the dot. It comes in big and lands hard (0.17s), squashes on impact, settles with knead, then lifts away (purr). The dot stays on top of the paw the whole time, like a real laser, and the halo flares (pounce).
+- **Press:** an ordinary press sends one faint 40px ring of laser light out from the dot (0.55s) and the halo flickers. That's all.
+- **Pounce (pressing a toy, `data-cursor="play"`):** the Persian's white paw drops onto the dot. It comes in big and lands hard (0.17s), squashes on impact, settles with knead, then lifts away (purr). The dot stays on top of the paw the whole time, like a real laser, and the halo flares (pounce).
 - **Hunt mode (hero cat):** while the dot moves within 380px of the cat's eyes, its slit pupils open wide and round (0.35s silk). They narrow again (1.1s purr) when the dot stops for 1.4s or moves away. At night the cat is asleep and ignores it.
 
 States (`data-cursor` on any element):

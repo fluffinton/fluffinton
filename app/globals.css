@@ -387,7 +387,15 @@ html.cursor-hidden .cursor-root { opacity: 0; }
   transition: opacity 0.25s var(--ease-silk), scale 0.6s var(--ease-pounce);
 }
 .laser[data-mode="play"] .laser-tag { opacity: 1; scale: 1; }
-/* The paw that lands on the dot when you press. GSAP drives it; it starts hidden. */
+/* An ordinary press: one faint ring of laser light spreading from the dot. GSAP drives it. */
+.laser-ripple {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--color-laser-red) 75%, transparent);
+  visibility: hidden;
+}
+/* The paw that lands on the dot when you press a toy. GSAP drives it; it starts hidden. */
 .laser-paw {
   visibility: hidden;
   filter: drop-shadow(0 10px 12px rgb(15 34 54 / 0.2));

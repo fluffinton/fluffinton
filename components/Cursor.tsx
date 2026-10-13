@@ -78,6 +78,7 @@ export default function Cursor() {
   const trail = useRef<HTMLCanvasElement>(null)
   const label = useRef<HTMLSpanElement>(null)
   const paw = useRef<HTMLDivElement>(null)
+  const ripple = useRef<HTMLDivElement>(null)
 
   useGSAP(
     () => {
@@ -89,6 +90,7 @@ export default function Cursor() {
         const haloEl = halo.current!
         const labelEl = label.current!
         const pawEl = paw.current!
+        const rippleEl = ripple.current!
         const trailEl = trail.current!
         const tctx = trailEl.getContext('2d')
         const sctx = speckle.current!.getContext('2d')
@@ -101,7 +103,7 @@ export default function Cursor() {
         const setY = gsap.quickSetter(laserEl, 'y', 'px')
         setX(-200)
         setY(-200)
-        gsap.set(pawEl, { xPercent: -50, yPercent: -50, autoAlpha: 0 })
+        gsap.set([pawEl, rippleEl], { xPercent: -50, yPercent: -50, autoAlpha: 0 })
 
         /* ---- Streak: a tapered ribbon through the last ~0.12s of pointer positions ---- */
         let vw = 0
@@ -240,12 +242,23 @@ export default function Cursor() {
           pts.length = 0 // no streak across the screen when the pointer comes back somewhere else
         }
 
-        /* ---- The pounce: a paw lands on the dot, and the dot ends up on top of it ---- */
+        /*
+         * Presses. On the toys (data-cursor="play": yarn, the cat, the suites strip) a paw pounces on the dot,
+         * and the dot ends up on top of it. Everywhere else the press is quiet: one faint ring of light.
+         */
         let swat: gsap.core.Timeline | undefined
         const onDown = (e: PointerEvent) => {
           if (e.pointerType === 'touch' || e.button !== 0) return
           const { clientX: x, clientY: y } = e
           swat?.kill()
+          const playful = (e.target as Element | null)?.closest('[data-cursor="play"]')
+          if (!playful) {
+            swat = gsap
+              .timeline()
+              .fromTo(rippleEl, { x, y, scale: 0.3, autoAlpha: 0.9 }, { scale: 1, autoAlpha: 0, duration: 0.55, ease: 'power2.out' })
+              .fromTo(haloEl, { scale: 1.2 }, { scale: 1, duration: 0.45, ease: 'silk' }, 0)
+            return
+          }
           swat = gsap
             .timeline()
             // The paw comes down toward the page: big at first, then it lands hard…
@@ -289,6 +302,7 @@ export default function Cursor() {
   return (
     <div ref={root} aria-hidden="true" className="cursor-root pointer-events-none fixed inset-0 z-[100]">
       <canvas ref={trail} className="absolute inset-0 size-full" />
+      <div ref={ripple} className="laser-ripple fixed left-0 top-0" />
       <div ref={paw} className="laser-paw fixed left-0 top-0 w-14">
         <Paw />
       </div>
