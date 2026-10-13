@@ -2,6 +2,60 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.6.1 — 2026-10-13 · The laser dot keeps up with the hand
+
+### Fixed
+- **Cursor latency.** The dot was a page element, so it could only move when the page drew a frame.
+  - Over the hero, the page drops to about 30 fps while the pointer moves (measured on an Intel Retina Mac). The main cost is the headline's weight swell, which re-lays-out and re-rasterises the 212px letters every frame.
+  - At that rate the dot trailed the hand by 2–4 frames. The old cursor hid this behind its 0.12s smoothing.
+- **The dot is now the native cursor image.** It's a PNG drawn once at 1× and 2× and set with `image-set()`, so the OS moves it with the pointer whatever the page is doing. The halo, speckle and streak still follow on the page.
+
+### Changed
+- On links, buttons and toys, the pulse moved from the dot to the halo, which now breathes from 1.45× to 1.8×.
+- On press, the halo flares instead of the dot popping.
+
+### Not changed
+- The headline swell is still the main per-frame cost on the hero, so on slower machines the glow can trail the dot slightly there.
+
+### Verified
+- Frame rate while moving over the hero, in headless Chrome with GPU on:
+
+  | Case | fps |
+  |---|---|
+  | Everything on | 24–33 |
+  | Headline swell off | 46–50 |
+  | Swell and cursor off | 58–60 |
+
+  Dot field, grain and blob made no measurable difference.
+- The computed `cursor` on the body, links and buttons is the dot image, and no DOM dot is left.
+- No console errors. `tsc --noEmit` and `next build` pass.
+
+## 1.6.0 — 2026-10-13 · Laser-pointer cursor
+
+### Changed
+- **The cursor is now a laser dot a cat would chase.** It replaces the ink dot and trailing ring.
+  - A 10px dot, white-hot in the middle and Laser Red at the edge, with a soft halo. It sits exactly on the pointer with no lag.
+  - Fast moves leave a red streak that fades in 0.12s.
+  - Laser speckle shimmers around the dot (~14×/s).
+- **Cursor states, in laser terms:**
+  - Links and magnetic buttons: the halo swells and the dot pulses.
+  - The headline: the light spreads wide and faint.
+  - "Bat!" / "Pet" / "Drag": the dot pulses and a Sky tag appears beside it, ringed in the page colour so it reads on the Sky yarn ball.
+  - Magnetic buttons still pull toward the pointer and spring back.
+- The old `text` lens (white disc + `difference`) is gone.
+
+### Added
+- **The pounce.** Every press brings the white Persian's paw down on the dot: it lands hard, squashes, settles and lifts away. Like a real laser, the dot stays on top of the paw.
+- **Hunt mode.** While the dot moves near the hero cat, its slit pupils open wide and round. They narrow again when the dot goes still for 1.4s or moves away. At night the cat stays asleep.
+- New colour **Laser Red `#FF2D46`** (`--color-laser-red`), cursor only. It leans crimson rather than orange, so the page stays cool. It's the one colour that shows on every surface in the palette, Sky fills included.
+
+### Docs
+- DESIGN_SYSTEM v1.6: Laser Red added to the colours and pairing rules; the Cursor section rewritten (dot, streak, speckle, pounce, hunt mode and the states table).
+
+### Verified
+- `tsc --noEmit` and `next build` pass.
+- Driven in headless Chrome at 1440×900 in Day and Night. Checked: dot at rest, the fast-flick streak, the headline, "Bat!" on the yarn ball, the Book a stay button, the paw mid-landing, the dark footer. Pupils dilate (rx 3.2 → 5.6) near the cat and return to 3.2 after the dot stays still. No console errors.
+
 ## 1.5.1 — 2026-10-13 · Care team trail hands off to Visit
 
 ### Changed

@@ -31,6 +31,9 @@ const PARALLAX = 0.4
 const BASE_WEIGHT = 340
 const SWELL_WEIGHT = 340 // added at the cursor → 680
 
+/** How close (px from the cat's eyes) the laser dot has to come before the cat starts hunting it. */
+const HUNT_RADIUS = 380
+
 /**
  * Manual character split (SSR-safe, no layout shift). Each char reads its weight from
  * --w so the cursor can "fluff up" letters without touching the SOFT/WONK axes.
@@ -147,6 +150,22 @@ export default function Hero() {
           const eyeX = pupils.current ? gsap.quickTo(pupils.current, 'x', { duration: 0.4, ease: 'silk' }) : null
           const eyeY = pupils.current ? gsap.quickTo(pupils.current, 'y', { duration: 0.4, ease: 'silk' }) : null
 
+          // Hunt mode: while the laser dot moves near the cat, its slit pupils open wide and round.
+          // They narrow again once the dot goes still or wanders off.
+          const slits = gsap.utils.toArray<SVGEllipseElement>(pupils.current?.querySelectorAll('ellipse') ?? [])
+          let hunting = false
+          const setHunt = (on: boolean) => {
+            if (on === hunting) return
+            hunting = on
+            gsap.to(slits, {
+              attr: on ? { rx: 5.6, ry: 7.2 } : { rx: 3.2, ry: 6.6 },
+              duration: on ? 0.35 : 1.1,
+              ease: on ? 'silk' : 'purr',
+              overwrite: true,
+            })
+          }
+          const calm = gsap.delayedCall(1.4, () => setHunt(false)).pause()
+
           const onMove = (e: PointerEvent) => {
             const nx = (e.clientX / innerWidth) * 2 - 1
             const ny = (e.clientY / innerHeight) * 2 - 1
@@ -179,6 +198,12 @@ export default function Hero() {
               const k = Math.min(1, d / 260)
               eyeX((dx / d) * 2.8 * k)
               eyeY((dy / d) * 2.2 * k)
+              if (d < HUNT_RADIUS) {
+                setHunt(true)
+                calm.restart(true)
+              } else {
+                setHunt(false)
+              }
             }
           }
 
@@ -191,6 +216,8 @@ export default function Hero() {
             weights.forEach((w) => w(BASE_WEIGHT))
             eyeX?.(0)
             eyeY?.(0)
+            calm.pause()
+            setHunt(false)
           }
 
           window.addEventListener('pointermove', onMove, { passive: true })

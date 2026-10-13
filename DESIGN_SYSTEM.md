@@ -1,4 +1,4 @@
-# Fluffinton Design System — v1.5
+# Fluffinton Design System — v1.6
 
 Luxury cat boarding. Playful, sophisticated, soft to the touch.
 Live, interactive spec: [Fluffinton — Phase 1 canvas](https://claude.ai/artifact/PaCSK2fFJoT7icShVnTZtg) (boards 01–04 + hero prototype).
@@ -23,6 +23,7 @@ Reference studied: catskills-showcase.pages.dev. Its condensed serif with italic
 | Midnight Ink | `#0F2236` | `ink-900` | Type and line art by day |
 | Night | `#0B1520` | `ink-950` | Page ground at night |
 | Persian Gold | `#F2B33D` | `persian-gold` | **Illustration only** — the cat's right eye. The one warm note; never UI |
+| Laser Red | `#FF2D46` | `laser-red` | **Cursor only** — the laser dot. Leans crimson (no orange). It shows up on every surface in the palette, Sky fills included, and it's the colour a cat chases. Never UI |
 
 ### Ramps
 - **Sky** 50 `#F0F8FF` · 100 `#DDF0FE` · 200 `#BCE2FC` · 300 `#8FCFFA` · **400 `#5CB9F7`** · 500 `#2F9DE8` · 600 `#1F83CC` · **700 `#1A6AA6`** · 800 `#17507C` · 900 `#123A59`
@@ -55,7 +56,8 @@ Tailwind utilities: `bg-canvas`, `bg-canvas-alt`, `bg-surface`, `text-ink`, `tex
 - ❌ White on Sky (2.16:1) — fails at every size.
 - ✅ Sky Deep for links on White (5.74:1; 5.33:1 on Mist); Sky 300 at night (10.92:1).
 - ❌ Sky as text on White (2.16:1) — decorative use only (yarn, sparkles, tints).
-- ❌ No warm neutrals (cream, beige, sand). Persian Gold appears only in the cat's eye.
+- ❌ No warm neutrals (cream, beige, sand). Persian Gold appears only in the cat's eye, Laser Red only in the cursor.
+- ✅ Laser Red as a graphic on White (3.67:1), Mist (3.41:1) and Night (5.00:1) — clears the 3:1 bar for non-text graphics. Never text.
 
 All ratios are WCAG 2.x relative-luminance values, computed, not estimated.
 
@@ -140,16 +142,26 @@ Registered once in `lib/gsap.ts`; mirrored as `--ease-*` in CSS (Tailwind `ease-
 - **Radii** — pills 999px · cards 28px · floating panels 28px · panels 36px · media 20px · inputs 16px.
 - **Touch targets** — ≥ 44px everywhere.
 
-### Cursor states (`data-cursor` on any element)
+### Cursor: the laser pointer (`components/Cursor.tsx`)
+The cursor is the red dot a cat would chase.
+
+- **Dot:** 10px, a white-hot centre burning out to Laser Red, in a tight glow. It's the native cursor image (drawn once on a canvas at 1× and 2×, set with `image-set()`), so the OS moves it with the pointer and it never waits for the page to render. A 56px soft halo follows it on the page.
+- **Streak:** fast moves leave a tapered red streak that fades within 0.12s.
+- **Speckle:** a 44px grain of red and pink specks around the dot, redrawn ~14×/s. It's the shimmer real laser light has on a matte surface, and it echoes the film grain.
+- **Pounce (every press):** the Persian's white paw drops onto the dot. It comes in big and lands hard (0.17s), squashes on impact, settles with knead, then lifts away (purr). The dot stays on top of the paw the whole time, like a real laser, and the halo flares (pounce).
+- **Hunt mode (hero cat):** while the dot moves within 380px of the cat's eyes, its slit pupils open wide and round (0.35s silk). They narrow again (1.1s purr) when the dot stops for 1.4s or moves away. At night the cat is asleep and ignores it.
+
+States (`data-cursor` on any element):
+
 | Value | Look |
 |---|---|
-| *(none)* | 8px ink dot + 38px trailing ring |
-| `link` | 60px Sky Deep ring |
-| `magnet` (+ `data-magnetic`) | Ring hugs the element; element pulls ≤18px toward the pointer, springs back with knead |
-| `text` | 136px white disc, `mix-blend-mode: difference` — a lens that inverts the headline |
-| `play` (+ `data-cursor-label`) | 86px Sky disc with a label ("Bat!", "Pet") |
+| *(none)* | The dot, halo and speckle |
+| `link` | Halo swells to 1.45× and breathes to 1.8× (0.9s drift) |
+| `magnet` (+ `data-magnetic`) | Same as `link`; the element pulls ≤18px toward the pointer and springs back with knead |
+| `text` | Halo spreads to 2.8× at 60% strength: the light spills across the headline and the letters stay readable |
+| `play` (+ `data-cursor-label`) | Halo breathes + a Sky tag beside the dot ("Bat!", "Pet", "Drag"), with a page-coloured ring so it reads on Sky things. It pops in with pounce |
 
-Disabled on touch / coarse pointers and with reduced motion.
+Disabled on touch / coarse pointers and with reduced motion: the native cursor comes back and the cat doesn't hunt.
 
 ---
 

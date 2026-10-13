@@ -27,6 +27,8 @@
 
   /* Illustration only — the Persian's right eye. Never UI. */
   --color-persian-gold: #f2b33d;
+  /* Cursor only — the laser dot. A crimson-leaning red (no orange), so it sits beside Sky without warming the page. */
+  --color-laser-red: #ff2d46;
 
   --color-sky-50: #f0f8ff;
   --color-sky-100: #ddf0fe;
@@ -323,28 +325,73 @@ html.theme-fade *::after {
   mix-blend-mode: normal;
 }
 
-/* ---------- Custom cursor (components/Cursor.tsx) ---------- */
-.cursor-root { display: none; }
+/* ---------- Laser-pointer cursor (components/Cursor.tsx) ---------- */
+.cursor-root { display: none; transition: opacity 0.35s var(--ease-silk); }
 html.has-cursor .cursor-root { display: block; }
+/* The dot itself is the native cursor image (set as --laser-cursor by Cursor.tsx), so it never lags the pointer. */
 html.has-cursor,
-html.has-cursor * { cursor: none !important; }
+html.has-cursor * { cursor: var(--laser-cursor, auto) !important; }
 html.cursor-hidden .cursor-root { opacity: 0; }
-.cursor-root { transition: opacity 0.35s var(--ease-silk); }
-.cursor-ring {
-  transition: background-color 0.4s var(--ease-silk), border-color 0.4s var(--ease-silk);
+
+/* Soft light spilling around the dot. */
+.laser-halo {
+  position: absolute;
+  left: -28px;
+  top: -28px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-laser-red) 30%, transparent),
+    color-mix(in srgb, var(--color-laser-red) 9%, transparent) 42%,
+    transparent 70%
+  );
+  transition: scale 0.45s var(--ease-silk), opacity 0.45s var(--ease-silk);
 }
-.cursor-ring[data-mode="link"],
-.cursor-ring[data-mode="magnet"] { border-color: var(--primary-deep); }
-.cursor-ring[data-mode="text"] { border-color: transparent; background: #fff; mix-blend-mode: difference; }
-.cursor-ring[data-mode="play"] { border-color: var(--primary); background: var(--primary); }
-.cursor-label {
+.laser-speckle {
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+}
+/* Links, buttons and toys: the glow swells and breathes. */
+.laser:is([data-mode="link"], [data-mode="magnet"], [data-mode="play"]) .laser-halo {
+  scale: 1.45;
+  animation: laser-pulse 0.9s var(--ease-drift) infinite;
+}
+/* Over the headline the light spreads wide and faint, so the letters stay readable. */
+.laser[data-mode="text"] .laser-halo { scale: 2.8; opacity: 0.6; }
+@keyframes laser-pulse {
+  50% { scale: 1.8; }
+}
+/* "Bat!", "Pet", "Drag" — a Sky tag beside the dot. */
+.laser-tag {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  padding: 5px 11px 6px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  /* A page-coloured ring keeps the tag's edge readable on Sky things like the yarn ball. */
+  box-shadow: 0 0 0 2px var(--canvas), 0 6px 14px -6px rgb(15 34 54 / 0.35);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
   opacity: 0;
-  transform: scale(0.4);
-  transition: opacity 0.25s var(--ease-silk), transform 0.6s var(--ease-pounce);
+  scale: 0.4;
+  transform-origin: 0 0;
+  transition: opacity 0.25s var(--ease-silk), scale 0.6s var(--ease-pounce);
 }
-.cursor-ring[data-mode="play"] .cursor-label { opacity: 1; transform: none; }
-.cursor-dot { transition: opacity 0.25s var(--ease-silk); }
-.cursor-root:has(.cursor-ring:is([data-mode="text"], [data-mode="play"], [data-mode="magnet"])) .cursor-dot { opacity: 0; }
+.laser[data-mode="play"] .laser-tag { opacity: 1; scale: 1; }
+/* The paw that lands on the dot when you press. GSAP drives it; it starts hidden. */
+.laser-paw {
+  visibility: hidden;
+  filter: drop-shadow(0 10px 12px rgb(15 34 54 / 0.2));
+}
 
 /* ---------- The cat sleeps at night ---------- */
 .cat-eyes-open { transform-box: fill-box; transform-origin: 50% 50%; transition: opacity 0.6s var(--ease-silk); }
