@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+/*
+ * Fluffinton design system — Tailwind v4 tokens.
+ * Layers:
+ *   1. Raw palette (@theme)          — the ONLY place hex values live.
+ *   2. Semantic tokens (:root / dark) — what components read; Night mode swaps these.
+ *   3. Semantic utilities (@theme inline) — bg-canvas, text-ink, bg-primary, …
+ * Full rationale: DESIGN_SYSTEM.md
+ */
+
+/* Dark mode follows [data-theme] on <html> (set by the switch / no-flash script), not the OS. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- 1. Raw palette, type, motion ---------- */
+@theme {
+  --color-*: initial;
+
+  --color-white: #ffffff;
+
+  /* Mist — cool, sky-tinted neutrals (v1.1 replaced Cream: no warm tones anywhere) */
+  --color-mist-50: #f8fbfd;
+  --color-mist-100: #f2f7fb; /* bands by day, the ink at night */
+  --color-mist-200: #e6eef5;
+  --color-mist-300: #d3dfea;
+  --color-mist-400: #b7c7d6;
+
+  /* Illustration only — the Persian's right eye. Never UI. */
+  --color-persian-gold: #f2b33d;
+
+  --color-sky-50: #f0f8ff;
+  --color-sky-100: #ddf0fe;
+  --color-sky-200: #bce2fc;
+  --color-sky-300: #8fcffa; /* links at night */
+  --color-sky-400: #5cb9f7; /* Fluffinton Sky — primary */
+  --color-sky-500: #2f9de8;
+  --color-sky-600: #1f83cc;
+  --color-sky-700: #1a6aa6; /* Sky Deep — links by day */
+  --color-sky-800: #17507c;
+  --color-sky-900: #123a59;
+
+  --color-ink-300: #9fb0c2; /* muted at night */
+  --color-ink-500: #4e5d6e; /* muted by day */
+  --color-ink-600: #2a3d52;
+  --color-ink-700: #1b2e40;
+  --color-ink-800: #142434; /* night surface */
+  --color-ink-900: #0f2236; /* Midnight Ink — day text */
+  --color-ink-925: #0f1c2a;
+  --color-ink-950: #0b1520; /* Night — dark canvas */
+
+  /* Fonts come from next/font CSS variables set on <html> in app/layout.tsx */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+
+  /* Fluid type scale (values tuned at a 1440px viewport) */
+  --text-hero: clamp(3.5rem, 12vw, 13.25rem);
+  --text-hero--line-height: 0.9;
+  --text-hero--letter-spacing: -0.035em;
+  --text-display: clamp(3rem, 7.5vw, 8rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: clamp(2.5rem, 5vw, 5rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(2rem, 3.6vw, 3.5rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.5rem, 2.2vw, 2rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.18em;
+  --text-mono: 0.8125rem;
+  --text-mono--line-height: 1.4;
+
+  /* Easing — identical curves to the GSAP set in lib/gsap.ts */
+  --ease-fluff: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-silk: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-purr: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-pounce: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --ease-drift: cubic-bezier(0.37, 0, 0.63, 1);
+  /* elastic.out(1, 0.45) sampled to 41 stops */
+  --ease-knead: linear(0, 0.21 2.5%, 0.458 5%, 0.703 7.5%, 0.913 10%, 1.073 12.5%, 1.177 15%, 1.228 17.5%, 1.235 20%, 1.21 22.5%, 1.166 25%, 1.114 27.5%, 1.062 30%, 1.018 32.5%, 0.985 35%, 0.963 37.5%, 0.952 40%, 0.951 42.5%, 0.956 45%, 0.965 47.5%, 0.976 50%, 0.987 52.5%, 0.996 55%, 1.003 57.5%, 1.008 60%, 1.01 62.5%, 1.01 65%, 1.009 67.5%, 1.007 70%, 1.005 72.5%, 1.003 75%, 1.001 77.5%, 0.999 80%, 0.998 82.5%, 0.998 85%, 0.998 87.5%, 0.998 90%, 0.998 92.5%, 0.999 95%, 0.999 97.5%, 1);
+
+  --radius-card: 1.75rem;
+  --radius-panel: 2.25rem;
+
+  --animate-twinkle: twinkle 3.6s var(--ease-drift) infinite;
+  --animate-blob: blob 16s var(--ease-drift) infinite;
+  --animate-cue: cue 2.2s var(--ease-silk) infinite;
+  --animate-tail: tail 3.4s var(--ease-drift) infinite;
+  --animate-blink: blink 5.2s infinite;
+  --animate-zzz: zzz 3s var(--ease-drift) infinite;
+  --animate-heart: heart 1.3s var(--ease-fluff) forwards;
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(45deg); }
+  }
+  @keyframes blob {
+    0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg); }
+    50% { border-radius: 58% 42% 38% 62% / 55% 38% 62% 45%; transform: rotate(8deg); }
+  }
+  @keyframes cue {
+    0% { transform: translateY(0); opacity: 0; }
+    25% { opacity: 1; }
+    80%, 100% { transform: translateY(12px); opacity: 0; }
+  }
+  @keyframes tail {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-10deg); }
+  }
+  @keyframes blink {
+    0%, 93%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.08); }
+  }
+  @keyframes zzz {
+    0% { opacity: 0; transform: translate(0, 6px) scale(0.7); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translate(10px, -26px) scale(1.15); }
+  }
+  @keyframes heart {
+    0% { opacity: 0; transform: translateY(0) scale(0.4); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-72px) scale(1.1); }
+  }
+}
+
+/* ---------- 2. Semantic tokens ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: var(--color-white);
+  --canvas-alt: var(--color-mist-100);
+  --surface: var(--color-white);        /* cards carry a hairline border on white */
+  --ink: var(--color-ink-900);          /* 16.12:1 on canvas, 14.95:1 on mist */
+  --muted: var(--color-ink-500);        /* 6.74:1 (6.25:1 on mist) */
+  --line: rgb(15 34 54 / 0.14);
+  --line-strong: rgb(15 34 54 / 0.3);
+  --primary: var(--color-sky-400);      /* fill only — never text on white (2.16:1) */
+  --on-primary: var(--color-ink-900);   /* 7.48:1 on primary */
+  --primary-deep: var(--color-sky-700); /* links, focus, italic accents — 5.74:1 */
+  --primary-soft: var(--color-sky-100);
+  --yarn-line: var(--color-sky-600);
+  --yarn-hi: var(--color-sky-100);
+  --yarn-alt: var(--color-white);
+  --cushion: var(--color-sky-100);
+  --cushion-edge: var(--color-sky-200);
+  /* The odd-eyed white Persian */
+  --cat-fill: var(--color-white);
+  --cat-line: var(--color-ink-900);
+  --eye-blue: var(--color-sky-400);
+  --eye-gold: var(--color-persian-gold);
+  /* Atmosphere + illustration */
+  --art-line: var(--color-ink-900);     /* outlines in suite art and portraits */
+  --beam: var(--color-sky-100);         /* hero window light — pale sky by day */
+  --mote: var(--color-sky-400);         /* dust motes in the light */
+  --paw: var(--color-sky-300);          /* paw-print trails — Sky 300 so the cat's path reads clearly */
+  --paw-alt: var(--color-sky-300);      /* trails on Mist bands (kept separate for tuning) */
+  --footer: var(--color-ink-900);
+  --on-footer: var(--color-mist-100);
+  --shadow-soft: 0 30px 60px -36px rgb(15 34 54 / 0.45);
+  --shadow-pop: 0 32px 64px -28px rgb(15 34 54 / 0.32), 0 2px 6px rgb(15 34 54 / 0.05); /* floating panels (date picker) */
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: var(--color-ink-950);
+  --canvas-alt: var(--color-ink-925);
+  --surface: var(--color-ink-800);
+  --ink: var(--color-mist-100);         /* Mist becomes the ink — 17.05:1 */
+  --muted: var(--color-ink-300);        /* 8.28:1 */
+  --line: rgb(242 247 251 / 0.14);
+  --line-strong: rgb(242 247 251 / 0.32);
+  --primary: var(--color-sky-400);      /* 8.52:1 on canvas */
+  --on-primary: var(--color-ink-950);   /* 8.52:1 */
+  --primary-deep: var(--color-sky-300); /* 10.92:1 */
+  --primary-soft: #15324a;
+  --yarn-line: var(--color-sky-800);
+  --yarn-hi: var(--color-sky-200);
+  --yarn-alt: var(--color-mist-200);
+  --cushion: var(--color-ink-700);
+  --cushion-edge: var(--color-ink-600);
+  --cat-fill: var(--color-mist-200);    /* moonlit coat */
+  --cat-line: var(--color-ink-900);
+  --eye-blue: var(--color-sky-400);
+  --eye-gold: var(--color-persian-gold);
+  --art-line: var(--color-mist-400);    /* light outlines read on dark surfaces */
+  --beam: #1c3f72;                      /* navy moonlight */
+  --mote: var(--color-sky-300);
+  --paw: var(--color-sky-800);          /* deep sky prints read on Night without glowing */
+  --paw-alt: var(--color-sky-800);
+  --footer: #070e16;
+  --on-footer: var(--color-mist-100);
+  --shadow-soft: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+  --shadow-pop: 0 32px 64px -28px rgb(0 0 0 / 0.8);
+}
+
+/* ---------- 3. Semantic utilities ---------- */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-alt: var(--canvas-alt);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-soft: var(--primary-soft);
+  --color-footer: var(--footer);
+  --color-on-footer: var(--on-footer);
+}
+
+/* Fraunces always runs with rounded serifs; italics add the WONK forms. */
+@utility font-soft {
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-optical-sizing: auto;
+}
+@utility font-wonk {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-optical-sizing: auto;
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply font-sans text-body;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary-deep);
+    outline-offset: 4px;
+  }
+}
+
+/* ---------- Buttons (UI elements board) ---------- */
+@layer components {
+  /* Sky pill, Midnight text (7.48:1). Hover: an ink fill rises from below, text turns white. */
+  .btn-primary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: color 0.45s var(--ease-silk);
+  }
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--ink);
+    transform: translateY(102%);
+    transition: transform 0.6s var(--ease-fluff);
+  }
+  .btn-primary:hover { color: var(--canvas); }
+  .btn-primary:hover::before { transform: none; }
+  .btn-primary:active { scale: 0.96; }
+
+  /* Outline pill — border firms up to ink on hover. */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1.5px solid var(--line-strong);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: border-color 0.45s var(--ease-silk), background-color 0.45s var(--ease-silk);
+  }
+  .btn-ghost:hover { border-color: var(--ink); background: var(--surface); }
+}
+
+/* Hidden until GSAP sets the intro's start state (only when JS is running). */
+html.js [data-reveal] {
+  visibility: hidden;
+}
+
+/* Fallback theme crossfade when the View Transitions API is missing. */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 0.9s var(--ease-purr), color 0.9s var(--ease-purr),
+    border-color 0.9s var(--ease-purr), fill 0.9s var(--ease-purr), stroke 0.9s var(--ease-purr) !important;
+}
+
+/* Circular Day/Night reveal: ThemeToggle animates ::view-transition-new(root). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- Custom cursor (components/Cursor.tsx) ---------- */
+.cursor-root { display: none; }
+html.has-cursor .cursor-root { display: block; }
+html.has-cursor,
+html.has-cursor * { cursor: none !important; }
+html.cursor-hidden .cursor-root { opacity: 0; }
+.cursor-root { transition: opacity 0.35s var(--ease-silk); }
+.cursor-ring {
+  transition: background-color 0.4s var(--ease-silk), border-color 0.4s var(--ease-silk);
+}
+.cursor-ring[data-mode="link"],
+.cursor-ring[data-mode="magnet"] { border-color: var(--primary-deep); }
+.cursor-ring[data-mode="text"] { border-color: transparent; background: #fff; mix-blend-mode: difference; }
+.cursor-ring[data-mode="play"] { border-color: var(--primary); background: var(--primary); }
+.cursor-label {
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.25s var(--ease-silk), transform 0.6s var(--ease-pounce);
+}
+.cursor-ring[data-mode="play"] .cursor-label { opacity: 1; transform: none; }
+.cursor-dot { transition: opacity 0.25s var(--ease-silk); }
+.cursor-root:has(.cursor-ring:is([data-mode="text"], [data-mode="play"], [data-mode="magnet"])) .cursor-dot { opacity: 0; }
+
+/* ---------- The cat sleeps at night ---------- */
+.cat-eyes-open { transform-box: fill-box; transform-origin: 50% 50%; transition: opacity 0.6s var(--ease-silk); }
+.cat-eyes-closed { opacity: 0; transition: opacity 0.6s var(--ease-silk); }
+.cat-tail { transform-box: fill-box; transform-origin: 0% 100%; }
+[data-theme="dark"] .cat-eyes-open { opacity: 0; }
+[data-theme="dark"] .cat-eyes-closed { opacity: 1; }
+/* An explicit asleep/awake (Rituals scenes) overrides the theme. */
+[data-asleep="true"] .cat-eyes-open { opacity: 0; }
+[data-asleep="true"] .cat-eyes-closed { opacity: 1; }
+[data-asleep="false"] .cat-eyes-open { opacity: 1; }
+[data-asleep="false"] .cat-eyes-closed { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

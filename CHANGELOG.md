@@ -1,0 +1,184 @@
+# Changelog
+
+All notable changes to Fluffinton. One entry per phase/iteration.
+
+## 1.5.1 — 2026-10-13 · Care team trail hands off to Visit
+
+### Changed
+- **The Care team paw trail now ends further right.** Its bottom row starts nearer the right gutter corner, and its last print lands at ~620px (43%, was ~560px / 39%). That puts it directly above the first print of the Visit trail, so the walk reads as continuous across the two sections. Canvas board + `CareTeam.tsx`.
+
+## 1.5.0 — 2026-10-13 · Themed date picker
+
+### Added
+- **A Fluffinton calendar for booking dates.** It replaces the browser's native date inputs in the Visit form. Check-in and check-out are two input-style fields (calendar icon + "Fri 16 Oct") that open one range calendar:
+  - Two months side by side (one on narrow screens), with weeks starting on Monday.
+  - Check-in and check-out are Sky circles, and a Sky Soft band fills the nights between them. While you choose check-out, a lighter band follows the cursor.
+  - Today has a small Sky Deep paw under the date. Past dates can't be picked.
+  - A mono step line (Check-in → Check-out), a live summary ("3 nights · Fri 16 Oct → Mon 19 Oct"), and Clear / Done.
+  - Keyboard: arrows, Home/End, PgUp/PgDn, Esc. Clicking outside or tabbing away closes it.
+  - Motion: opens with a fade + drop (fluff), months slide (silk), picked dates pop (pounce). All of it is off under reduced motion.
+- Code: `components/DateRangePicker.tsx`, used by `Visit.tsx`. New `--shadow-pop` token (Day/Night) for floating panels.
+- Canvas: the Visit board's form now opens the calendar. A new board, **05b Date picker**, shows it open in Day (two months) and Night (one month), both interactive, with a key of the day states and the motion/keyboard spec.
+
+### Changed
+- The Visit section now clips only horizontally (`overflow-x-clip`), so the open calendar can hang below the section instead of being cut off. Clouds and paw trails still clip inside their own layers.
+
+### Docs
+- DESIGN_SYSTEM v1.5: added the Date picker to UI elements, plus the `--shadow-pop` token and the floating-panel radius. README: added the component; fixed a stale "yarn thread" mention.
+
+### Verified
+- `tsc --noEmit` and `next build` pass. Checked in a browser at 800px (one month, Night) and 1440px (two months, Day): picking 16 → 19 Oct shows the band and "3 nights"; arrows, PageDown and Esc work; Esc returns focus to the field; no console errors.
+
+## 1.4.3 — 2026-10-13 · Suites walks right to left
+
+### Changed
+- **Suites paw trail reversed.** It now starts top-right, where the hero trail ends at the cushion, and walks right → left across the top margin. It then comes back left → right along the bottom margin, below the progress line, and hands off to Daily rituals, which starts top-right. The trails now link up from section to section: hero → Suites → Daily rituals → Care team → Visit. Canvas board + `Suites.tsx`.
+
+## 1.4.2 — 2026-10-13 · Calmer paw trails
+
+### Changed
+- **Prints further apart, less noise.** Stride 120px (was 78), so there are about a third fewer prints on every trail: Suites 24 → 15, Daily rituals 10 → 6, Care team 33 → 21, Visit 37 → 24, hero 8 → 6. Routes are unchanged apart from the two fixes below.
+- **Canvas pace:** one print every 0.75s (was 0.6s), the same as the hero, so the wider steps still read as an unhurried walk. Loops are now 12–24s.
+- **Site pace:** the scroll reveal is unchanged, so with fewer prints each one now arrives roughly every 100px of scroll (was 65px).
+- **Suites:** the return trail walks along the bottom margin *below* the progress line (it used to run between the cards and the line).
+- **Visit:** the trail now starts top-left, where the Care team trail ends. It walks left → right across the top margin, down the **right** gutter (was the left), then back right → left across the gap above the footer.
+
+### Docs
+- DESIGN_SYSTEM: paw-trail row updated (stride, pace, trails should pick up near where the last one ended); fixed the stale `--paw` token note (it has been Sky 300 / Sky 800 since 1.4.1).
+
+### Verified
+- `tsc --noEmit` and `next build` pass.
+
+## 1.4.1 — 2026-10-13 · Bolder, slower paw prints
+
+### Changed
+- **More visible:** prints are 30px (was 24) and Sky 300 `#8FCFFA` by day (was a faint mist grey), deep sky `#17507C` at night (was near-invisible navy). Hero trail scaled to match.
+- **Slower on scroll (site):** each section's trail now spreads from "section entering" (top at 85% of the viewport) to "mostly passed" (bottom at 30%), with long overlapping fades (`stagger 0.4`, `duration 1`, `silk`) and `scrub: 1.4`, so prints pad in roughly one per 65px of scroll and lag gently behind the scroll instead of bursting in.
+- **Slower walk (canvas + hero):** one print every 0.6s (was 0.32s) with ~1.5s fade-ins; section loops 12–28s. Hero trail: 0.75s between prints, longer hold.
+
+## 1.4.0 — 2026-10-13 · Logo + the real team
+
+### Added
+- **Logo.** The mark is the odd-eyed white Persian's head on a Sky badge — gold for the cat's right eye, blue for its left — drawn from the same lines as the hero cat. Lockups: horizontal (header), stacked (social/signage), mark only (favicon). Below 32px it simplifies (no outline/pupils, bigger eyes, Sky Deep blue eye).
+  - Canvas: new board **05 Logo** (lockups Day/Night, the mark + colour specs, sizes 96→16 with a favicon tab, stacked lockup, four usage rules).
+  - Code: `components/Logo.tsx` (`LogoMark`, `Logo`), `app/icon.svg` favicon (Next serves `/icon.svg`).
+- **Header:** 40px badge + 27px wordmark replaces the old square cat-head mark (canvas hero + `Hero.tsx`).
+- **Footer:** the badge is the giant wordmark's full stop — "Fluffinton●"; it pops in after the letters and tips its head on footer hover. Wordmark size trimmed to `clamp(80px, 16.5vw, 280px)` to fit (canvas Visit board + `Footer.tsx`).
+
+### Changed
+- **Care team is now the two founders:**
+  - **Heshan** — Co-founder · Chief Treat Officer. Slow-blink: fluent · Staring contests won: 0 · Treat stash: classified.
+  - **Saumya** — Co-founder · Head of Cuddles & Calm. Laps claimed: all of them · Lullaby success rate: 100% · Drama detector: on.
+  - Two wide cards (portrait + role, name, quirky bio, fun-fact chips that pop in); bios always visible; new illustrated placeholder portraits (`PortraitHeshan` with the treat jar, `PortraitSaumya` with the Persian on her shoulder). Lede: "Fluffinton is two cat people, not a call centre."
+
+### Removed
+- The three generic carer cards and their portraits; the old `Logo` in `HeroArt.tsx`.
+
+### Verified
+- `tsc --noEmit` and `next build` pass; `/icon.svg` serves (200) and is linked as the favicon; the render shows both founders, six fact chips and the footer badge; no `[Carer name]` placeholders remain.
+
+## 1.3.0 — 2026-10-13 · Paw prints replace the yarn thread
+
+### Changed
+- **The line motif is now the cat's paw prints.** The yarn thread through the sections (and the 1.2.1 Daily rituals strand) is gone; each section has a paw-print trail instead, continuing the hero's trail so the cat seems to walk through the whole hotel.
+- **Routes stay in empty space and never cross text:** Suites — top margin, then back along the gap under the card rail · Daily rituals — top margin, behind the window, out underneath · Care team — top margin, down the right gutter, back along the bottom · Visit — top margin, down the left gutter, across the gap above the footer. This also fixes the Care team and Visit headings the thread used to cross.
+- **Canvas:** prints walk in one by one, fade and repeat (12–17s loops); each print is a 24×26 CSS paw. **Code:** prints appear one after another as each section scrolls by (ScrollTrigger scrub, pounce) and un-walk on the way back up; desktop only; static with reduced motion.
+
+### Added
+- `components/atmosphere/PawTrail.tsx` — lays prints out along an edge-anchored route (stride 78px, alternating left/right, toes facing the direction of travel).
+- `--paw-alt` token (mist-400 by day) for trails on Mist bands; Rituals and Visit use it.
+
+### Removed
+- `components/atmosphere/YarnThread.tsx` and the Rituals-only strand. The short thread on the hero's big yarn ball stays — it is part of the ball.
+
+### Verified
+- `tsc --noEmit` and `next build` pass; the production render contains 103 paw prints across the four sections and no yarn thread.
+
+## 1.2.1 — 2026-10-13 · Thread goes behind in "A day at Fluffinton"
+
+### Changed
+- **Daily rituals:** the yarn thread no longer runs across the heading and the moment list. It now enters along the top, slips **behind the window panel** and comes out underneath (canvas board + code), the same way it passes behind the cards in Suites.
+- **Code:** the Rituals section now sits above the page-long `YarnThread` (`z-[2]`, opaque Mist band), so the global thread passes behind the whole band; the section draws its own strand (`RITUAL_THREAD`) behind the panel, desktop only.
+
+## 1.2.0 — 2026-10-13 · Phase 2: the rest of the home page + atmosphere
+
+### Added — sections (canvas row "Phase 2" + code)
+- **02 Suites** (`components/sections/Suites.tsx`) — draggable, flickable card rail (GSAP Draggable + Inertia, snaps card by card), prev/next magnetic buttons, counter, progress line; the rail bleeds off the right edge. Four illustrated suites (`components/art/SuiteArt.tsx`).
+- **03 Daily rituals** (`components/sections/Rituals.tsx`) — "A day at Fluffinton": Morning · Midday · Afternoon · Evening. On desktop the section pins (~2.4 screens) and the scroll walks the day (ScrollTrigger); the list jumps to a moment (Lenis scroll). The window's sky, sun→moon arc, stars, the cat's eyes and props (bowl, yarn, zzz) ease between moments. Canvas version autoplays.
+- **04 Care team** (`components/sections/CareTeam.tsx`) — three illustrated portrait cards (`components/art/Portraits.tsx`) with in-frame parallax and hover/focus bios; values row with pounce-in icons.
+- **05 Visit** (`components/sections/Visit.tsx`) — booking request form (name, dates, suite) with a live stay summary; visit details and map placeholders. No backend yet: submitting says so honestly. `TODO(Phase 3)`.
+- **Footer** (`components/sections/Footer.tsx`) — navy, giant italic wordmark whose letters rise in and swell toward the cursor; footer nav; back-to-top via Lenis.
+- `components/sections/SectionHeading.tsx` — shared eyebrow + masked line reveal + aside.
+
+### Added — atmosphere ("modern, premium texture")
+- **Film grain** (`components/atmosphere/Grain.tsx`) — fixed site-wide SVG noise, GSAP flicker ~11 fps; static with reduced motion.
+- **Dot field** (`components/atmosphere/DotField.tsx`) — canvas behind the hero; dots breathe in a wave, and near the cursor swell, turn Sky and part like fur. Pauses off-screen.
+- **Clouds** (`components/atmosphere/Clouds.tsx`) — blurred sky-tinted shapes drifting behind each section (GSAP yoyo).
+- **Yarn thread** (`components/atmosphere/YarnThread.tsx`) — one strand unspools down the page as you scroll (ScrollTrigger scrub), with beads of colour travelling along it; path rebuilt on resize.
+- **Hero window light** (`WindowLight` in `components/HeroArt.tsx`) — four-pane light patch behind the cat plus a pool under the cushion: **pale Sky by day, navy moonlight at night**; dust motes drift in it and a paw-print trail walks to the cushion on a loop.
+
+### Changed
+- Hero "Book a stay" links now go to `#visit`; Lenis smooth-scrolls in-page anchors (`anchors: true`).
+- New tokens: `--beam`, `--mote`, `--paw`, `--art-line`, `--footer`, `--on-footer` (Day/Night). `Cat` accepts `asleep` to override the theme.
+- `lib/gsap.ts` registers Draggable + InertiaPlugin.
+
+### Design iterations on the canvas this round
+- Window light tried warm sunlight (yellow) → narrowed → removed the shaft reaching to the top → settled on **lighter blue** by day, navy at night. The Daily rituals window keeps a warm sun (`#FFE8A6`, illustration only).
+
+### Verified
+- `tsc --noEmit` and `next build` pass. Production render contains all sections (4 suite cards, 4 moments, 3 team cards, booking form, footer wordmark, 12 motes, 8 paw prints, grain, thread).
+- Not yet checked by eye in a browser: drag feel, pin timing, motion polish.
+
+## 1.1.0 — 2026-10-12 · Cool white palette + odd-eyed white Persian
+
+### Changed
+- **Palette: warmth removed.** The day page is now Cloud White `#FFFFFF`; the Cream ramp is replaced by a cool **Mist** ramp (`mist-50…400`). Mist `#F2F7FB` is used for bands and insets by day and becomes the ink at night (17.05:1). Cards stay white with a hairline border.
+- **Contrast recomputed:** ink on white 16.12:1, muted 6.74:1, Sky Deep links 5.74:1 (5.33:1 on Mist).
+- **Cat redrawn as an odd-eyed white Persian:** round flat face, cheek fluff, chest ruff, small buried ears, plumed tail, paws, sky collar. White coat with a fine Midnight outline (moonlit mist at night). **Right eye Persian Gold `#F2B33D`, left eye Sky.** Pupils still track the cursor; it still blinks, and it sleeps at night. Drawn about 13% larger.
+- Parallax strength lowered to 0.4 (`PARALLAX` in `Hero.tsx`), matching the setting chosen on the hero prototype.
+- Cushion is now pale Sky (`sky-100`) so the white cat sits on colour; the small yarn ball gains a firmer outline.
+- Spec boards on the canvas now sit on Mist; all five boards updated (Colour board rewritten for v1.1).
+
+### Added
+- `--color-persian-gold` (illustration only) and cat tokens `--cat-fill`, `--cat-line`, `--eye-blue`, `--eye-gold`.
+
+### Files
+`app/globals.css`, `app/layout.tsx` (theme-color), `components/HeroArt.tsx` (Cat, SmallYarn), `components/Hero.tsx` (cat size), `DESIGN_SYSTEM.md`, canvas boards.
+
+### Verified
+- Node.js v24.21.0 LTS installed. `npm install` (0 vulnerabilities), `next build` and its TypeScript pass both succeed on Next 16.4.0 / React 19.3 / GSAP 3.15 / Lenis 1.3.26 / Tailwind 4.3.3.
+- The production server renders the hero: all 18 headline characters, the Day/Night switch, cursor, cat and the theme boot script.
+- Next adjusted `tsconfig.json` automatically (`jsx: react-jsx`, dev types include).
+- Not yet checked by eye in a browser: motion, cursor and theme transitions.
+
+## 1.0.0 — 2026-10-12 · Phase 1: design system, global setup, cursor and hero
+
+### Added
+- **Design canvas** — [Fluffinton — Phase 1](https://claude.ai/artifact/PaCSK2fFJoT7icShVnTZtg): interactive hero prototype plus boards 01 Colour, 02 Typography (live weight/softness sliders), 03 Motion (six playable eases), 04 UI elements (Day/Night panels, states, cursor states).
+- `DESIGN_SYSTEM.md` — full spec: palette + semantic tokens with computed contrast, type scale, GSAP ease set, durations/staggers, component and cursor language.
+- `app/globals.css` — Tailwind v4 tokens: raw palette (default colours cleared), semantic Day/Night tokens on `[data-theme]`, fluid type scale, `--ease-*`, keyframes, `font-soft`/`font-wonk` utilities, `.btn-primary`/`.btn-ghost`, cursor + night-cat styles, reduced-motion overrides.
+- `app/layout.tsx` — Fraunces (SOFT/WONK/opsz axes), Instrument Sans, DM Mono via `next/font`; no-flash theme boot script; app wrapped in `SmoothScroll`.
+- `components/SmoothScroll.tsx` — `ReactLenis` root driven by the GSAP ticker, synced to ScrollTrigger; smooth wheel off for reduced motion.
+- `lib/gsap.ts` — plugin registration and the `fluff · silk · purr · pounce · drift · knead` eases; `DUR` and `STAGGER` tokens.
+- `lib/useReducedMotion.ts` — hydration-safe reduced-motion hook.
+- `components/Cursor.tsx` — dot + trailing ring, `data-cursor` modes (link / magnet / text / play), magnetic pull with knead release.
+- `components/ThemeToggle.tsx` — Day/Night switch with circular View Transition reveal and crossfade fallback; persisted to `localStorage`.
+- `components/Hero.tsx` + `components/HeroArt.tsx` — 100svh hero: masked per-character reveal of "The *Purrfect* Getaway", pointer parallax across six depth layers, headline weight swell around the cursor, batted yarn (knead), pettable cat whose eyes follow the cursor and who sleeps at night, drawn-on yarn thread, scroll-out parallax, mobile menu.
+- `app/page.tsx` — Cursor + Hero + a Phase 2 placeholder band.
+
+### Design notes
+- Palette per brief: white, sky blue (primary) and cream, anchored by Midnight Ink. At night Cream becomes the ink (17.07:1 on Night).
+- Sky is a fill colour only; white text on Sky (2.16:1) is banned.
+- Fraunces' SOFT axis is the brand idea: rounded serifs read fluffy.
+
+### Known gaps / not verified
+- Not built or run yet: Node.js wasn't available on the authoring machine. Run `npm install && npm run dev` and `npm run typecheck`.
+- Copy is placeholder brand voice; prices are `[PRICE]`; suite names on the UI board are illustrative.
+
+### Next (Phase 2)
+- Suites showcase: horizontal, Lenis-driven scroll with draggable cards (cursor "Drag"/"View").
+- "A day at Fluffinton": pinned scroll timeline (morning → night) that reuses the Day/Night tokens.
+- Care team: portrait cards with hover reveal and staggered bios.
+- Booking teaser: magnetic CTA, stay-length picker with pounce micro-interactions.
+- Page-transition system (purr wipe) and a preloader that hands off to the hero intro.
+- Footer with a giant Fraunces wordmark that fluffs up under the cursor.
