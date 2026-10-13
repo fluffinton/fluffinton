@@ -2,6 +2,24 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.8.0 — 2026-10-14 · A real map on Visit
+
+### Added
+- **A Google map replaces the map placeholder** (`components/VisitMap.tsx`).
+  - It's styled in house colours: mist land, sky water, quiet labels, and no business or transit pins. It follows the Day/Night switch.
+  - The Sky paw pin drops in at BLEHMA, by 2nd Lane, just off Granburg Place, Maharagama.
+  - A "Get directions" pill opens Google Maps directions to 25/32G Gramburg Place.
+- The map loads only when the card comes near the screen. Scrolling over it keeps scrolling the page; ctrl/⌘ + scroll zooms.
+- If there's no key, or Google refuses it, the illustrated placeholder stays and directions still work.
+
+### Setup
+- Key: `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`. Use `.env.local` locally (git-ignored) and the same variable in Netlify. `.env.example` documents it.
+- `@types/google.maps` added as a dev dependency.
+
+### Verified
+- `tsc --noEmit` passes.
+- Checked in Chrome: the map draws in Day and Night, the pin lands on BLEHMA, the directions link is correct, and there are no console errors.
+
 ## 1.7.2 — 2026-10-13 · A quieter click
 
 ### Changed

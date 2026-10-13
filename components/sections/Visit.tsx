@@ -6,6 +6,7 @@ import Clouds from '@/components/atmosphere/Clouds'
 import DateRangePicker from '@/components/DateRangePicker'
 import PawTrail, { type PawSegment } from '@/components/atmosphere/PawTrail'
 import SectionHeading, { Em } from './SectionHeading'
+import VisitMap from '@/components/VisitMap'
 
 /**
  * Picks up on the left, where the Care team trail ends: along the top margin left→right, down the right
@@ -17,13 +18,22 @@ const TRAIL: PawSegment[] = [
   { anchor: 'bottom', points: [[1300, 60], [900, 64], [500, 56], [90, 60]] },
 ]
 
-/** Visit details. Each line is [text, link]; address and hours stay bracketed until real content arrives. */
+/** Visit details. Each line is [text, link]. */
 const CONTACT: { term: string; lines: [string, string?][] }[] = [
-  { term: 'Address', lines: [['[Street address]'], ['[City, postcode]']] },
-  { term: 'Hours', lines: [['[Drop-off hours]'], ['[Pick-up hours]']] },
-  { term: 'Call', lines: [['070 145 4255', 'tel:+94701454255'], ['071 995 6936', 'tel:+94719956936']] },
-  { term: 'Write', lines: [['cfluffinton@gmail.com', 'mailto:cfluffinton@gmail.com']] },
-]
+  { term: "Address", lines: [["25/32G Gramburg Place,"], ["Maharagama"]] },
+  { term: "Working Hours", lines: [["9am – 6pm"]] },
+  {
+    term: "Call",
+    lines: [
+      ["070 145 4255", "tel:+94701454255"],
+      ["071 995 6936", "tel:+94719956936"],
+    ],
+  },
+  {
+    term: "Write",
+    lines: [["cfluffinton@gmail.com", "mailto:cfluffinton@gmail.com"]],
+  },
+];
 
 const SUITE_OPTIONS =['The Window Seat', 'The Cloud Loft', 'The Reading Nook', 'The Penthouse Perch']
 
@@ -32,7 +42,7 @@ const field =
 
 /**
  * 05 — Visit. Booking request card (name, dates via the themed range calendar, suite) with a live stay summary that pops as it
- * changes, plus visit details and a map placeholder.
+ * changes, plus visit details and the map (components/VisitMap.tsx).
  *
  * NOTE: there is no booking backend yet. Submitting only shows a confirmation state and says so.
  * TODO(Phase 3): POST the request to the booking endpoint and handle errors.
@@ -207,22 +217,7 @@ export default function Visit() {
                 </div>
               ))}
             </dl>
-            <div data-visit-card role="img" aria-label="Map placeholder" className="relative h-60 overflow-hidden rounded-[36px] border border-line bg-surface">
-              <svg viewBox="0 0 520 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 size-full">
-                <rect width="520" height="240" style={{ fill: 'var(--canvas-alt)' }} />
-                <path d="M-10 70C120 90 220 40 330 80S470 150 540 120M60 -10C90 80 70 160 110 260M300 -10C280 90 340 170 320 260M-10 190C140 170 300 210 540 180" fill="none" strokeWidth="14" strokeLinecap="round" style={{ stroke: 'var(--surface)' }} />
-                <circle cx="420" cy="60" r="34" style={{ fill: 'var(--primary-soft)' }} />
-                <path d="M262 92C262 74 276 62 292 62S322 74 322 92C322 116 292 140 292 140S262 116 262 92Z" strokeWidth="2.5" strokeLinejoin="round" style={{ fill: 'var(--primary)', stroke: 'var(--art-line)' }} />
-                <g style={{ fill: 'var(--on-primary)' }}>
-                  <ellipse cx="292" cy="94" rx="7" ry="6" />
-                  <circle cx="283" cy="84" r="2.6" />
-                  <circle cx="289" cy="80" r="2.6" />
-                  <circle cx="295" cy="80" r="2.6" />
-                  <circle cx="301" cy="84" r="2.6" />
-                </g>
-              </svg>
-              <span className="absolute bottom-3.5 right-[18px] font-mono text-[11px] text-muted">[Map]</span>
-            </div>
+            <VisitMap />
           </div>
         </div>
       </div>

@@ -37,14 +37,16 @@ export default function SectionHeading({ id, eyebrow, lines, aside }: Props) {
   )
 
   return (
-    <div ref={root} className="grid items-end gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+    // The 380px aside track exists only when there is an aside; otherwise the headline gets the full width.
+    <div ref={root} className={`grid items-end gap-x-12 gap-y-8 ${aside ? 'lg:grid-cols-[minmax(0,1fr)_380px]' : ''}`}>
       <div>
         <p data-eyebrow className="mb-5 font-mono text-mono uppercase tracking-[0.12em] text-muted">
           {eyebrow}
         </p>
         <h2 id={id} className="font-display font-soft text-[clamp(44px,6.4vw,104px)] font-[350] leading-[0.95] tracking-[-0.03em]">
           {lines.map((line, i) => (
-            <span key={i} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
+            // Right padding (cancelled by the negative margin) keeps the mask from shaving italic overhang off the last glyph.
+            <span key={i} className="-mr-[0.12em] -mb-[0.1em] block overflow-hidden pb-[0.1em] pr-[0.12em]">
               <span data-line className="block">
                 {line}
               </span>
