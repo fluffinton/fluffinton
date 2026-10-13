@@ -2,6 +2,22 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.7.0 — 2026-10-13 · Cat sounds in Daily rituals
+
+### Added
+- **Quiet cat sounds for each moment of the day**, behind a "Sound off / Sound on" switch in the window's top-right corner. Off by default, because browsers block sound until a click.
+  - Morning: a sleepy mew and a bowl clink, now and then.
+  - Midday: the yarn ball's little bell and a playful chirp.
+  - Afternoon: a slow purr.
+  - Evening: a softer purr under a music-box lullaby.
+- Everything is synthesised with Web Audio (`lib/catSounds.ts`), so there are no audio files and no licences.
+- Volume is kept low (20%). Sounds crossfade between moments, and fade out and pause when the section leaves the screen or the tab is hidden.
+- The switch is remembered for the visit (sessionStorage). If it was left on, sound resumes after the next click or key press.
+
+### Verified
+- `tsc --noEmit` and `next build` pass.
+- In Chrome, the switch turns the audio on, all four moments play through without errors, and the audio pauses when you scroll back to the hero.
+
 ## 1.6.1 — 2026-10-13 · The laser dot keeps up with the hand
 
 ### Fixed

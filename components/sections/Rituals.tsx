@@ -1,8 +1,9 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLenis } from 'lenis/react'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
+import { createCatSounds, type CatSounds } from '@/lib/catSounds'
 import Clouds from '@/components/atmosphere/Clouds'
 import PawTrail, { type PawSegment } from '@/components/atmosphere/PawTrail'
 import { Cat, Cushion } from '@/components/HeroArt'
@@ -44,6 +45,9 @@ const SCENES = [
   },
 ] as const
 
+/** Session key for the sound switch: remembered for the visit, off for every new one. */
+const SOUND_KEY = 'fluffinton-sound'
+
 const STARS: [number, number][] = [[12, 12], [28, 26], [44, 9], [58, 30], [86, 34], [22, 46], [92, 10]]
 
 /** Paw prints along the top margin, behind the window, and out underneath — never across the text. */
@@ -63,6 +67,71 @@ export default function Rituals() {
   const pin = useRef<ScrollTrigger | null>(null)
   const lenis = useLenis()
   const [m, setM] = useState(0)
+  const [sound, setSound] = useState(false)
+  const audio = useRef<CatSounds | null>(null)
+  const moment = useRef(0)
+  moment.current = m
+
+  /* ---- Cat sounds (lib/catSounds.ts): off by default, quiet, and only while the section is on screen ---- */
+  const ensureAudio = () => {
+    if (audio.current) return
+    audio.current = createCatSounds()
+    audio.current?.scene(moment.current)
+  }
+
+  const toggleSound = () => {
+    const next = !sound
+    if (next) ensureAudio() // inside the click, so the browser lets sound start
+    setSound(next)
+    try {
+      sessionStorage.setItem(SOUND_KEY, next ? '1' : '0')
+    } catch {}
+  }
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(SOUND_KEY) === '1') setSound(true)
+    } catch {}
+    return () => {
+      audio.current?.close()
+      audio.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    audio.current?.scene(m)
+  }, [m])
+
+  useEffect(() => {
+    if (!sound) {
+      audio.current?.hear(false)
+      return
+    }
+    let seen = false
+    const sync = () => audio.current?.hear(seen && !document.hidden)
+    // Switched on earlier in the visit: sound can only start after the next click or key press.
+    const wake = () => {
+      ensureAudio()
+      sync()
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        seen = entry.isIntersecting
+        sync()
+      },
+      { threshold: 0.3 },
+    )
+    io.observe(root.current!)
+    document.addEventListener('visibilitychange', sync)
+    window.addEventListener('pointerdown', wake, { once: true })
+    window.addEventListener('keydown', wake, { once: true })
+    return () => {
+      io.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+      window.removeEventListener('pointerdown', wake)
+      window.removeEventListener('keydown', wake)
+    }
+  }, [sound])
 
   useGSAP(
     () => {
@@ -171,66 +240,80 @@ export default function Rituals() {
           </div>
         </div>
 
-        {/* The window */}
-        <div
-          data-panel
-          role="img"
-          aria-label={scene.alt}
-          className="relative h-[clamp(440px,64vh,640px)] overflow-hidden rounded-[44px] border-[10px] border-surface shadow-[var(--shadow-soft)] transition-[background-color] duration-[1400ms] ease-purr"
-          style={{ backgroundColor: scene.sky }}
-        >
-          <span aria-hidden="true" className="absolute bottom-[26%] left-1/2 top-0 w-2 -translate-x-1/2 transition-colors duration-[1400ms]" style={{ background: frameLine }} />
-          <span aria-hidden="true" className="absolute inset-x-0 top-[40%] h-2 transition-colors duration-[1400ms]" style={{ background: frameLine }} />
-
-          <div aria-hidden="true" className={`absolute inset-0 transition-opacity duration-[1400ms] ease-purr ${night ? 'opacity-100' : 'opacity-0'}`}>
-            {STARS.map(([l, t], i) => (
-              <span key={i} className="absolute size-[3px] animate-twinkle rounded-full bg-[#f2f7fb]" style={{ left: `${l}%`, top: `${t}%`, animationDelay: `${-i * 0.6}s` }} />
-            ))}
-          </div>
-
-          {/* Sun and moon travel the same arc and cross-fade */}
-          <div
-            aria-hidden="true"
-            className="absolute size-[84px] -translate-x-1/2 -translate-y-1/2 transition-[left,top] duration-[1600ms] ease-fluff"
-            style={{ left: `${scene.sun[0]}%`, top: `${scene.sun[1]}%` }}
+        {/* The window (the sound switch sits on it, outside its role="img") */}
+        <div data-panel className="relative">
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-pressed={sound}
+            data-cursor="link"
+            className="absolute right-[34px] top-[34px] z-[4] inline-flex h-9 items-center gap-2 rounded-full bg-surface px-4 font-mono text-[12px] uppercase tracking-[0.12em] text-ink"
           >
-            <span className={`absolute inset-0 rounded-full bg-[#ffe8a6] shadow-[0_0_0_18px_rgba(255,232,166,0.45),0_0_0_44px_rgba(255,232,166,0.18)] transition-opacity duration-1000 ${night ? 'opacity-0' : 'opacity-100'}`} />
-            <span className={`absolute inset-0 rounded-full bg-[#f2f7fb] shadow-[inset_-20px_-6px_0_0_#0f1c2a] transition-opacity duration-1000 ${night ? 'opacity-100' : 'opacity-0'}`} />
-          </div>
-
-          <span className="absolute left-6 top-6 z-[3] inline-flex h-9 items-center rounded-full bg-surface px-4 font-mono text-[12px] uppercase tracking-[0.12em] text-ink">
-            {scene.label}
-          </span>
-
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+              {sound ? <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /> : <path d="M16 9.5l5 5M21 9.5l-5 5" />}
+            </svg>
+            {sound ? 'Sound on' : 'Sound off'}
+          </button>
           <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-[26%] border-t transition-colors duration-[1400ms] ease-purr"
-            style={{ backgroundColor: night ? '#1b2e40' : '#ffffff', borderColor: night ? 'rgba(242,247,251,0.1)' : 'rgba(15,34,54,0.12)' }}
-          />
-
-          <div className="absolute bottom-[9%] left-1/2 w-[min(56%,380px)] -translate-x-1/2">
-            {/* Props: breakfast bowl, yarn, zzz */}
-            <svg viewBox="0 0 70 40" aria-hidden="true" className={`absolute bottom-[6%] left-[-20%] w-[22%] transition-[opacity,translate,scale] duration-700 ease-pounce ${m === 0 ? 'opacity-100' : 'translate-y-4 scale-75 opacity-0'}`}>
-              <circle cx="24" cy="10" r="3" fill="#b7c7d6" />
-              <circle cx="33" cy="8" r="3" fill="#b7c7d6" />
-              <circle cx="42" cy="10" r="3" fill="#b7c7d6" />
-              <path d="M4 12H66C64 28 52 36 35 36C18 36 6 28 4 12Z" fill="#5cb9f7" stroke="#0f2236" strokeWidth="2" strokeLinejoin="round" />
-            </svg>
-            <svg viewBox="0 0 60 60" aria-hidden="true" className={`absolute bottom-[8%] right-[-14%] w-[16%] transition-[opacity,translate,scale] duration-700 ease-pounce ${m === 1 ? 'opacity-100' : 'translate-y-4 scale-75 opacity-0'}`}>
-              <circle cx="30" cy="30" r="26" fill="#5cb9f7" stroke="#0f2236" strokeWidth="2" />
-              <path d="M5 30A25 8 0 0 0 55 30M7 22A24 12 0 0 0 53 36" fill="none" stroke="#ddf0fe" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
-            <div aria-hidden="true" className={`absolute left-[62%] top-[-6%] flex items-end gap-[3px] transition-opacity duration-700 ${m >= 2 ? 'opacity-100' : 'opacity-0'}`}>
-              {[18, 24, 30].map((size, i) => (
-                <span key={size} className={`inline-block animate-zzz font-display italic leading-none ${night ? 'text-sky-300' : 'text-sky-700'}`} style={{ fontSize: size, animationDelay: `${i * 0.8}s` }}>
-                  z
-                </span>
+            role="img"
+            aria-label={scene.alt}
+            className="relative h-[clamp(440px,64vh,640px)] overflow-hidden rounded-[44px] border-[10px] border-surface shadow-[var(--shadow-soft)] transition-[background-color] duration-[1400ms] ease-purr"
+            style={{ backgroundColor: scene.sky }}
+          >
+            <span aria-hidden="true" className="absolute bottom-[26%] left-1/2 top-0 w-2 -translate-x-1/2 transition-colors duration-[1400ms]" style={{ background: frameLine }} />
+            <span aria-hidden="true" className="absolute inset-x-0 top-[40%] h-2 transition-colors duration-[1400ms]" style={{ background: frameLine }} />
+  
+            <div aria-hidden="true" className={`absolute inset-0 transition-opacity duration-[1400ms] ease-purr ${night ? 'opacity-100' : 'opacity-0'}`}>
+              {STARS.map(([l, t], i) => (
+                <span key={i} className="absolute size-[3px] animate-twinkle rounded-full bg-[#f2f7fb]" style={{ left: `${l}%`, top: `${t}%`, animationDelay: `${-i * 0.6}s` }} />
               ))}
             </div>
-            <div className="mx-auto w-[52%]">
-              <Cat asleep={m >= 2} />
+  
+            {/* Sun and moon travel the same arc and cross-fade */}
+            <div
+              aria-hidden="true"
+              className="absolute size-[84px] -translate-x-1/2 -translate-y-1/2 transition-[left,top] duration-[1600ms] ease-fluff"
+              style={{ left: `${scene.sun[0]}%`, top: `${scene.sun[1]}%` }}
+            >
+              <span className={`absolute inset-0 rounded-full bg-[#ffe8a6] shadow-[0_0_0_18px_rgba(255,232,166,0.45),0_0_0_44px_rgba(255,232,166,0.18)] transition-opacity duration-1000 ${night ? 'opacity-0' : 'opacity-100'}`} />
+              <span className={`absolute inset-0 rounded-full bg-[#f2f7fb] shadow-[inset_-20px_-6px_0_0_#0f1c2a] transition-opacity duration-1000 ${night ? 'opacity-100' : 'opacity-0'}`} />
             </div>
-            <Cushion />
+  
+            <span className="absolute left-6 top-6 z-[3] inline-flex h-9 items-center rounded-full bg-surface px-4 font-mono text-[12px] uppercase tracking-[0.12em] text-ink">
+              {scene.label}
+            </span>
+  
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-[26%] border-t transition-colors duration-[1400ms] ease-purr"
+              style={{ backgroundColor: night ? '#1b2e40' : '#ffffff', borderColor: night ? 'rgba(242,247,251,0.1)' : 'rgba(15,34,54,0.12)' }}
+            />
+  
+            <div className="absolute bottom-[9%] left-1/2 w-[min(56%,380px)] -translate-x-1/2">
+              {/* Props: breakfast bowl, yarn, zzz */}
+              <svg viewBox="0 0 70 40" aria-hidden="true" className={`absolute bottom-[6%] left-[-20%] w-[22%] transition-[opacity,translate,scale] duration-700 ease-pounce ${m === 0 ? 'opacity-100' : 'translate-y-4 scale-75 opacity-0'}`}>
+                <circle cx="24" cy="10" r="3" fill="#b7c7d6" />
+                <circle cx="33" cy="8" r="3" fill="#b7c7d6" />
+                <circle cx="42" cy="10" r="3" fill="#b7c7d6" />
+                <path d="M4 12H66C64 28 52 36 35 36C18 36 6 28 4 12Z" fill="#5cb9f7" stroke="#0f2236" strokeWidth="2" strokeLinejoin="round" />
+              </svg>
+              <svg viewBox="0 0 60 60" aria-hidden="true" className={`absolute bottom-[8%] right-[-14%] w-[16%] transition-[opacity,translate,scale] duration-700 ease-pounce ${m === 1 ? 'opacity-100' : 'translate-y-4 scale-75 opacity-0'}`}>
+                <circle cx="30" cy="30" r="26" fill="#5cb9f7" stroke="#0f2236" strokeWidth="2" />
+                <path d="M5 30A25 8 0 0 0 55 30M7 22A24 12 0 0 0 53 36" fill="none" stroke="#ddf0fe" strokeWidth="2.5" strokeLinecap="round" />
+              </svg>
+              <div aria-hidden="true" className={`absolute left-[62%] top-[-6%] flex items-end gap-[3px] transition-opacity duration-700 ${m >= 2 ? 'opacity-100' : 'opacity-0'}`}>
+                {[18, 24, 30].map((size, i) => (
+                  <span key={size} className={`inline-block animate-zzz font-display italic leading-none ${night ? 'text-sky-300' : 'text-sky-700'}`} style={{ fontSize: size, animationDelay: `${i * 0.8}s` }}>
+                    z
+                  </span>
+                ))}
+              </div>
+              <div className="mx-auto w-[52%]">
+                <Cat asleep={m >= 2} />
+              </div>
+              <Cushion />
+            </div>
           </div>
         </div>
       </div>
