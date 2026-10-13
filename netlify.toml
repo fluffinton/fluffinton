@@ -1,0 +1,9 @@
+# Netlify build settings. Netlify detects Next.js and installs its adapter on its own;
+# this file only pins the build command, output folder and Node version.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Node 24 LTS. Next.js 16 needs Node 20.9 or newer; 20 itself is past end-of-life.
+  NODE_VERSION = "24"
