@@ -17,7 +17,15 @@ const TRAIL: PawSegment[] = [
   { anchor: 'bottom', points: [[1300, 60], [900, 64], [500, 56], [90, 60]] },
 ]
 
-const SUITE_OPTIONS = ['The Window Seat', 'The Cloud Loft', 'The Reading Nook', 'The Penthouse Perch']
+/** Visit details. Each line is [text, link]; address and hours stay bracketed until real content arrives. */
+const CONTACT: { term: string; lines: [string, string?][] }[] = [
+  { term: 'Address', lines: [['[Street address]'], ['[City, postcode]']] },
+  { term: 'Hours', lines: [['[Drop-off hours]'], ['[Pick-up hours]']] },
+  { term: 'Call', lines: [['070 145 4255', 'tel:+94701454255'], ['071 995 6936', 'tel:+94719956936']] },
+  { term: 'Write', lines: [['cfluffinton@gmail.com', 'mailto:cfluffinton@gmail.com']] },
+]
+
+const SUITE_OPTIONS =['The Window Seat', 'The Cloud Loft', 'The Reading Nook', 'The Penthouse Perch']
 
 const field =
   'h-[52px] w-full rounded-2xl border-[1.5px] border-line-strong bg-surface px-[18px] text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-500 ease-silk placeholder:text-muted hover:border-ink focus:border-primary-deep focus:shadow-[0_0_0_4px_var(--primary-soft)]'
@@ -175,17 +183,26 @@ export default function Visit() {
 
           <div className="flex flex-col gap-6">
             <dl data-visit-card className="grid grid-cols-2 gap-x-6 gap-y-7 rounded-[36px] border border-line bg-surface p-8">
-              {[
-                ['Address', '[Street address]', '[City, postcode]'],
-                ['Hours', '[Drop-off hours]', '[Pick-up hours]'],
-                ['Call', '[Phone]', ''],
-                ['Write', '[Email]', ''],
-              ].map(([term, a, b]) => (
-                <div key={term}>
+              {CONTACT.map(({ term, lines }) => (
+                <div key={term} className={`min-w-0 ${term === 'Write' ? 'col-span-2' : ''}`}>
                   <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">{term}</dt>
                   <dd className="mt-1.5 font-display font-soft text-[24px] leading-tight">
-                    {a}
-                    {b && <><br />{b}</>}
+                    {lines.map(([text, href]) => (
+                      <span key={text} className="block">
+                        {href ? (
+                          <a
+                            href={href}
+                            data-cursor="link"
+                            className={`${text.includes('@') ? '' : 'whitespace-nowrap'} underline decoration-line-strong decoration-1 underline-offset-4 transition-colors duration-500 ease-silk hover:text-primary-deep hover:decoration-current`}
+                          >
+                            {/* An email may only wrap at its "@" */}
+                            {text.includes('@') ? <>{text.split('@')[0]}<wbr />@{text.split('@')[1]}</> : text}
+                          </a>
+                        ) : (
+                          text
+                        )}
+                      </span>
+                    ))}
                   </dd>
                 </div>
               ))}

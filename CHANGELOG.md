@@ -2,6 +2,14 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.7.1 — 2026-10-13 · Real contact details
+
+### Changed
+- The Visit card now shows the real phone numbers (070 145 4255, 071 995 6936) and email (cfluffinton@gmail.com), replacing the placeholders.
+  - Each one is a link: tap to call or to write an email.
+  - Write takes the full row, so the email fits on one line. Numbers never wrap.
+- Address and hours are still placeholders.
+
 ## 1.7.0 — 2026-10-13 · Cat sounds in Daily rituals
 
 ### Added
