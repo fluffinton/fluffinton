@@ -2,6 +2,15 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.8.2 — 2026-10-14 · Hero text no longer overlaps
+
+### Fixed
+- **The hero paragraph ran into "The Purrfect"** on screens narrower than about 1680px (42px of overlap at 1100px).
+  - On desktop, the paragraph and buttons sat beside "Getaway" and were taller than that line.
+  - Now the hero is one stack at every width, as on tablets: headline ("Getaway" with the small indent), then the paragraph, then the buttons.
+  - Checked at 1100, 1280×720 and 1920px, with the intro animation running.
+- **The hero blob had no rounded corners with reduced motion on.** It now rests on its first organic shape instead of showing as a hard square.
+
 ## 1.8.1 — 2026-10-14 · Cat sounds on by default
 
 ### Changed

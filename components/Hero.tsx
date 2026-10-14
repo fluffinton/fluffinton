@@ -395,7 +395,8 @@ export default function Hero() {
           className="absolute right-[1%] top-[4%] aspect-square w-[clamp(220px,32vw,540px)] max-[700px]:-right-[26%] max-[700px]:top-[5%] max-[700px]:w-[250px]"
         >
           <div data-pop className="size-full">
-            <div className="size-full animate-blob bg-primary-soft" />
+            {/* Resting shape = the first blob keyframe, so it stays soft when motion is reduced */}
+            <div className="size-full animate-blob rounded-[42%_58%_63%_37%/41%_44%_56%_59%] bg-primary-soft" />
           </div>
         </div>
 
@@ -634,64 +635,66 @@ export default function Hero() {
             </svg>
           </p>
 
-          <h1
-            ref={title}
-            id="hero-title"
-            data-reveal
-            data-cursor="text"
-            aria-label="The Purrfect Getaway"
-            className="w-fit max-w-full font-display font-soft text-hero"
-          >
-            <MaskLine>
-              <SplitWord text="The" /> <SplitWord text="Purrfect" italic />
-            </MaskLine>
-            <MaskLine className="pl-[calc(0.08em_+_1.1em)] lg:pl-[calc(0.08em_+_max(2.4em,410px))]">
-              <SplitWord text="Getaway" />
-            </MaskLine>
-          </h1>
+          {/* Headline, paragraph, buttons: one stack at every width. (On desktop the paragraph used to sit
+              beside "Getaway", and below ~1680px it ran into "The Purrfect".) */}
+          <div className="relative">
+            <h1
+              ref={title}
+              id="hero-title"
+              data-reveal
+              data-cursor="text"
+              aria-label="The Purrfect Getaway"
+              className="w-fit max-w-full font-display font-soft text-hero"
+            >
+              <MaskLine>
+                <SplitWord text="The" /> <SplitWord text="Purrfect" italic />
+              </MaskLine>
+              <MaskLine className="pl-[calc(0.08em_+_1.1em)]">
+                <SplitWord text="Getaway" />
+              </MaskLine>
+            </h1>
 
-          <div className="mt-[clamp(20px,3.4vh,36px)] flex max-w-[380px] flex-col gap-[22px] lg:absolute lg:bottom-[calc(var(--text-hero)*0.16)] lg:left-0 lg:m-0 lg:w-[370px]">
             <p
               data-reveal
               data-fade="late"
-              className="text-[17px] leading-[1.55] text-muted"
+              className="mt-[clamp(20px,3.4vh,36px)] max-w-[380px] text-[17px] leading-[1.55] text-muted"
             >
               Sun-warmed suites, slow mornings and a care team that learns every
               whisker. They check in. You finally switch off.
             </p>
-            <div data-reveal data-fade="late" className="flex flex-wrap gap-3">
-              <a
-                href="#visit"
-                data-cursor="magnet"
-                data-magnetic
-                className="btn-primary group h-[52px] pl-6 pr-2"
-              >
-                Book a stay
-                <span className="grid size-9 place-items-center rounded-full bg-on-primary text-primary transition-[transform,background-color,color] duration-500 ease-pounce group-hover:-rotate-45 group-hover:bg-primary group-hover:text-on-primary">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-              </a>
-              <a
-                href="#suites"
-                data-cursor="magnet"
-                data-magnetic
-                className="btn-ghost h-[52px] px-6"
-              >
-                Tour the suites
-              </a>
-            </div>
+          </div>
+          <div data-reveal data-fade="late" className="mt-[22px] flex flex-wrap gap-3">
+            <a
+              href="#visit"
+              data-cursor="magnet"
+              data-magnetic
+              className="btn-primary group h-[52px] pl-6 pr-2"
+            >
+              Book a stay
+              <span className="grid size-9 place-items-center rounded-full bg-on-primary text-primary transition-[transform,background-color,color] duration-500 ease-pounce group-hover:-rotate-45 group-hover:bg-primary group-hover:text-on-primary">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+            <a
+              href="#suites"
+              data-cursor="magnet"
+              data-magnetic
+              className="btn-ghost h-[52px] px-6"
+            >
+              Tour the suites
+            </a>
           </div>
         </div>
       </div>
