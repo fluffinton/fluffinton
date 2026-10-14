@@ -32,7 +32,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next)
     } catch {
-      /* private mode — the choice simply isn't remembered */
+      /* private mode - the choice simply isn't remembered */
     }
     setTheme(next)
   }

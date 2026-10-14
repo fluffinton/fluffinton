@@ -16,13 +16,37 @@ const TRAIL: PawSegment[] = [
   { anchor: 'bottom', points: [[400, 58], [620, 62], [1000, 56], [1380, 62]] },
 ]
 
-/* Illustrative suite names — replace with the real line-up. Prices stay placeholders until confirmed. */
+/* Illustrative suite names - replace with the real line-up. Prices stay placeholders until confirmed. */
 const SUITES = [
-  { slug: 'window-seat', name: 'The Window Seat', line: 'A sunlit sill for professional bird-watchers.', tag: 'Sunlit', Art: WindowSeatArt },
-  { slug: 'cloud-loft', name: 'The Cloud Loft', line: 'Stacked cushions, high and snug — for the climbers.', tag: 'Cosy', Art: CloudLoftArt },
-  { slug: 'reading-nook', name: 'The Reading Nook', line: 'Low light and a deep armchair for the quiet ones.', tag: 'Quiet', Art: ReadingNookArt },
-  { slug: 'penthouse-perch', name: 'The Penthouse Perch', line: 'The tallest perch, for cats who like to supervise.', tag: 'Lofty', Art: PenthousePerchArt },
-]
+  {
+    slug: "window-seat",
+    name: "The Window Seat",
+    line: "A sunlit sill for professional bird-watchers.",
+    tag: "Sunlit",
+    Art: WindowSeatArt,
+  },
+  {
+    slug: "cloud-loft",
+    name: "The Cloud Loft",
+    line: "Stacked cushions, high and snug - for the climbers.",
+    tag: "Cosy",
+    Art: CloudLoftArt,
+  },
+  {
+    slug: "reading-nook",
+    name: "The Reading Nook",
+    line: "Low light and a deep armchair for the quiet ones.",
+    tag: "Quiet",
+    Art: ReadingNookArt,
+  },
+  {
+    slug: "penthouse-perch",
+    name: "The Penthouse Perch",
+    line: "The tallest perch, for cats who like to supervise.",
+    tag: "Lofty",
+    Art: PenthousePerchArt,
+  },
+];
 
 const Arrow = ({ flip = false }: { flip?: boolean }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={flip ? 'rotate-180' : ''}>
@@ -31,7 +55,7 @@ const Arrow = ({ flip = false }: { flip?: boolean }) => (
 )
 
 /**
- * 02 — Suites. A draggable, flickable rail of suite cards (GSAP Draggable + Inertia, snapping card by card),
+ * 02 - Suites. A draggable, flickable rail of suite cards (GSAP Draggable + Inertia, snapping card by card),
  * with previous/next buttons, a counter and a progress line. The rail bleeds off the right edge.
  */
 export default function Suites() {
@@ -131,25 +155,36 @@ export default function Suites() {
       aria-labelledby="suites-title"
       className="relative overflow-hidden px-[clamp(16px,4.4vw,64px)] py-[clamp(80px,12vh,140px)]"
     >
-      <Clouds clouds={['left-[-6%] top-[6%] h-[360px] w-[520px]', 'right-[-8%] bottom-[-12%] h-[460px] w-[660px]']} />
+      <Clouds
+        clouds={[
+          "left-[-6%] top-[6%] h-[360px] w-[520px]",
+          "right-[-8%] bottom-[-12%] h-[460px] w-[660px]",
+        ]}
+      />
       <PawTrail segments={TRAIL} />
 
       <div className="relative z-[2] flex flex-col gap-14">
         <SectionHeading
           id="suites-title"
-          eyebrow="02 — Suites"
-          lines={[<>Suites they’ll pretend</>, <>not to <Em>love</Em>.</>]}
+          eyebrow="02 - Suites"
+          lines={[
+            <>Suites they’ll pretend</>,
+            <>
+              not to <Em>love</Em>.
+            </>,
+          ]}
           aside={
             <div className="flex flex-col gap-6">
               <p className="text-body text-muted">
-                Calm, light-filled rooms, each with its own personality. Drag through them and pick the one that suits theirs.
+                Calm, light-filled rooms, each with its own personality. Drag
+                through them and pick the one that suits theirs.
               </p>
               <div className="flex items-center gap-3">
                 {[-1, 1].map((dir) => (
                   <button
                     key={dir}
                     type="button"
-                    aria-label={dir < 0 ? 'Previous suite' : 'Next suite'}
+                    aria-label={dir < 0 ? "Previous suite" : "Next suite"}
                     disabled={dir < 0 ? index <= 0 : index >= maxIndex}
                     onClick={() => go(dir)}
                     data-cursor="magnet"
@@ -159,7 +194,10 @@ export default function Suites() {
                     <Arrow flip={dir < 0} />
                   </button>
                 ))}
-                <span className="ml-2 font-mono text-mono text-muted" aria-live="polite">
+                <span
+                  className="ml-2 font-mono text-mono text-muted"
+                  aria-live="polite"
+                >
                   0{index + 1} / 0{SUITES.length}
                 </span>
               </div>
@@ -169,7 +207,10 @@ export default function Suites() {
 
         {/* The rail bleeds past the right gutter */}
         <div ref={viewport} className="-mr-[clamp(16px,4.4vw,64px)]">
-          <div ref={track} className="flex w-max cursor-grab touch-pan-y select-none gap-6 active:cursor-grabbing">
+          <div
+            ref={track}
+            className="flex w-max cursor-grab touch-pan-y select-none gap-6 active:cursor-grabbing"
+          >
             {SUITES.map(({ slug, name, line, tag, Art }, i) => (
               <a
                 key={slug}
@@ -188,9 +229,15 @@ export default function Suites() {
                 </div>
                 <div className="flex items-end justify-between gap-4 px-2">
                   <div>
-                    <p className="mb-1.5 font-mono text-[12px] tracking-[0.08em] text-muted">0{i + 1}</p>
-                    <h3 className="mb-2 font-display font-soft text-[30px] leading-[1.05]">{name}</h3>
-                    <p className="text-[15px] leading-normal text-muted">{line}</p>
+                    <p className="mb-1.5 font-mono text-[12px] tracking-[0.08em] text-muted">
+                      0{i + 1}
+                    </p>
+                    <h3 className="mb-2 font-display font-soft text-[30px] leading-[1.05]">
+                      {name}
+                    </h3>
+                    <p className="text-[15px] leading-normal text-muted">
+                      {line}
+                    </p>
                   </div>
                   <span
                     aria-hidden="true"
@@ -199,7 +246,9 @@ export default function Suites() {
                     <Arrow />
                   </span>
                 </div>
-                <p className="px-2 font-mono text-mono text-muted">From [PRICE] / night</p>
+                <p className="px-2 font-mono text-mono text-muted">
+                  From [PRICE] / night
+                </p>
               </a>
             ))}
           </div>
@@ -212,9 +261,11 @@ export default function Suites() {
               style={{ width: `${((index + 1) / (maxIndex + 1)) * 100}%` }}
             />
           </div>
-          <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">Drag to explore</span>
+          <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
+            Drag to explore
+          </span>
         </div>
       </div>
     </section>
-  )
+  );
 }

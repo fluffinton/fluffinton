@@ -17,7 +17,7 @@ const SWELL = 450
 
 /**
  * Navy footer with a giant italic Fraunces wordmark. The letters rise in on first view, and under a
- * fine pointer they swell toward the cursor (weight 300 → 750) — the hero's "fluff up" one last time.
+ * fine pointer they swell toward the cursor (weight 300 → 750) - the hero's "fluff up" one last time.
  */
 export default function Footer() {
   const root = useRef<HTMLElement>(null)
@@ -76,10 +76,16 @@ export default function Footer() {
   const toTop = () => (lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: 'smooth' }))
 
   return (
-    <footer ref={root} className="group/footer relative overflow-hidden bg-footer px-[clamp(16px,4.4vw,64px)] pb-8 pt-[72px] text-on-footer">
+    <footer
+      ref={root}
+      className="group/footer relative overflow-hidden bg-footer px-[clamp(16px,4.4vw,64px)] pb-8 pt-[72px] text-on-footer"
+    >
       <div className="relative flex flex-col gap-10">
         <div className="flex flex-wrap items-center justify-between gap-6">
-          <nav aria-label="Footer" className="flex flex-wrap gap-[clamp(16px,3vw,40px)]">
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap gap-[clamp(16px,3vw,40px)]"
+          >
             {LINKS.map((l) => (
               <a
                 key={l.href}
@@ -91,18 +97,42 @@ export default function Footer() {
               </a>
             ))}
           </nav>
-          <button type="button" onClick={toTop} data-cursor="link" className="inline-flex min-h-11 items-center gap-2 text-[15px] font-medium">
+          <button
+            type="button"
+            onClick={toTop}
+            data-cursor="link"
+            className="inline-flex min-h-11 items-center gap-2 text-[15px] font-medium"
+          >
             Back to top
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M12 19V5M6 11l6-6 6 6" />
             </svg>
           </button>
         </div>
 
-        <p data-word aria-label={WORD} className="overflow-hidden whitespace-nowrap pb-[0.08em] font-display font-wonk text-[clamp(80px,16.5vw,280px)] italic leading-[0.9] tracking-[-0.045em]">
+        <p
+          data-word
+          aria-label={WORD}
+          className="overflow-hidden whitespace-nowrap pb-[0.08em] font-display font-wonk text-[clamp(80px,16.5vw,280px)] italic leading-[0.9] tracking-[-0.045em]"
+        >
           <span aria-hidden="true">
             {Array.from(WORD).map((ch, i) => (
-              <span key={i} data-fchar className="inline-block" style={{ fontWeight: 'var(--w, 300)' }}>
+              <span
+                key={i}
+                data-fchar
+                className="inline-block"
+                style={{ fontWeight: "var(--w, 300)" }}
+              >
                 {ch}
               </span>
             ))}
@@ -117,10 +147,10 @@ export default function Footer() {
         </p>
 
         <div className="flex flex-wrap justify-between gap-4 border-t border-on-footer/15 pt-6 font-mono text-[12px] tracking-[0.08em] text-ink-300">
-          <span>© [YEAR] Fluffinton · Luxury cat boarding</span>
-          <span>Made with soft serifs &amp; springs</span>
+          <span>© 2026 Fluffinton · Cat boarding</span>
+          <span>Made with love by Hesh &amp; Su</span>
         </div>
       </div>
     </footer>
-  )
+  );
 }

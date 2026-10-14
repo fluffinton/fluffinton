@@ -12,7 +12,7 @@ import { gsap, useGSAP } from '@/lib/gsap'
  * - The glow shimmers with laser speckle, redrawn ~14×/s like the film grain.
  * - Every press brings the Persian's paw down on the dot. Like a real laser, the dot stays on top of the paw.
  *
- * Opt elements in with data attributes — no wiring per component:
+ * Opt elements in with data attributes - no wiring per component:
  *   data-cursor="link"   glow swells and breathes
  *   data-cursor="magnet" same look as link; add data-magnetic so the element pulls toward the pointer
  *   data-cursor="text"   glow spreads wide and soft across the headline
@@ -21,7 +21,7 @@ import { gsap, useGSAP } from '@/lib/gsap'
  * Only runs for fine pointers without reduced motion; otherwise the native cursor stays.
  */
 
-/** Laser red as an RGB triplet for canvas drawing — the same value as --color-laser-red. */
+/** Laser red as an RGB triplet for canvas drawing - the same value as --color-laser-red. */
 const RED = '255, 45, 70'
 const HOT = '255, 196, 204' // the dot's hot ring and bright speckle grains
 const DOT = 24 // px box of the cursor image; the hotspot is its centre

@@ -9,7 +9,7 @@ const RADIUS = 170 // cursor influence radius
 /**
  * A breathing field of fine dots behind the hero.
  * - Dots swell and fade in a slow diagonal wave (drawn on GSAP's ticker, so it shares Lenis' clock).
- * - Near the cursor they grow, turn Fluffinton Sky and part outward — like stroking fur.
+ * - Near the cursor they grow, turn Fluffinton Sky and part outward - like stroking fur.
  * - Pauses when off-screen; draws a single static frame under reduced motion.
  * Fills its positioned parent.
  */

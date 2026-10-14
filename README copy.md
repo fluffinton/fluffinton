@@ -1,6 +1,6 @@
 # Fluffinton
 
-Luxury cat boarding — a fluid, physics-y, Awwwards-style site built with Next.js (App Router), Tailwind CSS v4, GSAP and Lenis.
+Cat boarding - a fluid, physics-y, Awwwards-style site built with Next.js (App Router), Tailwind CSS v4, GSAP and Lenis.
 
 - **Design canvas:** https://claude.ai/artifact/PaCSK2fFJoT7icShVnTZtg
 - **Design system:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)
@@ -23,11 +23,11 @@ Open http://localhost:3000. `npm run typecheck` runs TypeScript; `npm run build`
 app/
   globals.css          Tailwind v4 tokens: palette, Day/Night semantics, type, eases, atmosphere, cursor
   layout.tsx           Fonts (next/font), no-flash theme script, Lenis provider
-  icon.svg             Favicon — the small-size logo mark
+  icon.svg             Favicon - the small-size logo mark
   page.tsx             Cursor + Grain + Hero + sections (with paw-print trails) + Footer
 components/
   SmoothScroll.tsx     ReactLenis root on the GSAP ticker, synced with ScrollTrigger, smooth anchors
-  Cursor.tsx           Magnetic cursor — opt in with data-cursor / data-magnetic
+  Cursor.tsx           Magnetic cursor - opt in with data-cursor / data-magnetic
   Logo.tsx             LogoMark (Persian head on a Sky badge, odd eyes) + horizontal lockup
   ThemeToggle.tsx      Day/Night switch with circular View Transition
   DateRangePicker.tsx  Check-in / check-out fields + themed range calendar (Visit form)

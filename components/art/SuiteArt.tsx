@@ -1,5 +1,5 @@
 /**
- * Suite illustrations — flat shapes with a fine outline, coloured only by tokens so they follow Day/Night.
+ * Suite illustrations - flat shapes with a fine outline, coloured only by tokens so they follow Day/Night.
  * All share a 400×300 viewBox and fill their (positioned) media frame.
  */
 const line = { stroke: 'var(--art-line)' }

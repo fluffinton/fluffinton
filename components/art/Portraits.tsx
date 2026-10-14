@@ -1,5 +1,5 @@
 /**
- * Illustrated placeholder portraits for the two founders — swap for real photos when ready
+ * Illustrated placeholder portraits for the two founders - swap for real photos when ready
  * (keep the 1 : 1.18 frame). Drawn in the house style: flat token colours, fine outline.
  */
 const line = { stroke: 'var(--art-line)' }
@@ -9,7 +9,7 @@ const svgProps = {
   className: 'absolute inset-0 size-full transition-transform duration-[900ms] ease-fluff group-hover:scale-[1.05]',
 } as const
 
-/** Heshan — Chief Treat Officer: holding the treat jar, treats in mid-air. */
+/** Heshan - Chief Treat Officer: holding the treat jar, treats in mid-air. */
 export function PortraitHeshan() {
   return (
     <svg {...svgProps}>
@@ -31,7 +31,7 @@ export function PortraitHeshan() {
   )
 }
 
-/** Saumya — Head of Cuddles & Calm: with the odd-eyed white Persian on her shoulder. */
+/** Saumya - Head of Cuddles & Calm: with the odd-eyed white Persian on her shoulder. */
 export function PortraitSaumya() {
   return (
     <svg {...svgProps}>

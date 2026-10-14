@@ -20,20 +20,28 @@ const TRAIL: PawSegment[] = [
 /** The whole team: the two founders. Portraits are illustrated placeholders until real photos arrive. */
 const TEAM = [
   {
-    name: 'Heshan',
-    role: 'Co-founder · Chief Treat Officer',
-    bio: 'Fluent in slow-blink and a professional loser of staring contests. Builds cardboard castles on request and remembers every guest’s favourite chin-scratch spot. When the cats nap, he tinkers with this website — the cursor following you around is his doing.',
-    facts: ['Slow-blink: fluent', 'Staring contests won: 0', 'Treat stash: classified'],
+    name: "Heshan",
+    role: "Co-founder · Chief Treat Officer",
+    bio: "Fluent in slow-blink and a professional loser of staring contests. Builds cardboard castles on request and remembers every guest’s favourite chin-scratch spot. When the cats nap, he tinkers with this website - the cursor following you around is his doing.",
+    facts: [
+      "Slow-blink: fluent",
+      "Staring contests won: 0",
+      "Treat stash: classified",
+    ],
     Portrait: PortraitHeshan,
   },
   {
-    name: 'Saumya',
-    role: 'Co-founder · Head of Cuddles & Calm',
-    bio: 'Can tell a hungry meow from a merely dramatic one at forty paces. Runs nap time like clockwork, hums lullabies that work on cats and humans alike, and has yet to meet a cat who didn’t pick her lap first.',
-    facts: ['Laps claimed: all of them', 'Lullaby success rate: 100%', 'Drama detector: on'],
+    name: "Saumya",
+    role: "Co-founder · Head of Cuddles & Calm",
+    bio: "Can tell a hungry meow from a merely dramatic one at forty paces. Runs nap time like clockwork, hums lullabies that work on cats and humans alike, and has yet to meet a cat who didn’t pick her lap first.",
+    facts: [
+      "Laps claimed: all of them",
+      "Lullaby success rate: 100%",
+      "Drama detector: on",
+    ],
     Portrait: PortraitSaumya,
   },
-]
+];
 
 const icon = (d: ReactNode) => (
   <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -43,24 +51,36 @@ const icon = (d: ReactNode) => (
 
 const VALUES = [
   {
-    title: 'Known by name',
-    text: 'Every guest has a carer who learns their quirks, not just their feeding times.',
-    icon: icon(<><path d="M4 20V9l4 3h8l4-3v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" /><path d="M9.5 16.5h.01M14.5 16.5h.01" /></>),
+    title: "Known by name",
+    text: "Every guest has a carer who learns their quirks, not just their feeding times.",
+    icon: icon(
+      <>
+        <path d="M4 20V9l4 3h8l4-3v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
+        <path d="M9.5 16.5h.01M14.5 16.5h.01" />
+      </>,
+    ),
   },
   {
-    title: 'Calm by design',
-    text: 'Soft light, quiet suites and nothing rushed — a hotel, never a kennel.',
-    icon: icon(<path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z" />),
+    title: "Calm by design",
+    text: "Soft light, quiet suites and nothing rushed - a hotel, never a kennel.",
+    icon: icon(
+      <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z" />,
+    ),
   },
   {
-    title: 'Never left wondering',
-    text: 'You’ll always know how their day went — and who they spent it with.',
-    icon: icon(<><path d="M4 6h16v12H4z" /><path d="M4 7l8 6 8-6" /></>),
+    title: "Never left wondering",
+    text: "You’ll always know how their day went - and who they spent it with.",
+    icon: icon(
+      <>
+        <path d="M4 6h16v12H4z" />
+        <path d="M4 7l8 6 8-6" />
+      </>,
+    ),
   },
-]
+];
 
 /**
- * 04 — Care team: Heshan and Saumya. Two portrait cards (portrait + name, role, quirky bio and fun-fact
+ * 04 - Care team: Heshan and Saumya. Two portrait cards (portrait + name, role, quirky bio and fun-fact
  * chips) rise in on entry; each portrait drifts slowly inside its frame as you scroll. Values row below.
  */
 export default function CareTeam() {
@@ -115,17 +135,28 @@ export default function CareTeam() {
       aria-labelledby="care-title"
       className="relative overflow-hidden px-[clamp(16px,4.4vw,64px)] py-[clamp(80px,12vh,140px)]"
     >
-      <Clouds clouds={['left-[30%] top-[-14%] h-[420px] w-[700px]', 'right-[-12%] bottom-[10%] h-[420px] w-[520px]']} />
+      <Clouds
+        clouds={[
+          "left-[30%] top-[-14%] h-[420px] w-[700px]",
+          "right-[-12%] bottom-[10%] h-[420px] w-[520px]",
+        ]}
+      />
       <PawTrail segments={TRAIL} />
 
       <div className="relative z-[2] flex flex-col gap-14">
         <SectionHeading
           id="care-title"
-          eyebrow="04 — Care team"
-          lines={[<>Every whisker,</>, <><Em>noticed</Em>.</>]}
+          eyebrow="04 - Care team"
+          lines={[
+            <>Every whisker,</>,
+            <>
+              <Em>noticed</Em>.
+            </>,
+          ]}
           aside={
             <p className="text-body text-muted">
-              Fluffinton is two cat people, not a call centre. Meet the humans your cat will be bossing around.
+              Fluffinton is two cat people, not a call centre. Meet the humans
+              your cat will be bossing around.
             </p>
           }
         />
@@ -141,15 +172,30 @@ export default function CareTeam() {
                 <div data-portrait className="absolute -inset-[6%]">
                   <Portrait />
                 </div>
-                <span className="absolute right-3.5 top-3.5 font-mono text-[11px] text-muted">[Photo]</span>
+                <span className="absolute right-3.5 top-3.5 font-mono text-[11px] text-muted">
+                  [Photo]
+                </span>
               </div>
               <div className="flex flex-col gap-3 py-3">
-                <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-primary-deep">{role}</p>
-                <h3 className="font-display font-soft text-[44px] leading-none tracking-[-0.01em]">{name}</h3>
-                <p className="text-[15.5px] leading-relaxed text-muted">{bio}</p>
-                <ul className="mt-1 flex flex-wrap gap-2" aria-label={`Fun facts about ${name}`}>
+                <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-primary-deep">
+                  {role}
+                </p>
+                <h3 className="font-display font-soft text-[44px] leading-none tracking-[-0.01em]">
+                  {name}
+                </h3>
+                <p className="text-[15.5px] leading-relaxed text-muted">
+                  {bio}
+                </p>
+                <ul
+                  className="mt-1 flex flex-wrap gap-2"
+                  aria-label={`Fun facts about ${name}`}
+                >
                   {facts.map((fact) => (
-                    <li key={fact} data-fact className="inline-flex h-8 items-center rounded-full bg-primary-soft px-3 font-mono text-[12px] text-primary-deep">
+                    <li
+                      key={fact}
+                      data-fact
+                      className="inline-flex h-8 items-center rounded-full bg-primary-soft px-3 font-mono text-[12px] text-primary-deep"
+                    >
                       {fact}
                     </li>
                   ))}
@@ -159,7 +205,10 @@ export default function CareTeam() {
           ))}
         </div>
 
-        <div data-values className="grid gap-6 border-t border-line pt-10 md:grid-cols-3">
+        <div
+          data-values
+          className="grid gap-6 border-t border-line pt-10 md:grid-cols-3"
+        >
           {VALUES.map((v) => (
             <div key={v.title} className="group flex items-start gap-[18px]">
               <span
@@ -169,13 +218,17 @@ export default function CareTeam() {
                 {v.icon}
               </span>
               <div>
-                <h3 className="mb-1.5 mt-1 font-display font-soft text-[24px]">{v.title}</h3>
-                <p className="text-[15px] leading-relaxed text-muted">{v.text}</p>
+                <h3 className="mb-1.5 mt-1 font-display font-soft text-[24px]">
+                  {v.title}
+                </h3>
+                <p className="text-[15px] leading-relaxed text-muted">
+                  {v.text}
+                </p>
               </div>
             </div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -75,14 +75,17 @@ export default function PawTrail({ segments }: { segments: PawSegment[] }) {
       mm.add(
         { motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-reduced-motion: reduce)' },
         (ctx) => {
-          const { motion } = ctx.conditions as { motion: boolean; reduce: boolean }
-          const els = gsap.utils.toArray<SVGSVGElement>('[data-paw-print]')
+          const { motion } = ctx.conditions as {
+            motion: boolean;
+            reduce: boolean;
+          };
+          const els = gsap.utils.toArray<SVGSVGElement>("[data-paw-print]");
           if (!motion) {
-            gsap.set(els, { autoAlpha: 0.8 })
-            return
+            gsap.set(els, { autoAlpha: 0.8 });
+            return;
           }
           // Long, overlapping fades (stagger 0.4 / duration 1) spread from "section entering" to
-          // "section mostly passed" — roughly one print per 100px of scroll, never a burst.
+          // "section mostly passed" - roughly one print per 100px of scroll, never a burst.
           gsap.fromTo(
             els,
             { autoAlpha: 0, scale: 0.6 },
@@ -90,11 +93,16 @@ export default function PawTrail({ segments }: { segments: PawSegment[] }) {
               autoAlpha: 1,
               scale: 1,
               duration: 1,
-              ease: 'silk',
+              ease: "silk",
               stagger: 0.4,
-              scrollTrigger: { trigger: section, start: 'top 85%', end: 'bottom 30%', scrub: 1.4 },
+              scrollTrigger: {
+                trigger: section,
+                start: "top 85%",
+                end: "bottom 30%",
+                scrub: 1.4,
+              },
             },
-          )
+          );
         },
       )
       return () => mm.revert()

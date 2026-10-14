@@ -2,7 +2,7 @@
   "name": "fluffinton",
   "version": "1.0.0",
   "private": true,
-  "description": "Fluffinton — luxury cat boarding. Phase 1: design system, global setup, custom cursor and hero.",
+  "description": "Fluffinton - Cat boarding. Phase 1: design system, global setup, custom cursor and hero.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

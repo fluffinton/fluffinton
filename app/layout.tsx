@@ -3,7 +3,7 @@ import { DM_Mono, Fraunces, Instrument_Sans } from 'next/font/google'
 import SmoothScroll from '@/components/SmoothScroll'
 import './globals.css'
 
-/* Display serif — variable, with the SOFT (rounded serifs) and WONK axes the brand relies on. */
+/* Display serif - variable, with the SOFT (rounded serifs) and WONK axes the brand relies on. */
 const fraunces = Fraunces({
   subsets: ['latin'],
   style: ['normal', 'italic'],
@@ -12,14 +12,14 @@ const fraunces = Fraunces({
   display: 'swap',
 })
 
-/* UI + body sans — variable 400–700. */
+/* UI + body sans - variable 400–700. */
 const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
   variable: '--font-instrument-sans',
   display: 'swap',
 })
 
-/* Meta mono — indices, eyebrows, prices, code. */
+/* Meta mono - indices, eyebrows, prices, code. */
 const dmMono = DM_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
@@ -28,9 +28,10 @@ const dmMono = DM_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Fluffinton — Luxury cat boarding',
-  description: 'Sun-warmed suites, slow mornings and a care team that learns every whisker.',
-}
+  title: "Fluffinton - Cat boarding",
+  description:
+    "Sun-warmed suites, slow mornings and a care team that learns every whisker.",
+};
 
 export const viewport: Viewport = {
   themeColor: [

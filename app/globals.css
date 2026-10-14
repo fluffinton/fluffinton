@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 /*
- * Fluffinton design system — Tailwind v4 tokens.
+ * Fluffinton design system - Tailwind v4 tokens.
  * Layers:
- *   1. Raw palette (@theme)          — the ONLY place hex values live.
- *   2. Semantic tokens (:root / dark) — what components read; Night mode swaps these.
- *   3. Semantic utilities (@theme inline) — bg-canvas, text-ink, bg-primary, …
+ * 1. Raw palette (@theme) - the ONLY place hex values live. * 2. Semantic tokens (:root / dark) - what components read;
+ Night mode swaps these. * 3. Semantic utilities (@theme inline) - bg-canvas,
+ text-ink,
+ bg-primary,
+ …
  * Full rationale: DESIGN_SYSTEM.md
  */
 
@@ -18,26 +20,28 @@
 
   --color-white: #ffffff;
 
-  /* Mist — cool, sky-tinted neutrals (v1.1 replaced Cream: no warm tones anywhere) */
+  /* Mist - cool, sky-tinted neutrals (v1.1 replaced Cream: no warm tones anywhere) */
   --color-mist-50: #f8fbfd;
   --color-mist-100: #f2f7fb; /* bands by day, the ink at night */
   --color-mist-200: #e6eef5;
   --color-mist-300: #d3dfea;
   --color-mist-400: #b7c7d6;
 
-  /* Illustration only — the Persian's right eye. Never UI. */
+  /* Illustration only - the Persian's right eye. Never UI. */
   --color-persian-gold: #f2b33d;
-  /* Cursor only — the laser dot. A crimson-leaning red (no orange), so it sits beside Sky without warming the page. */
+  /* Cursor only - the laser dot. A crimson-leaning red (no orange), so it sits beside Sky without warming the page. */
   --color-laser-red: #ff2d46;
 
   --color-sky-50: #f0f8ff;
   --color-sky-100: #ddf0fe;
   --color-sky-200: #bce2fc;
   --color-sky-300: #8fcffa; /* links at night */
-  --color-sky-400: #5cb9f7; /* Fluffinton Sky — primary */
+  --color-sky-400: #5cb9f7;
+    /* Fluffinton Sky - primary */
   --color-sky-500: #2f9de8;
   --color-sky-600: #1f83cc;
-  --color-sky-700: #1a6aa6; /* Sky Deep — links by day */
+  --color-sky-700: #1a6aa6;
+    /* Sky Deep - links by day */
   --color-sky-800: #17507c;
   --color-sky-900: #123a59;
 
@@ -46,9 +50,11 @@
   --color-ink-600: #2a3d52;
   --color-ink-700: #1b2e40;
   --color-ink-800: #142434; /* night surface */
-  --color-ink-900: #0f2236; /* Midnight Ink — day text */
+  --color-ink-900: #0f2236;
+    /* Midnight Ink - day text */
   --color-ink-925: #0f1c2a;
-  --color-ink-950: #0b1520; /* Night — dark canvas */
+  --color-ink-950: #0b1520;
+    /* Night - dark canvas */
 
   /* Fonts come from next/font CSS variables set on <html> in app/layout.tsx */
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -83,7 +89,7 @@
   --text-mono: 0.8125rem;
   --text-mono--line-height: 1.4;
 
-  /* Easing — identical curves to the GSAP set in lib/gsap.ts */
+  /* Easing - identical curves to the GSAP set in lib/gsap.ts */
   --ease-fluff: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-silk: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-purr: cubic-bezier(0.65, 0, 0.35, 1);
@@ -147,9 +153,11 @@
   --muted: var(--color-ink-500);        /* 6.74:1 (6.25:1 on mist) */
   --line: rgb(15 34 54 / 0.14);
   --line-strong: rgb(15 34 54 / 0.3);
-  --primary: var(--color-sky-400);      /* fill only — never text on white (2.16:1) */
+  --primary: var(--color-sky-400);
+    /* fill only - never text on white (2.16:1) */
   --on-primary: var(--color-ink-900);   /* 7.48:1 on primary */
-  --primary-deep: var(--color-sky-700); /* links, focus, italic accents — 5.74:1 */
+  --primary-deep: var(--color-sky-700);
+    /* links, focus, italic accents - 5.74:1 */
   --primary-soft: var(--color-sky-100);
   --yarn-line: var(--color-sky-600);
   --yarn-hi: var(--color-sky-100);
@@ -163,9 +171,11 @@
   --eye-gold: var(--color-persian-gold);
   /* Atmosphere + illustration */
   --art-line: var(--color-ink-900);     /* outlines in suite art and portraits */
-  --beam: var(--color-sky-100);         /* hero window light — pale sky by day */
+  --beam: var(--color-sky-100);
+    /* hero window light - pale sky by day */
   --mote: var(--color-sky-400);         /* dust motes in the light */
-  --paw: var(--color-sky-300);          /* paw-print trails — Sky 300 so the cat's path reads clearly */
+  --paw: var(--color-sky-300);
+    /* paw-print trails - Sky 300 so the cat's path reads clearly */
   --paw-alt: var(--color-sky-300);      /* trails on Mist bands (kept separate for tuning) */
   --footer: var(--color-ink-900);
   --on-footer: var(--color-mist-100);
@@ -178,7 +188,8 @@
   --canvas: var(--color-ink-950);
   --canvas-alt: var(--color-ink-925);
   --surface: var(--color-ink-800);
-  --ink: var(--color-mist-100);         /* Mist becomes the ink — 17.05:1 */
+  --ink: var(--color-mist-100);
+    /* Mist becomes the ink - 17.05:1 */
   --muted: var(--color-ink-300);        /* 8.28:1 */
   --line: rgb(242 247 251 / 0.14);
   --line-strong: rgb(242 247 251 / 0.32);
@@ -287,7 +298,7 @@
   .btn-primary:hover::before { transform: none; }
   .btn-primary:active { scale: 0.96; }
 
-  /* Outline pill — border firms up to ink on hover. */
+    /* Outline pill - border firms up to ink on hover. */
   .btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -366,7 +377,7 @@ html.cursor-hidden .cursor-root { opacity: 0; }
 @keyframes laser-pulse {
   50% { scale: 1.8; }
 }
-/* "Bat!", "Pet", "Drag" — a Sky tag beside the dot. */
+/* "Bat!", "Pet", "Drag" - a Sky tag beside the dot. */
 .laser-tag {
   position: absolute;
   left: 14px;

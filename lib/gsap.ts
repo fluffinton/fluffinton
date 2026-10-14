@@ -1,5 +1,5 @@
 /**
- * GSAP setup — the single place plugins and the Fluffinton ease set are registered.
+ * GSAP setup - the single place plugins and the Fluffinton ease set are registered.
  * Import gsap from here (never straight from 'gsap') so the custom eases always exist.
  *
  * Every ease is mirrored as a CSS custom property in app/globals.css (--ease-*),
@@ -31,7 +31,7 @@ if (typeof window !== 'undefined') {
   gsap.defaults({ ease: 'fluff', duration: 0.6 })
 }
 
-/** Duration tokens (seconds) — mirrored by the Motion board on the canvas. */
+/** Duration tokens (seconds) - mirrored by the Motion board on the canvas. */
 export const DUR = {
   micro: 0.25,
   ui: 0.45,
