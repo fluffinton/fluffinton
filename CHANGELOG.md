@@ -2,6 +2,14 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.8.1 — 2026-10-14 · Cat sounds on by default
+
+### Changed
+- The Daily rituals sound switch now starts on.
+  - Browsers only allow sound after a visitor's first click or key press, so the sounds begin then (if Daily rituals is on screen). Scrolling alone won't start them.
+  - If that first press is on the switch itself, it turns sound off without playing anything first.
+  - Turning it off is remembered for the visit.
+
 ## 1.8.0 - 2026-10-14 · A real map on Visit
 
 ### Added

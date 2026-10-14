@@ -58,7 +58,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body className="bg-canvas text-ink">
+      {/* Extensions like Grammarly add attributes to <body> before React loads; ignore that mismatch. */}
+      <body className="bg-canvas text-ink" suppressHydrationWarning>
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

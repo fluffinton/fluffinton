@@ -45,7 +45,7 @@ const SCENES = [
   },
 ] as const
 
-/** Session key for the sound switch: remembered for the visit, off for every new one. */
+/** Session key for the sound switch: on by default, and remembered for the visit once someone turns it off. */
 const SOUND_KEY = 'fluffinton-sound'
 
 const STARS: [number, number][] = [[12, 12], [28, 26], [44, 9], [58, 30], [86, 34], [22, 46], [92, 10]]
@@ -67,7 +67,7 @@ export default function Rituals() {
   const pin = useRef<ScrollTrigger | null>(null)
   const lenis = useLenis()
   const [m, setM] = useState(0)
-  const [sound, setSound] = useState(false)
+  const [sound, setSound] = useState(true)
   const audio = useRef<CatSounds | null>(null)
   const moment = useRef(0)
   moment.current = m
@@ -90,7 +90,7 @@ export default function Rituals() {
 
   useEffect(() => {
     try {
-      if (sessionStorage.getItem(SOUND_KEY) === '1') setSound(true)
+      if (sessionStorage.getItem(SOUND_KEY) === '0') setSound(false)
     } catch {}
     return () => {
       audio.current?.close()
@@ -109,8 +109,10 @@ export default function Rituals() {
     }
     let seen = false
     const sync = () => audio.current?.hear(seen && !document.hidden)
-    // Switched on earlier in the visit: sound can only start after the next click or key press.
-    const wake = () => {
+    // Browsers only allow sound after the visitor's first click or key press, so it starts then.
+    // A press on the switch itself is left to the switch (it is turning sound off).
+    const wake = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.('[data-sound-toggle]')) return
       ensureAudio()
       sync()
     }
@@ -264,6 +266,7 @@ export default function Rituals() {
           <button
             type="button"
             onClick={toggleSound}
+            data-sound-toggle
             aria-pressed={sound}
             data-cursor="link"
             className="absolute right-[34px] top-[34px] z-[4] inline-flex h-9 items-center gap-2 rounded-full bg-surface px-4 font-mono text-[12px] uppercase tracking-[0.12em] text-ink"
