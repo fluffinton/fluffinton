@@ -321,14 +321,14 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, fieldClas
           className="absolute -inset-x-4 top-[calc(100%+12px)] origin-top rounded-[28px] border border-line bg-surface px-5 pb-4 pt-5 text-ink shadow-[var(--shadow-pop)]"
         >
           <div className="mb-2 flex items-center justify-between gap-4">
-            <p className="flex items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.1em] text-muted">
-              <b className={step(mode === 'in', !!checkIn)}>Check-in</b>
+            <p className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[12px] uppercase tracking-[0.1em] text-muted">
+              <b className={`whitespace-nowrap ${step(mode === 'in', !!checkIn)}`}>Check-in</b>
               <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-              <b className={step(mode === 'out', !!checkOut)}>Check-out</b>
+              <b className={`whitespace-nowrap ${step(mode === 'out', !!checkOut)}`}>Check-out</b>
             </p>
-            <div className="flex gap-2">
+            <div className="flex shrink-0 gap-2">
               {[-1, 1].map((dir) => (
                 <button
                   key={dir}

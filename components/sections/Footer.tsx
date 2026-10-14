@@ -123,7 +123,7 @@ export default function Footer() {
         <p
           data-word
           aria-label={WORD}
-          className="overflow-hidden whitespace-nowrap pb-[0.08em] font-display font-wonk text-[clamp(80px,16.5vw,280px)] italic leading-[0.9] tracking-[-0.045em]"
+          className="overflow-hidden whitespace-nowrap pb-[0.08em] font-display font-wonk text-[clamp(48px,16.5vw,280px)] italic leading-[0.9] tracking-[-0.045em]"
         >
           <span aria-hidden="true">
             {Array.from(WORD).map((ch, i) => (

@@ -131,6 +131,25 @@ export default function Suites() {
     { scope: root },
   )
 
+  /** Tabbing onto a card that is off the rail slides the rail to it (keyboard users can't drag). */
+  const show = contextSafe((i: number) => {
+    const drag = dragRef.current
+    const trackEl = track.current
+    if (!drag || !trackEl) return
+    const { step, minX } = measure()
+    const target = gsap.utils.clamp(minX, 0, -i * step)
+    if (Math.abs(target - drag.x) < 1) return
+    gsap.to(trackEl, {
+      x: target,
+      duration: 0.9,
+      ease: 'fluff',
+      onUpdate: () => {
+        drag.update()
+      },
+      onComplete: () => setIndex(Math.round(-target / step)),
+    })
+  })
+
   const go = contextSafe((dir: number) => {
     const drag = dragRef.current
     const trackEl = track.current
@@ -153,7 +172,7 @@ export default function Suites() {
       ref={root}
       id="suites"
       aria-labelledby="suites-title"
-      className="relative overflow-hidden px-[clamp(16px,4.4vw,64px)] py-[clamp(80px,12vh,140px)]"
+      className="relative overflow-clip px-[clamp(16px,4.4vw,64px)] py-[clamp(80px,12vh,140px)]"
     >
       <Clouds
         clouds={[
@@ -217,6 +236,7 @@ export default function Suites() {
                 href={`#${slug}`}
                 draggable={false}
                 data-card
+                onFocus={() => show(i)}
                 data-cursor="play"
                 data-cursor-label="Drag"
                 className="group flex w-[clamp(280px,30vw,440px)] shrink-0 flex-col gap-[18px] rounded-card border border-line bg-surface p-3 pb-[22px] transition-[translate,box-shadow] duration-[600ms] ease-fluff hover:-translate-y-1.5 hover:shadow-[var(--shadow-soft)]"

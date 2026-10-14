@@ -277,27 +277,27 @@ export default function Visit() {
             )}
           </form>
 
-          <div className="flex flex-col gap-6">
+          <div className="@container flex flex-col gap-6">
             <dl
               data-visit-card
-              className="grid grid-cols-2 gap-x-6 gap-y-7 rounded-[36px] border border-line bg-surface p-8"
+              className="grid grid-cols-1 gap-x-6 gap-y-7 rounded-[36px] @[26rem]:grid-cols-2 border border-line bg-surface p-8"
             >
               {CONTACT.map(({ term, lines }) => (
                 <div
                   key={term}
-                  className={`min-w-0 ${term === "Write" ? "col-span-2" : ""}`}
+                  className={`min-w-0 ${term === "Write" ? "@[26rem]:col-span-2" : ""}`}
                 >
                   <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
                     {term}
                   </dt>
-                  <dd className="mt-1.5 font-display font-soft text-[24px] leading-tight">
+                  <dd className={`mt-1.5 flex flex-col font-display font-soft text-[24px] leading-tight ${lines.some(([, href]) => href) ? 'gap-2' : ''}`}>
                     {lines.map(([text, href]) => (
                       <span key={text} className="block">
                         {href ? (
                           <a
                             href={href}
                             data-cursor="link"
-                            className={`${text.includes("@") ? "" : "whitespace-nowrap"} underline decoration-line-strong decoration-1 underline-offset-4 transition-colors duration-500 ease-silk hover:text-primary-deep hover:decoration-current`}
+                            className={`${text.includes("@") ? "" : "whitespace-nowrap"} -my-1.5 inline-block py-1.5 underline decoration-line-strong decoration-1 underline-offset-4 transition-colors duration-500 ease-silk hover:text-primary-deep hover:decoration-current`}
                           >
                             {/* An email may only wrap at its "@" */}
                             {text.includes("@") ? (

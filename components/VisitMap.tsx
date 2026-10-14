@@ -116,6 +116,7 @@ export default function VisitMap({ className = '' }: { className?: string }) {
             zoomControl: true,
             clickableIcons: false,
             gestureHandling: 'cooperative', // the page keeps scrolling; ctrl/⌘ + scroll zooms
+            keyboardShortcuts: canvas.current.clientWidth >= 480, // on small maps that link pushes Google's attribution off the edge
             backgroundColor: 'transparent',
           })
           addPin(map)
@@ -148,7 +149,7 @@ export default function VisitMap({ className = '' }: { className?: string }) {
       data-visit-card
       role="group"
       aria-label={`Map: Fluffinton, ${ADDRESS}`}
-      className={`relative h-60 overflow-hidden rounded-[36px] border border-line bg-surface ${className}`}
+      className={`relative h-60 overflow-hidden rounded-[20px] border border-line bg-surface ${className}`}
     >
       {/* Illustrated placeholder: shown until the map has drawn, and kept if it can't load */}
       <svg viewBox="0 0 520 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 size-full">

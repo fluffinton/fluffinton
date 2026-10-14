@@ -269,7 +269,7 @@ export default function Rituals() {
             data-sound-toggle
             aria-pressed={sound}
             data-cursor="link"
-            className="absolute right-[34px] top-[34px] z-[4] inline-flex h-9 items-center gap-2 rounded-full bg-surface px-4 font-mono text-[12px] uppercase tracking-[0.12em] text-ink"
+            className="absolute right-[34px] top-[30px] z-[4] inline-flex h-11 items-center gap-2 rounded-full bg-surface px-4 font-mono text-[12px] uppercase tracking-[0.12em] text-ink"
           >
             <svg
               width="16"

@@ -207,7 +207,7 @@ export default function CareTeam() {
 
         <div
           data-values
-          className="grid gap-6 border-t border-line pt-10 md:grid-cols-3"
+          className="grid gap-6 border-t border-line pt-10 lg:grid-cols-3"
         >
           {VALUES.map((v) => (
             <div key={v.title} className="group flex items-start gap-[18px]">

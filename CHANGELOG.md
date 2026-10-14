@@ -2,6 +2,23 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.9.0 — 2026-10-14 · Responsive audit
+
+Audited every section in Chrome at 320×568, 360×800, 375×812, 390×844, 430×932, 768×1024, 1024×768, 1280×720, 1366×768, 1440×900, 1920×1080 and 2560×1080. Checked for horizontal scroll, off-screen elements, overlapping or clipped text, and touch targets. Also checked the open mobile menu, the open date picker, and the sent form with a very long cat name.
+
+### Fixed
+- **Contact card:** one column until the card is 26rem wide (phones, and the narrow card at 1024px). It was splitting the address into a squeezed column. The email row was also forcing a hidden second column on phones.
+- **Footer wordmark:** it now scales all the way down. At 320px the badge was cut off at the edge.
+- **Date picker header:** "Check-in → Check-out" wraps as whole words on small phones. It was breaking inside words ("CHECK- / IN").
+- **Map:** the card uses the 20px media radius, which no longer cuts off Google's "Terms" link. Maps under 480px wide drop the "Keyboard shortcuts" link so the attribution fits.
+- **Care team values:** three columns from 1024px, stacked below. They were cramped at 768px.
+- **Touch targets:** the Daily rituals sound switch is 44px tall (was 36). The phone and email links have about 41px of tap height (was 29).
+- **Suites rail:** tabbing onto a card that's off screen slides the rail to it. The section uses `overflow: clip`, so focus can't scroll it sideways.
+
+### Checked, not changed
+- The suite cards past the screen edge belong to the drag/swipe rail, and the Previous/Next buttons work.
+- The "Not sure yet – help us choose" suite option is truncated by the browser's own dropdown on 320px phones. The full text shows when it opens.
+
 ## 1.8.2 — 2026-10-14 · Hero text no longer overlaps
 
 ### Fixed
