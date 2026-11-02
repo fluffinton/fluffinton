@@ -19,6 +19,20 @@ const PHONES = [
   ['071 995 6936', 'tel:+94719956936'],
 ]
 const EMAIL = 'cfluffinton@gmail.com'
+const SOCIALS = [
+  {
+    label: 'Instagram',
+    handle: '@c_fluffinton',
+    href: 'https://www.instagram.com/c_fluffinton',
+    icon: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="M17.5 6.5h.01" />
+      </>
+    ),
+  },
+]
 // TODO: swap in the real portfolio links.
 const MAKERS = [
   { name: 'Hesh', href: 'https://hesh.example.com' },
@@ -400,6 +414,36 @@ export default function Footer() {
                   </a>
                 ))}
               </div>
+              <p className={`${heading} mt-7`}>Follow</p>
+              <ul className="mt-1">
+                {SOCIALS.map((s) => (
+                  <li key={s.href}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="link"
+                      className={`${link} gap-2.5 text-[17px]`}
+                    >
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        {s.icon}
+                      </svg>
+                      <span className="sr-only">{s.label}: </span>
+                      {s.handle}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
