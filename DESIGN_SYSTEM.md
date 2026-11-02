@@ -1,4 +1,4 @@
-# Fluffinton Design System - v1.6
+# Fluffinton Design System - v1.7
 
 Cat boarding. Playful, sophisticated, soft to the touch.
 Live, interactive spec: [Fluffinton - Phase 1 canvas](https://claude.ai/artifact/PaCSK2fFJoT7icShVnTZtg) (boards 01–04 + hero prototype).
@@ -6,7 +6,7 @@ Code source of truth: `app/globals.css` (tokens) and `lib/gsap.ts` (motion).
 
 **Vibe:** clean mornings, sky-blue afternoons - cool, airy, no warm tones, like the coat of a white Persian. Rounded serifs that literally read fluffy, a crisp sans that stays quiet, and motion that lands like a cat - soft, sure, never in a hurry. Night mode is the same hotel with the lights down: the cat falls asleep.
 
-**Mascot:** an odd-eyed white Persian - round flat face, cheek fluff, chest ruff, plumed tail, sky collar. The cat's **right** eye is Persian Gold, its left eye Fluffinton Sky.
+**Mascot:** Casper, an odd-eyed white Persian - round flat face, cheek fluff, chest ruff, plumed tail, sky collar. His **right** eye is hazel (the viewer's left), his left eye Fluffinton Sky - Casper's own eye blue.
 
 Reference studied: catskills-showcase.pages.dev. Its condensed serif with italic emphasis words, expo-out entrances, gentle back-out overshoots, wiggles and rounded organic cards are reinterpreted here, not copied.
 
@@ -17,47 +17,47 @@ Reference studied: catskills-showcase.pages.dev. Its condensed serif with italic
 ### Brand colours
 | Name | Hex | Token | Use |
 |---|---|---|---|
-| Cloud White | `#FFFFFF` | `white` | The page, cards, the cat's coat |
+| Fur white | `#F8FAF5` | `fur` | The page, cards, the cat's coat - Casper's fur (was Cloud White `#FFFFFF`) |
 | Mist | `#F2F7FB` | `mist-100` | Quiet bands and insets by day, **the ink by night** |
-| Fluffinton Sky | `#5CB9F7` | `sky-400` | **Primary.** Buttons, highlights, the yarn, the cat's blue eye. Fill only |
+| Fluffinton Sky | `#91BBD7` | `sky-400` | **Primary.** Casper's eye blue (was `#5CB9F7`). Buttons, highlights, the yarn, the cat's blue eye. Fill only |
 | Midnight Ink | `#0F2236` | `ink-900` | Type and line art by day |
 | Night | `#0B1520` | `ink-950` | Page ground at night |
-| Persian Gold | `#F2B33D` | `persian-gold` | **Illustration only** - the cat's right eye. The one warm note; never UI |
+| Hazel | `#94775F` | `hazel` | **Illustration only** - the cat's right eye, Casper's hazel (was Persian Gold `#F2B33D`). Never UI |
 | Laser Red | `#FF2D46` | `laser-red` | **Cursor only** - the laser dot. Leans crimson (no orange). It shows up on every surface in the palette, Sky fills included, and it's the colour a cat chases. Never UI |
 
 ### Ramps
-- **Sky** 50 `#F0F8FF` · 100 `#DDF0FE` · 200 `#BCE2FC` · 300 `#8FCFFA` · **400 `#5CB9F7`** · 500 `#2F9DE8` · 600 `#1F83CC` · **700 `#1A6AA6`** · 800 `#17507C` · 900 `#123A59`
+- **Sky** 50 `#F4F8FB` · 100 `#E5EFF6` · 200 `#CCDFEC` · 300 `#A9CAE0` · **400 `#91BBD7`** · 500 `#5C95BB` · 600 `#497EA2` · **700 `#3C6784`** · 800 `#304F63` · 900 `#233948` *(v1.7: rebuilt around Casper's eye blue; each step keeps the old ramp's lightness)*
 - **Mist** 50 `#F8FBFD` · **100 `#F2F7FB`** · 200 `#E6EEF5` · 300 `#D3DFEA` · 400 `#B7C7D6` *(replaced Cream in v1.1)*
 - **Ink & Night** 300 `#9FB0C2` · 500 `#4E5D6E` · 600 `#2A3D52` · 700 `#1B2E40` · 800 `#142434` · **900 `#0F2236`** · 925 `#0F1C2A` · **950 `#0B1520`**
 
 ### Semantic tokens (what components read)
 | Token | Day | Night | Use | Contrast (Day / Night) |
 |---|---|---|---|---|
-| `--canvas` | `#FFFFFF` | `#0B1520` | Page ground | - |
+| `--canvas` | `#F8FAF5` | `#0B1520` | Page ground | - |
 | `--canvas-alt` | `#F2F7FB` | `#0F1C2A` | Mist bands, insets | - |
-| `--surface` | `#FFFFFF` | `#142434` | Cards (+ hairline border by day), menus, inputs | - |
-| `--ink` | `#0F2236` | `#F2F7FB` | Primary text, line art | 16.12 / 17.05 AAA |
-| `--muted` | `#4E5D6E` | `#9FB0C2` | Secondary text | 6.74 AA / 8.28 AAA |
+| `--surface` | `#F8FAF5` | `#142434` | Cards (+ hairline border by day), menus, inputs | - |
+| `--ink` | `#0F2236` | `#F2F7FB` | Primary text, line art | 15.34 / 17.05 AAA |
+| `--muted` | `#4E5D6E` | `#9FB0C2` | Secondary text | 6.42 AA / 8.28 AAA |
 | `--line` | ink 14% | mist 14% | Hairlines | - |
 | `--line-strong` | ink 30% | mist 32% | Outlines, ghost buttons | - |
-| `--primary` | `#5CB9F7` | `#5CB9F7` | Buttons, highlights | fill only / 8.52 on Night |
-| `--on-primary` | `#0F2236` | `#0B1520` | Text on Sky | 7.48 / 8.52 AAA |
-| `--primary-deep` | `#1A6AA6` | `#8FCFFA` | Links, focus ring, italic accents | 5.74 AA (5.33 on Mist) / 10.92 AAA |
-| `--primary-soft` | `#DDF0FE` | `#15324A` | Tints, selected states, the cushion | ink on it 13.80 / 12.27 |
+| `--primary` | `#91BBD7` | `#91BBD7` | Buttons, highlights | fill only / 9.01 on Night |
+| `--on-primary` | `#0F2236` | `#0B1520` | Text on Sky | 7.90 / 9.01 AAA |
+| `--primary-deep` | `#3C6784` | `#A9CAE0` | Links, focus ring, italic accents | 5.77 AA (5.62 on Mist) / 10.69 AAA |
+| `--primary-soft` | `#E5EFF6` | `#22323D` | Tints, selected states, the cushion | ink on it 13.83 / 12.23 |
 
-Illustration tokens: `--cat-fill` (white / mist-200 at night), `--cat-line` (Midnight, both modes), `--eye-blue`, `--eye-gold`, `--cushion` (sky-100 / ink-700), `--cushion-edge`, `--art-line` (outlines in suite art and portraits: Midnight by day, mist-400 at night).
+Illustration tokens: `--cat-fill` (fur white / mist-200 at night), `--cat-line` (Midnight, both modes), `--eye-blue`, `--eye-gold`, `--cushion` (sky-100 / ink-700), `--cushion-edge`, `--art-line` (outlines in suite art and portraits: Midnight by day, mist-400 at night).
 
-Atmosphere tokens: `--beam` (window light: sky-100 by day, navy `#1C3F72` at night), `--mote` (sky-400 / sky-300), `--paw` (sky-300 / sky-800). Footer: `--footer` (Midnight / `#070E16`), `--on-footer` (mist-100). Shadows: `--shadow-soft` (cards), `--shadow-pop` (floating panels, i.e. the date picker). The Daily rituals window sun is a warm `#FFE8A6` - illustration only, like Persian Gold.
+Atmosphere tokens: `--beam` (window light: sky-100 by day, `#314B5D` at night), `--mote` (sky-400 / sky-300), `--paw` (sky-300 / sky-800). Footer: `--footer` (Midnight / `#070E16`), `--on-footer` (mist-100). Shadows: `--shadow-soft` (cards), `--shadow-pop` (floating panels, i.e. the date picker). The Daily rituals window sun is a warm `#FFE8A6` - illustration only, like Persian Gold.
 
 Tailwind utilities: `bg-canvas`, `bg-canvas-alt`, `bg-surface`, `text-ink`, `text-muted`, `border-line`, `border-line-strong`, `bg-primary`, `text-on-primary`, `text-primary-deep`, `bg-primary-soft`. Raw ramps (`bg-sky-200`, `text-ink-500`, …) exist for illustration only - components use semantic tokens.
 
 ### Pairing rules
-- ✅ Midnight on Sky (7.48:1) - the only text colour a Sky fill carries.
-- ❌ White on Sky (2.16:1) - fails at every size.
-- ✅ Sky Deep for links on White (5.74:1; 5.33:1 on Mist); Sky 300 at night (10.92:1).
-- ❌ Sky as text on White (2.16:1) - decorative use only (yarn, sparkles, tints).
-- ❌ No warm neutrals (cream, beige, sand). Persian Gold appears only in the cat's eye, Laser Red only in the cursor.
-- ✅ Laser Red as a graphic on White (3.67:1), Mist (3.41:1) and Night (5.00:1) - clears the 3:1 bar for non-text graphics. Never text.
+- ✅ Midnight on Sky (7.90:1) - the only text colour a Sky fill carries.
+- ❌ White or Fur white on Sky (2.04:1 / 1.94:1) - fails at every size.
+- ✅ Sky Deep for links on Fur white (5.77:1; 5.62:1 on Mist); Sky 300 at night (10.69:1).
+- ❌ Sky as text on Fur white (1.94:1) - decorative use only (yarn, sparkles, tints).
+- ❌ No warm neutrals (cream, beige, sand). Hazel appears only in the cat's eye, Laser Red only in the cursor.
+- ✅ Laser Red as a graphic on Fur white (3.50:1), Mist (3.41:1) and Night (5.00:1) - clears the 3:1 bar for non-text graphics. Never text.
 
 All ratios are WCAG 2.x relative-luminance values, computed, not estimated.
 

@@ -15,7 +15,7 @@ const SCENES = [
     label: 'Morning',
     title: 'Slow breakfast',
     text: 'Breakfast served slowly, the way they like it, then a long stretch in the first patch of sun.',
-    sky: '#EAF5FE',
+    sky: '#EFF5F9',
     sun: [22, 60],
     alt: 'Morning: the white Persian, eyes open, beside a breakfast bowl in pale sunrise light.',
   },
@@ -23,7 +23,7 @@ const SCENES = [
     label: 'Midday',
     title: 'Play o’clock',
     text: 'Feathers, yarn and a carer who knows exactly which toy wins.',
-    sky: '#BCE2FC',
+    sky: '#CCDFEC',
     sun: [50, 14],
     alt: 'Midday: the cat wide awake next to a yarn ball under a high sun.',
   },
@@ -31,7 +31,7 @@ const SCENES = [
     label: 'Afternoon',
     title: 'The long nap',
     text: 'Quiet halls, soft light, nobody in a hurry.',
-    sky: '#DDF0FE',
+    sky: '#E5EFF6',
     sun: [78, 38],
     alt: 'Afternoon: the cat napping on its cushion in soft, low light.',
   },
@@ -219,7 +219,7 @@ export default function Rituals() {
 
   const scene = SCENES[m]
   const night = m === 3
-  const frameLine = night ? 'rgba(242,247,251,0.1)' : 'rgba(255,255,255,0.55)'
+  const frameLine = night ? 'rgba(242,247,251,0.1)' : 'rgba(248,250,245,0.55)'
 
   return (
     <section
@@ -369,7 +369,7 @@ export default function Rituals() {
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 h-[26%] border-t transition-colors duration-[1400ms] ease-purr"
               style={{
-                backgroundColor: night ? '#1b2e40' : '#ffffff',
+                backgroundColor: night ? '#1b2e40' : '#f8faf5',
                 borderColor: night ? 'rgba(242,247,251,0.1)' : 'rgba(15,34,54,0.12)',
               }}
             />
@@ -386,7 +386,7 @@ export default function Rituals() {
                 <circle cx="42" cy="10" r="3" fill="#b7c7d6" />
                 <path
                   d="M4 12H66C64 28 52 36 35 36C18 36 6 28 4 12Z"
-                  fill="#5cb9f7"
+                  fill="#91bbd7"
                   stroke="#0f2236"
                   strokeWidth="2"
                   strokeLinejoin="round"
@@ -397,11 +397,11 @@ export default function Rituals() {
                 aria-hidden="true"
                 className={`absolute right-[-14%] bottom-[8%] w-[16%] transition-[opacity,translate,scale] duration-700 ease-pounce ${m === 1 ? 'opacity-100' : 'translate-y-4 scale-75 opacity-0'}`}
               >
-                <circle cx="30" cy="30" r="26" fill="#5cb9f7" stroke="#0f2236" strokeWidth="2" />
+                <circle cx="30" cy="30" r="26" fill="#91bbd7" stroke="#0f2236" strokeWidth="2" />
                 <path
                   d="M5 30A25 8 0 0 0 55 30M7 22A24 12 0 0 0 53 36"
                   fill="none"
-                  stroke="#ddf0fe"
+                  stroke="#e5eff6"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                 />

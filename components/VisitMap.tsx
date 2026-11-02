@@ -20,12 +20,12 @@ const DAY: google.maps.MapTypeStyle[] = [
   ...QUIET,
   { elementType: 'geometry', stylers: [{ color: '#f2f7fb' }] },
   { elementType: 'labels.text.fill', stylers: [{ color: '#4e5d6e' }] },
-  { elementType: 'labels.text.stroke', stylers: [{ color: '#ffffff' }] },
-  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#bce2fc' }] },
-  { featureType: 'road', elementType: 'geometry.fill', stylers: [{ color: '#ffffff' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#f8faf5' }] },
+  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#ccdfec' }] },
+  { featureType: 'road', elementType: 'geometry.fill', stylers: [{ color: '#f8faf5' }] },
   { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#d3dfea' }] },
-  { featureType: 'road.highway', elementType: 'geometry.fill', stylers: [{ color: '#ddf0fe' }] },
-  { featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [{ color: '#8fcffa' }] },
+  { featureType: 'road.highway', elementType: 'geometry.fill', stylers: [{ color: '#e5eff6' }] },
+  { featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [{ color: '#a9cae0' }] },
   { featureType: 'landscape.man_made', elementType: 'geometry', stylers: [{ color: '#e6eef5' }] },
 ]
 const NIGHT: google.maps.MapTypeStyle[] = [
@@ -33,11 +33,11 @@ const NIGHT: google.maps.MapTypeStyle[] = [
   { elementType: 'geometry', stylers: [{ color: '#0f1c2a' }] },
   { elementType: 'labels.text.fill', stylers: [{ color: '#9fb0c2' }] },
   { elementType: 'labels.text.stroke', stylers: [{ color: '#0b1520' }] },
-  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#123a59' }] },
+  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#233948' }] },
   { featureType: 'road', elementType: 'geometry.fill', stylers: [{ color: '#1b2e40' }] },
   { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#142434' }] },
-  { featureType: 'road.highway', elementType: 'geometry.fill', stylers: [{ color: '#17507c' }] },
-  { featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [{ color: '#123a59' }] },
+  { featureType: 'road.highway', elementType: 'geometry.fill', stylers: [{ color: '#304f63' }] },
+  { featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [{ color: '#233948' }] },
   { featureType: 'landscape.man_made', elementType: 'geometry', stylers: [{ color: '#142434' }] },
 ]
 const stylesFor = () => (document.documentElement.dataset.theme === 'dark' ? NIGHT : DAY)

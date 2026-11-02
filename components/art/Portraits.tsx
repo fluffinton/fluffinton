@@ -78,7 +78,7 @@ export function PortraitSaumya() {
         strokeLinejoin="round"
         style={{ ...line, fill: 'var(--cat-fill)' }}
       />
-      <path d="M252 282L255 274L262 282M290 282L288 274L282 282" style={{ fill: 'var(--color-sky-200, #bce2fc)' }} />
+      <path d="M252 282L255 274L262 282M290 282L288 274L282 282" style={{ fill: 'var(--color-sky-200, #ccdfec)' }} />
       <circle cx="262" cy="308" r="3.4" strokeWidth="1.2" style={{ ...line, fill: 'var(--eye-gold)' }} />
       <circle cx="282" cy="308" r="3.4" strokeWidth="1.2" style={{ ...line, fill: 'var(--eye-blue)' }} />
       <path d="M298 330C330 340 336 372 316 390" fill="none" strokeWidth="9" strokeLinecap="round" style={line} />
