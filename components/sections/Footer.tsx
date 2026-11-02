@@ -4,7 +4,7 @@ import { Fragment, useRef, useState } from 'react'
 import { useLenis } from 'lenis/react'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { meow } from '@/lib/catSounds'
-import { LogoMark } from '@/components/Logo'
+import { Logo } from '@/components/Logo'
 import { Heart } from '@/components/HeroArt'
 import PeekCat, { LedgePaw, PEEK_LEDGE, PEEK_VIEWBOX } from '@/components/art/PeekCat'
 
@@ -90,7 +90,6 @@ export default function Footer() {
         // The logo badge lands last, as the full stop.
         gsap.from('[data-fdot]', {
           scale: 0,
-          rotation: -120,
           duration: 1.1,
           delay: 0.6,
           ease: 'pounce',
@@ -208,7 +207,7 @@ export default function Footer() {
   const toTop = () => (lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: 'smooth' }))
 
   return (
-    <footer ref={root} className="group/footer relative overflow-hidden bg-footer text-on-footer">
+    <footer ref={root} className="relative overflow-hidden bg-footer text-on-footer">
       {/* Soft shapes drifting behind everything */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute top-[30%] -left-[12%] aspect-square w-[46vw] animate-blob bg-on-footer/[0.035]" />
@@ -240,13 +239,10 @@ export default function Footer() {
                     </span>
                   </Fragment>
                 ))}
-                {/* The logo badge is the full stop; it tips its head when you hover the footer. */}
+                {/* The logo badge is the full stop (never rotated: brand/logo.md). */}
                 {li === LINES.length - 1 && (
-                  <span
-                    data-fdot
-                    className="ml-[0.06em] inline-block size-[0.4em] align-baseline transition-[rotate] duration-700 ease-pounce group-hover/footer:-rotate-[14deg]"
-                  >
-                    <LogoMark size="100%" />
+                  <span data-fdot className="ml-[0.06em] inline-block size-[0.4em] align-baseline">
+                    <Logo size="100%" variant="badge" />
                   </span>
                 )}
               </span>
@@ -340,7 +336,7 @@ export default function Footer() {
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr] lg:gap-x-8">
             <div className="col-span-2 flex flex-wrap items-center gap-x-5 gap-y-4 lg:col-span-1 lg:flex-col lg:items-start">
-              <LogoMark size={64} title="Fluffinton" />
+              <Logo size={64} variant="badge" title="Fluffinton" />
               <p className="max-w-[24ch] text-[15px] leading-relaxed text-on-footer/75">
                 A soft place to land while you&rsquo;re away.
               </p>

@@ -2,6 +2,19 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.11.0 — 2026-11-02 · New logo: Casper
+
+### Changed
+- **Logo:** the Sky badge Persian is replaced by Casper, the odd-eyed white kitten (hazel eye on the viewer's left, sky blue on the right), drawn in bold cocoa outlines. Sources of truth live in `brand/`: `logo.svg`, `logo.png` and `logo.md` (the brand guide). Colours, type and copy are unchanged; the new palette is a separate step.
+- **`components/Logo.tsx`:** `Logo` (`size` = height, `variant` plain / badge / auto, optional `title`) and `LogoLockup` (logo + Fraunces wordmark) replace `LogoMark`. On dark backgrounds the face sits in a Cream circle, as the brand guide asks: always in the footer, and in the header at night.
+- **Inline once:** `components/LogoSprite.tsx` (in `app/layout.tsx`) defines the 135 KB artwork once per page; each logo draws it with `<use>`, so it stays out of the client bundle.
+- **Header:** the logo is 40 px tall as before; it is wider (1.14 : 1), so the wordmark sits 6 px further right in Day.
+- **Footer:** the full stop no longer rotates on entry or hover (the guide says never rotate the logo); it still pops in.
+- **Icons:** `app/icon.svg` is the full logo; new `app/favicon.ico` (32 px) and `app/apple-icon.png` (180 px on Cream). The small simplified mark is gone.
+
+### Added
+- **`scripts/brand-assets.mjs`:** rebuilds `components/logo-art.ts`, `app/icon.svg`, `app/favicon.ico` and `app/apple-icon.png` from `brand/`. Run `node scripts/brand-assets.mjs` after the logo changes.
+
 ## 1.10.1 — 2026-11-02 · Formatting and linting
 
 ### Added

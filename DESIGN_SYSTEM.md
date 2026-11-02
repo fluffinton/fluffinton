@@ -194,14 +194,16 @@ Paw trails must read as **behind** content and stay in empty space: top/bottom m
 
 | Element | Value |
 |---|---|
-| Mark | The odd-eyed white Persian's head (same geometry as the hero cat) on a Sky `#5CB9F7` circle |
-| Coat / line | Cloud White, Midnight `#0F2236` outline |
-| Eyes | Cat's **right** eye Persian Gold `#F2B33D` (viewer's left) · left eye Sky - never swap or match |
-| Inner ears | Sky 200 `#BCE2FC` |
+| Mark | Casper, the fluffy odd-eyed white kitten, face on (aspect 1.14 : 1). Source of truth: `brand/logo.svg`, rules in `brand/logo.md` |
+| Fur / line | Fur white `#F8FAF5`, shade `#E1E0DC`, Cocoa `#38150E` outline |
+| Eyes | Casper's **right** eye hazel `#94775F` (viewer's left) · left eye sky `#91BBD7` - never swap or match |
+| Ears / nose / mouth | `#CCAEA4` / `#D8ABA7` / `#C7828E` |
+| Badge | Cream `#FCEBD9` circle, used on dark backgrounds |
 | Wordmark | Fraunces italic 480, SOFT 100 / WONK 1, −0.02em |
 
-- **Lockups:** horizontal (badge = 1.48 × wordmark size; header 40 px + 27 px) · stacked (badge above wordmark + "Cat boarding" in mono caps) · mark only.
-- **Small sizes:** below 32 px drop the outline, pupils, glints and mouth, enlarge the eyes, deepen the blue eye to Sky Deep (`app/icon.svg`).
-- **Footer:** the badge is the giant wordmark's full stop (0.42 em, on the baseline).
-- **Rules:** clear space ≥ ¼ of the badge width · never match/swap the eyes · always keep the Sky badge (no bare head on colour or photos) · brand colours are fixed, not theme tokens.
-- **Code:** `components/Logo.tsx` (`LogoMark`, `Logo`). **Canvas:** board "05 Logo".
+- **Variants:** plain (the face alone, on light backgrounds) · badge (face in the Cream circle, on dark backgrounds: footer, Night header) · auto (plain in Day, badge in Night).
+- **Lockup:** horizontal, 40 px logo + 27 px wordmark (header).
+- **Footer:** the badge is the giant line's full stop (0.4 em, on the baseline).
+- **Rules:** clear space ≥ ¼ of the logo width · minimum 32 px tall · never swap the eyes, recolour, stretch, crop the ears, rotate or add effects · colours are fixed, not theme tokens.
+- **Icons:** `app/icon.svg` (full logo), `app/favicon.ico` (32 px), `app/apple-icon.png` (180 px on Cream). Rebuild with `node scripts/brand-assets.mjs`.
+- **Code:** `components/Logo.tsx` (`Logo`, `LogoLockup`), `components/LogoSprite.tsx` (artwork, once per page).

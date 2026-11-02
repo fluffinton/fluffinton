@@ -5,7 +5,7 @@ import { useRef, useState, type MouseEvent } from 'react'
 import { gsap, useGSAP, STAGGER } from '@/lib/gsap'
 import ThemeToggle from './ThemeToggle'
 import { Cat, Cushion, Heart, SmallYarn, Sparkle, Thread, WindowLight, YarnBall } from './HeroArt'
-import { LogoMark } from './Logo'
+import { LogoLockup } from './Logo'
 import { meow } from '@/lib/catSounds'
 import DotField from './atmosphere/DotField'
 
@@ -507,14 +507,8 @@ export default function Hero() {
         data-fade="early"
         className="relative z-10 flex items-center justify-between gap-4 px-[clamp(16px,4.4vw,64px)] pt-[22px]"
       >
-        <Link
-          href="/"
-          data-cursor="link"
-          className="inline-flex min-h-11 items-center gap-2.5"
-          aria-label="Fluffinton home"
-        >
-          <LogoMark size={40} />
-          <span className="font-display text-[27px] font-[480] tracking-[-0.02em] italic font-wonk">Fluffinton</span>
+        <Link href="/" data-cursor="link" className="inline-flex min-h-11 items-center" aria-label="Fluffinton home">
+          <LogoLockup />
         </Link>
         <nav aria-label="Primary" className="flex items-center gap-[clamp(14px,2.6vw,40px)] max-[900px]:hidden">
           {NAV.map((item) => (
