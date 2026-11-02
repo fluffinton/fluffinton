@@ -5,6 +5,7 @@ import { gsap, useGSAP, STAGGER } from '@/lib/gsap'
 import ThemeToggle from './ThemeToggle'
 import { Cat, Cushion, Heart, SmallYarn, Sparkle, Thread, WindowLight, YarnBall } from './HeroArt'
 import { LogoMark } from './Logo'
+import { meow } from '@/lib/catSounds'
 import DotField from './atmosphere/DotField'
 
 const NAV = [
@@ -346,6 +347,7 @@ export default function Hero() {
   /** Petting the cat: a happy wiggle and a few hearts. */
   const pet = contextSafe(() => {
     setPets((p) => p + 1)
+    meow()
     gsap.fromTo(
       catBtn.current,
       { rotation: -5, scale: 1.04 },

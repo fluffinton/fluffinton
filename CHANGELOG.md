@@ -2,6 +2,16 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.10.0 — 2026-10-14 · Peeking footer
+
+### Changed
+- **Footer:** rebuilt as a scene and a glass panel. The scene is the line "A lap for every cat." in giant italic Fraunces, which replaces the "Fluffinton" wordmark. The logo badge is still the full stop, and the letters still swell toward the cursor. As you scroll in, a frosted panel rises with the logo, links, address, hours, email and phones. The copyright and signature sit along its bottom edge.
+- **Signature:** "Hesh" and "Su" are now links. They point to placeholder URLs until the real portfolios are ready (`MAKERS` in `Footer.tsx`).
+
+### Added
+- **Peeking cat:** the house Persian rises behind the panel, so its body shows soft through the glass. It peeks over the edge and hooks its front paws on. Then it flicks its ears, looks left and right and says "mrrp?". At night it dozes with its eyes closed and Zs float up. Its eyes follow the pointer, and the ear twitches now and then. With reduced motion it sits still, fully up.
+- **Meows:** petting the hero cat, or booping the footer cat's nose, plays a meow (`meow()` in `lib/catSounds.ts`, the same voice as the Rituals morning mew). A boop also makes the cat squint happily and gives a heart.
+
 ## 1.9.0 — 2026-10-14 · Responsive audit
 
 Audited every section in Chrome at 320×568, 360×800, 375×812, 390×844, 430×932, 768×1024, 1024×768, 1280×720, 1366×768, 1440×900, 1920×1080 and 2560×1080. Checked for horizontal scroll, off-screen elements, overlapping or clipped text, and touch targets. Also checked the open mobile menu, the open date picker, and the sent form with a very long cat name.

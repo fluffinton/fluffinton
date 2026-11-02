@@ -1,5 +1,6 @@
 /**
  * Quiet cat sounds for "A day at Fluffinton", synthesised with Web Audio - no audio files.
+ * Also `meow()`: a one-off meow when the cat is petted.
  * Off until the visitor turns it on (browsers block sound before a click anyway).
  *   Morning    a sleepy mew and a bowl clink, now and then
  *   Midday     the yarn toy's little bell, a playful chirp
@@ -17,11 +18,66 @@ export type CatSounds = {
   close: () => void;
 };
 
+/** A soft "mew": the pitch rises then falls while a resonant filter opens and closes like a mouth. */
+function mewVoice(ctx: AudioContext, out: AudioNode) {
+  const at = ctx.currentTime;
+  const len = 0.7 + Math.random() * 0.3;
+  const p = 0.9 + Math.random() * 0.25;
+  const o = ctx.createOscillator();
+  o.type = "sawtooth";
+  o.frequency.setValueAtTime(470 * p, at);
+  o.frequency.linearRampToValueAtTime(700 * p, at + len * 0.35);
+  o.frequency.exponentialRampToValueAtTime(390 * p, at + len);
+  const vib = ctx.createOscillator();
+  vib.frequency.value = 6;
+  const vibDepth = ctx.createGain();
+  vibDepth.gain.value = 8;
+  vib.connect(vibDepth).connect(o.frequency);
+  const mouth = ctx.createBiquadFilter();
+  mouth.type = "lowpass";
+  mouth.Q.value = 7;
+  mouth.frequency.setValueAtTime(450, at);
+  mouth.frequency.linearRampToValueAtTime(2400, at + len * 0.3);
+  mouth.frequency.linearRampToValueAtTime(800, at + len);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(0.28, at + 0.09);
+  g.gain.setValueAtTime(0.28, at + len * 0.6);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+  o.connect(mouth).connect(g).connect(out);
+  for (const n of [o, vib]) {
+    n.start(at);
+    n.stop(at + len + 0.05);
+  }
+}
+
+const getAC = () =>
+  window.AudioContext ??
+  (window as unknown as { webkitAudioContext?: typeof AudioContext })
+    .webkitAudioContext;
+
+let petCtx: AudioContext | null = null;
+let petOut: GainNode | null = null;
+
+/**
+ * One meow, for petting the cat (hero "Pet", footer nose boop). Call it inside the click handler
+ * so the browser lets sound start. Independent of the Rituals sound switch: petting is a direct ask.
+ */
+export function meow() {
+  const AC = getAC();
+  if (!AC) return;
+  if (!petCtx) {
+    petCtx = new AC();
+    petOut = petCtx.createGain();
+    petOut.gain.value = 0.55;
+    petOut.connect(petCtx.destination);
+  }
+  void petCtx.resume();
+  mewVoice(petCtx, petOut!);
+}
+
 export function createCatSounds(): CatSounds | null {
-  const AC =
-    window.AudioContext ??
-    (window as unknown as { webkitAudioContext?: typeof AudioContext })
-      .webkitAudioContext;
+  const AC = getAC();
   if (!AC) return null;
   const ctx = new AC();
   const now = () => ctx.currentTime;
@@ -60,38 +116,7 @@ export function createCatSounds(): CatSounds | null {
     o.stop(at + decay + 0.05);
   };
 
-  /** A soft "mew": the pitch rises then falls while a resonant filter opens and closes like a mouth. */
-  const mew = (out: AudioNode) => {
-    const at = now();
-    const len = 0.7 + Math.random() * 0.3;
-    const p = 0.9 + Math.random() * 0.25;
-    const o = ctx.createOscillator();
-    o.type = "sawtooth";
-    o.frequency.setValueAtTime(470 * p, at);
-    o.frequency.linearRampToValueAtTime(700 * p, at + len * 0.35);
-    o.frequency.exponentialRampToValueAtTime(390 * p, at + len);
-    const vib = ctx.createOscillator();
-    vib.frequency.value = 6;
-    const vibDepth = ctx.createGain();
-    vibDepth.gain.value = 8;
-    vib.connect(vibDepth).connect(o.frequency);
-    const mouth = ctx.createBiquadFilter();
-    mouth.type = "lowpass";
-    mouth.Q.value = 7;
-    mouth.frequency.setValueAtTime(450, at);
-    mouth.frequency.linearRampToValueAtTime(2400, at + len * 0.3);
-    mouth.frequency.linearRampToValueAtTime(800, at + len);
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, at);
-    g.gain.exponentialRampToValueAtTime(0.28, at + 0.09);
-    g.gain.setValueAtTime(0.28, at + len * 0.6);
-    g.gain.exponentialRampToValueAtTime(0.0001, at + len);
-    o.connect(mouth).connect(g).connect(out);
-    for (const n of [o, vib]) {
-      n.start(at);
-      n.stop(at + len + 0.05);
-    }
-  };
+  const mew = (out: AudioNode) => mewVoice(ctx, out);
 
   /** The breakfast bowl: a light ceramic clink. */
   const clink = (out: AudioNode) => {
