@@ -151,7 +151,10 @@ export default function Cursor() {
           const tail = pts[0]
           const head = pts[pts.length - 1]
           // Two passes: a wide soft glow, then the hot thin streak.
-          for (const [width, alpha] of [[16, 0.16], [5, 0.7]]) {
+          for (const [width, alpha] of [
+            [16, 0.16],
+            [5, 0.7],
+          ]) {
             const grad = tctx.createLinearGradient(tail.x, tail.y, head.x, head.y)
             grad.addColorStop(0, `rgba(${RED}, 0)`)
             grad.addColorStop(1, `rgba(${RED}, ${alpha})`)
@@ -255,7 +258,11 @@ export default function Cursor() {
           if (!playful) {
             swat = gsap
               .timeline()
-              .fromTo(rippleEl, { x, y, scale: 0.3, autoAlpha: 0.9 }, { scale: 1, autoAlpha: 0, duration: 0.55, ease: 'power2.out' })
+              .fromTo(
+                rippleEl,
+                { x, y, scale: 0.3, autoAlpha: 0.9 },
+                { scale: 1, autoAlpha: 0, duration: 0.55, ease: 'power2.out' },
+              )
               .fromTo(haloEl, { scale: 1.2 }, { scale: 1, duration: 0.45, ease: 'silk' }, 0)
             return
           }
@@ -302,11 +309,11 @@ export default function Cursor() {
   return (
     <div ref={root} aria-hidden="true" className="cursor-root pointer-events-none fixed inset-0 z-[100]">
       <canvas ref={trail} className="absolute inset-0 size-full" />
-      <div ref={ripple} className="laser-ripple fixed left-0 top-0" />
-      <div ref={paw} className="laser-paw fixed left-0 top-0 w-14">
+      <div ref={ripple} className="laser-ripple fixed top-0 left-0" />
+      <div ref={paw} className="laser-paw fixed top-0 left-0 w-14">
         <Paw />
       </div>
-      <div ref={laser} data-mode="default" className="laser fixed left-0 top-0">
+      <div ref={laser} data-mode="default" className="laser fixed top-0 left-0">
         <div ref={halo} className="laser-halo" />
         <canvas ref={speckle} width={SPECKLE * 2} height={SPECKLE * 2} className="laser-speckle" />
         <span ref={label} className="laser-tag" />

@@ -28,10 +28,9 @@ const dmMono = DM_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Fluffinton - Cat boarding",
-  description:
-    "Sun-warmed suites, slow mornings and a care team that learns every whisker.",
-};
+  title: 'Fluffinton - Cat boarding',
+  description: 'Sun-warmed suites, slow mornings and a care team that learns every whisker.',
+}
 
 export const viewport: Viewport = {
   themeColor: [

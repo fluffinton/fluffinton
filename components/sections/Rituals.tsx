@@ -48,12 +48,36 @@ const SCENES = [
 /** Session key for the sound switch: on by default, and remembered for the visit once someone turns it off. */
 const SOUND_KEY = 'fluffinton-sound'
 
-const STARS: [number, number][] = [[12, 12], [28, 26], [44, 9], [58, 30], [86, 34], [22, 46], [92, 10]]
+const STARS: [number, number][] = [
+  [12, 12],
+  [28, 26],
+  [44, 9],
+  [58, 30],
+  [86, 34],
+  [22, 46],
+  [92, 10],
+]
 
 /** Paw prints along the top margin, behind the window, and out underneath - never across the text. */
 const TRAIL: PawSegment[] = [
-  { anchor: 'top', points: [[1410, 56], [1280, 64], [1160, 80], [1060, 100]] },
-  { anchor: 'bottom', points: [[1130, 106], [1000, 76], [860, 46], [720, 19]] },
+  {
+    anchor: 'top',
+    points: [
+      [1410, 56],
+      [1280, 64],
+      [1160, 80],
+      [1060, 100],
+    ],
+  },
+  {
+    anchor: 'bottom',
+    points: [
+      [1130, 106],
+      [1000, 76],
+      [860, 46],
+      [720, 19],
+    ],
+  },
 ]
 
 /**
@@ -70,7 +94,6 @@ export default function Rituals() {
   const [sound, setSound] = useState(true)
   const audio = useRef<CatSounds | null>(null)
   const moment = useRef(0)
-  moment.current = m
 
   /* ---- Cat sounds (lib/catSounds.ts): off by default, quiet, and only while the section is on screen ---- */
   const ensureAudio = () => {
@@ -90,6 +113,7 @@ export default function Rituals() {
 
   useEffect(() => {
     try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage only exists after hydration
       if (sessionStorage.getItem(SOUND_KEY) === '0') setSound(false)
     } catch {}
     return () => {
@@ -99,6 +123,7 @@ export default function Rituals() {
   }, [])
 
   useEffect(() => {
+    moment.current = m
     audio.current?.scene(m)
   }, [m])
 
@@ -205,10 +230,7 @@ export default function Rituals() {
     >
       <Clouds
         tone="canvas"
-        clouds={[
-          "right-[8%] top-[-10%] h-[420px] w-[620px]",
-          "left-[-10%] bottom-[-14%] h-[420px] w-[560px]",
-        ]}
+        clouds={['right-[8%] top-[-10%] h-[420px] w-[620px]', 'left-[-10%] bottom-[-14%] h-[420px] w-[560px]']}
       />
       <PawTrail segments={TRAIL} />
 
@@ -226,7 +248,7 @@ export default function Rituals() {
           />
           <div data-moments className="mt-10 border-b border-line">
             {SCENES.map((s, i) => {
-              const on = i === m;
+              const on = i === m
               return (
                 <button
                   key={s.label}
@@ -235,18 +257,18 @@ export default function Rituals() {
                   aria-pressed={on}
                   onClick={() => pick(i)}
                   data-cursor="link"
-                  className={`grid w-full grid-cols-[52px_minmax(0,1fr)] gap-4 border-t border-line py-[22px] text-left transition-colors duration-500 ease-silk hover:text-ink ${on ? "text-ink" : "text-muted"}`}
+                  className={`grid w-full grid-cols-[52px_minmax(0,1fr)] gap-4 border-t border-line py-[22px] text-left transition-colors duration-500 ease-silk hover:text-ink ${on ? 'text-ink' : 'text-muted'}`}
                 >
                   <span className="pt-2 font-mono text-mono">0{i + 1}</span>
                   <span>
-                    <span className="block font-display font-soft text-[30px] leading-[1.1]">
-                      <small className="mr-2.5 font-sans text-label font-semibold uppercase text-primary-deep">
+                    <span className="block font-display text-[30px] leading-[1.1] font-soft">
+                      <small className="mr-2.5 font-sans text-label font-semibold text-primary-deep uppercase">
                         {s.label}
                       </small>
                       {s.title}
                     </span>
                     <span
-                      className={`grid transition-[grid-template-rows,opacity] duration-700 ease-fluff ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                      className={`grid transition-[grid-template-rows,opacity] duration-700 ease-fluff ${on ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
                     >
                       <span className="overflow-hidden">
                         <span className="mt-3 block max-w-[420px] text-[16px] leading-relaxed text-muted">
@@ -256,7 +278,7 @@ export default function Rituals() {
                     </span>
                   </span>
                 </button>
-              );
+              )
             })}
           </div>
         </div>
@@ -269,7 +291,7 @@ export default function Rituals() {
             data-sound-toggle
             aria-pressed={sound}
             data-cursor="link"
-            className="absolute right-[34px] top-[30px] z-[4] inline-flex h-11 items-center gap-2 rounded-full bg-surface px-4 font-mono text-[12px] uppercase tracking-[0.12em] text-ink"
+            className="absolute top-[30px] right-[34px] z-[4] inline-flex h-11 items-center gap-2 rounded-full bg-surface px-4 font-mono text-[12px] tracking-[0.12em] text-ink uppercase"
           >
             <svg
               width="16"
@@ -289,7 +311,7 @@ export default function Rituals() {
                 <path d="M16 9.5l5 5M21 9.5l-5 5" />
               )}
             </svg>
-            {sound ? "Sound on" : "Sound off"}
+            {sound ? 'Sound on' : 'Sound off'}
           </button>
           <div
             role="img"
@@ -299,7 +321,7 @@ export default function Rituals() {
           >
             <span
               aria-hidden="true"
-              className="absolute bottom-[26%] left-1/2 top-0 w-2 -translate-x-1/2 transition-colors duration-[1400ms]"
+              className="absolute top-0 bottom-[26%] left-1/2 w-2 -translate-x-1/2 transition-colors duration-[1400ms]"
               style={{ background: frameLine }}
             />
             <span
@@ -310,7 +332,7 @@ export default function Rituals() {
 
             <div
               aria-hidden="true"
-              className={`absolute inset-0 transition-opacity duration-[1400ms] ease-purr ${night ? "opacity-100" : "opacity-0"}`}
+              className={`absolute inset-0 transition-opacity duration-[1400ms] ease-purr ${night ? 'opacity-100' : 'opacity-0'}`}
             >
               {STARS.map(([l, t], i) => (
                 <span
@@ -332,14 +354,14 @@ export default function Rituals() {
               style={{ left: `${scene.sun[0]}%`, top: `${scene.sun[1]}%` }}
             >
               <span
-                className={`absolute inset-0 rounded-full bg-[#ffe8a6] shadow-[0_0_0_18px_rgba(255,232,166,0.45),0_0_0_44px_rgba(255,232,166,0.18)] transition-opacity duration-1000 ${night ? "opacity-0" : "opacity-100"}`}
+                className={`absolute inset-0 rounded-full bg-[#ffe8a6] shadow-[0_0_0_18px_rgba(255,232,166,0.45),0_0_0_44px_rgba(255,232,166,0.18)] transition-opacity duration-1000 ${night ? 'opacity-0' : 'opacity-100'}`}
               />
               <span
-                className={`absolute inset-0 rounded-full bg-[#f2f7fb] shadow-[inset_-20px_-6px_0_0_#0f1c2a] transition-opacity duration-1000 ${night ? "opacity-100" : "opacity-0"}`}
+                className={`absolute inset-0 rounded-full bg-[#f2f7fb] shadow-[inset_-20px_-6px_0_0_#0f1c2a] transition-opacity duration-1000 ${night ? 'opacity-100' : 'opacity-0'}`}
               />
             </div>
 
-            <span className="absolute left-6 top-6 z-[3] inline-flex h-9 items-center rounded-full bg-surface px-4 font-mono text-[12px] uppercase tracking-[0.12em] text-ink">
+            <span className="absolute top-6 left-6 z-[3] inline-flex h-9 items-center rounded-full bg-surface px-4 font-mono text-[12px] tracking-[0.12em] text-ink uppercase">
               {scene.label}
             </span>
 
@@ -347,10 +369,8 @@ export default function Rituals() {
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 h-[26%] border-t transition-colors duration-[1400ms] ease-purr"
               style={{
-                backgroundColor: night ? "#1b2e40" : "#ffffff",
-                borderColor: night
-                  ? "rgba(242,247,251,0.1)"
-                  : "rgba(15,34,54,0.12)",
+                backgroundColor: night ? '#1b2e40' : '#ffffff',
+                borderColor: night ? 'rgba(242,247,251,0.1)' : 'rgba(15,34,54,0.12)',
               }}
             />
 
@@ -359,7 +379,7 @@ export default function Rituals() {
               <svg
                 viewBox="0 0 70 40"
                 aria-hidden="true"
-                className={`absolute bottom-[6%] left-[-20%] w-[22%] transition-[opacity,translate,scale] duration-700 ease-pounce ${m === 0 ? "opacity-100" : "translate-y-4 scale-75 opacity-0"}`}
+                className={`absolute bottom-[6%] left-[-20%] w-[22%] transition-[opacity,translate,scale] duration-700 ease-pounce ${m === 0 ? 'opacity-100' : 'translate-y-4 scale-75 opacity-0'}`}
               >
                 <circle cx="24" cy="10" r="3" fill="#b7c7d6" />
                 <circle cx="33" cy="8" r="3" fill="#b7c7d6" />
@@ -375,16 +395,9 @@ export default function Rituals() {
               <svg
                 viewBox="0 0 60 60"
                 aria-hidden="true"
-                className={`absolute bottom-[8%] right-[-14%] w-[16%] transition-[opacity,translate,scale] duration-700 ease-pounce ${m === 1 ? "opacity-100" : "translate-y-4 scale-75 opacity-0"}`}
+                className={`absolute right-[-14%] bottom-[8%] w-[16%] transition-[opacity,translate,scale] duration-700 ease-pounce ${m === 1 ? 'opacity-100' : 'translate-y-4 scale-75 opacity-0'}`}
               >
-                <circle
-                  cx="30"
-                  cy="30"
-                  r="26"
-                  fill="#5cb9f7"
-                  stroke="#0f2236"
-                  strokeWidth="2"
-                />
+                <circle cx="30" cy="30" r="26" fill="#5cb9f7" stroke="#0f2236" strokeWidth="2" />
                 <path
                   d="M5 30A25 8 0 0 0 55 30M7 22A24 12 0 0 0 53 36"
                   fill="none"
@@ -395,12 +408,12 @@ export default function Rituals() {
               </svg>
               <div
                 aria-hidden="true"
-                className={`absolute left-[62%] top-[-6%] flex items-end gap-[3px] transition-opacity duration-700 ${m >= 2 ? "opacity-100" : "opacity-0"}`}
+                className={`absolute top-[-6%] left-[62%] flex items-end gap-[3px] transition-opacity duration-700 ${m >= 2 ? 'opacity-100' : 'opacity-0'}`}
               >
                 {[18, 24, 30].map((size, i) => (
                   <span
                     key={size}
-                    className={`inline-block animate-zzz font-display italic leading-none ${night ? "text-sky-300" : "text-sky-700"}`}
+                    className={`inline-block animate-zzz font-display leading-none italic ${night ? 'text-sky-300' : 'text-sky-700'}`}
                     style={{ fontSize: size, animationDelay: `${i * 0.8}s` }}
                   >
                     z
@@ -416,5 +429,5 @@ export default function Rituals() {
         </div>
       </div>
     </section>
-  );
+  )
 }

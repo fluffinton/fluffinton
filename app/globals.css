@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /*
  * Fluffinton design system - Tailwind v4 tokens.
@@ -37,11 +37,11 @@
   --color-sky-200: #bce2fc;
   --color-sky-300: #8fcffa; /* links at night */
   --color-sky-400: #5cb9f7;
-    /* Fluffinton Sky - primary */
+  /* Fluffinton Sky - primary */
   --color-sky-500: #2f9de8;
   --color-sky-600: #1f83cc;
   --color-sky-700: #1a6aa6;
-    /* Sky Deep - links by day */
+  /* Sky Deep - links by day */
   --color-sky-800: #17507c;
   --color-sky-900: #123a59;
 
@@ -51,10 +51,10 @@
   --color-ink-700: #1b2e40;
   --color-ink-800: #142434; /* night surface */
   --color-ink-900: #0f2236;
-    /* Midnight Ink - day text */
+  /* Midnight Ink - day text */
   --color-ink-925: #0f1c2a;
   --color-ink-950: #0b1520;
-    /* Night - dark canvas */
+  /* Night - dark canvas */
 
   /* Fonts come from next/font CSS variables set on <html> in app/layout.tsx */
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -96,7 +96,49 @@
   --ease-pounce: cubic-bezier(0.34, 1.35, 0.64, 1);
   --ease-drift: cubic-bezier(0.37, 0, 0.63, 1);
   /* elastic.out(1, 0.45) sampled to 41 stops */
-  --ease-knead: linear(0, 0.21 2.5%, 0.458 5%, 0.703 7.5%, 0.913 10%, 1.073 12.5%, 1.177 15%, 1.228 17.5%, 1.235 20%, 1.21 22.5%, 1.166 25%, 1.114 27.5%, 1.062 30%, 1.018 32.5%, 0.985 35%, 0.963 37.5%, 0.952 40%, 0.951 42.5%, 0.956 45%, 0.965 47.5%, 0.976 50%, 0.987 52.5%, 0.996 55%, 1.003 57.5%, 1.008 60%, 1.01 62.5%, 1.01 65%, 1.009 67.5%, 1.007 70%, 1.005 72.5%, 1.003 75%, 1.001 77.5%, 0.999 80%, 0.998 82.5%, 0.998 85%, 0.998 87.5%, 0.998 90%, 0.998 92.5%, 0.999 95%, 0.999 97.5%, 1);
+  --ease-knead: linear(
+    0,
+    0.21 2.5%,
+    0.458 5%,
+    0.703 7.5%,
+    0.913 10%,
+    1.073 12.5%,
+    1.177 15%,
+    1.228 17.5%,
+    1.235 20%,
+    1.21 22.5%,
+    1.166 25%,
+    1.114 27.5%,
+    1.062 30%,
+    1.018 32.5%,
+    0.985 35%,
+    0.963 37.5%,
+    0.952 40%,
+    0.951 42.5%,
+    0.956 45%,
+    0.965 47.5%,
+    0.976 50%,
+    0.987 52.5%,
+    0.996 55%,
+    1.003 57.5%,
+    1.008 60%,
+    1.01 62.5%,
+    1.01 65%,
+    1.009 67.5%,
+    1.007 70%,
+    1.005 72.5%,
+    1.003 75%,
+    1.001 77.5%,
+    0.999 80%,
+    0.998 82.5%,
+    0.998 85%,
+    0.998 87.5%,
+    0.998 90%,
+    0.998 92.5%,
+    0.999 95%,
+    0.999 97.5%,
+    1
+  );
 
   --radius-card: 1.75rem;
   --radius-panel: 2.25rem;
@@ -110,54 +152,104 @@
   --animate-heart: heart 1.3s var(--ease-fluff) forwards;
 
   @keyframes twinkle {
-    0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0deg); }
-    50% { opacity: 1; transform: scale(1) rotate(45deg); }
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.6) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1) rotate(45deg);
+    }
   }
   @keyframes blob {
-    0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg); }
-    50% { border-radius: 58% 42% 38% 62% / 55% 38% 62% 45%; transform: rotate(8deg); }
+    0%,
+    100% {
+      border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+      transform: rotate(0deg);
+    }
+    50% {
+      border-radius: 58% 42% 38% 62% / 55% 38% 62% 45%;
+      transform: rotate(8deg);
+    }
   }
   @keyframes cue {
-    0% { transform: translateY(0); opacity: 0; }
-    25% { opacity: 1; }
-    80%, 100% { transform: translateY(12px); opacity: 0; }
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    80%,
+    100% {
+      transform: translateY(12px);
+      opacity: 0;
+    }
   }
   @keyframes tail {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-10deg); }
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(-10deg);
+    }
   }
   @keyframes blink {
-    0%, 93%, 100% { transform: scaleY(1); }
-    96% { transform: scaleY(0.08); }
+    0%,
+    93%,
+    100% {
+      transform: scaleY(1);
+    }
+    96% {
+      transform: scaleY(0.08);
+    }
   }
   @keyframes zzz {
-    0% { opacity: 0; transform: translate(0, 6px) scale(0.7); }
-    30% { opacity: 1; }
-    100% { opacity: 0; transform: translate(10px, -26px) scale(1.15); }
+    0% {
+      opacity: 0;
+      transform: translate(0, 6px) scale(0.7);
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(10px, -26px) scale(1.15);
+    }
   }
   @keyframes heart {
-    0% { opacity: 0; transform: translateY(0) scale(0.4); }
-    25% { opacity: 1; }
-    100% { opacity: 0; transform: translateY(-72px) scale(1.1); }
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(0.4);
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-72px) scale(1.1);
+    }
   }
 }
 
 /* ---------- 2. Semantic tokens ---------- */
 :root,
-[data-theme="light"] {
+[data-theme='light'] {
   color-scheme: light;
   --canvas: var(--color-white);
   --canvas-alt: var(--color-mist-100);
-  --surface: var(--color-white);        /* cards carry a hairline border on white */
-  --ink: var(--color-ink-900);          /* 16.12:1 on canvas, 14.95:1 on mist */
-  --muted: var(--color-ink-500);        /* 6.74:1 (6.25:1 on mist) */
+  --surface: var(--color-white); /* cards carry a hairline border on white */
+  --ink: var(--color-ink-900); /* 16.12:1 on canvas, 14.95:1 on mist */
+  --muted: var(--color-ink-500); /* 6.74:1 (6.25:1 on mist) */
   --line: rgb(15 34 54 / 0.14);
   --line-strong: rgb(15 34 54 / 0.3);
   --primary: var(--color-sky-400);
-    /* fill only - never text on white (2.16:1) */
-  --on-primary: var(--color-ink-900);   /* 7.48:1 on primary */
+  /* fill only - never text on white (2.16:1) */
+  --on-primary: var(--color-ink-900); /* 7.48:1 on primary */
   --primary-deep: var(--color-sky-700);
-    /* links, focus, italic accents - 5.74:1 */
+  /* links, focus, italic accents - 5.74:1 */
   --primary-soft: var(--color-sky-100);
   --yarn-line: var(--color-sky-600);
   --yarn-hi: var(--color-sky-100);
@@ -170,31 +262,32 @@
   --eye-blue: var(--color-sky-400);
   --eye-gold: var(--color-persian-gold);
   /* Atmosphere + illustration */
-  --art-line: var(--color-ink-900);     /* outlines in suite art and portraits */
+  --art-line: var(--color-ink-900); /* outlines in suite art and portraits */
   --beam: var(--color-sky-100);
-    /* hero window light - pale sky by day */
-  --mote: var(--color-sky-400);         /* dust motes in the light */
+  /* hero window light - pale sky by day */
+  --mote: var(--color-sky-400); /* dust motes in the light */
   --paw: var(--color-sky-300);
-    /* paw-print trails - Sky 300 so the cat's path reads clearly */
-  --paw-alt: var(--color-sky-300);      /* trails on Mist bands (kept separate for tuning) */
+  /* paw-print trails - Sky 300 so the cat's path reads clearly */
+  --paw-alt: var(--color-sky-300); /* trails on Mist bands (kept separate for tuning) */
   --footer: var(--color-ink-900);
   --on-footer: var(--color-mist-100);
   --shadow-soft: 0 30px 60px -36px rgb(15 34 54 / 0.45);
-  --shadow-pop: 0 32px 64px -28px rgb(15 34 54 / 0.32), 0 2px 6px rgb(15 34 54 / 0.05); /* floating panels (date picker) */
+  --shadow-pop:
+    0 32px 64px -28px rgb(15 34 54 / 0.32), 0 2px 6px rgb(15 34 54 / 0.05); /* floating panels (date picker) */
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   color-scheme: dark;
   --canvas: var(--color-ink-950);
   --canvas-alt: var(--color-ink-925);
   --surface: var(--color-ink-800);
   --ink: var(--color-mist-100);
-    /* Mist becomes the ink - 17.05:1 */
-  --muted: var(--color-ink-300);        /* 8.28:1 */
+  /* Mist becomes the ink - 17.05:1 */
+  --muted: var(--color-ink-300); /* 8.28:1 */
   --line: rgb(242 247 251 / 0.14);
   --line-strong: rgb(242 247 251 / 0.32);
-  --primary: var(--color-sky-400);      /* 8.52:1 on canvas */
-  --on-primary: var(--color-ink-950);   /* 8.52:1 */
+  --primary: var(--color-sky-400); /* 8.52:1 on canvas */
+  --on-primary: var(--color-ink-950); /* 8.52:1 */
   --primary-deep: var(--color-sky-300); /* 10.92:1 */
   --primary-soft: #15324a;
   --yarn-line: var(--color-sky-800);
@@ -202,14 +295,14 @@
   --yarn-alt: var(--color-mist-200);
   --cushion: var(--color-ink-700);
   --cushion-edge: var(--color-ink-600);
-  --cat-fill: var(--color-mist-200);    /* moonlit coat */
+  --cat-fill: var(--color-mist-200); /* moonlit coat */
   --cat-line: var(--color-ink-900);
   --eye-blue: var(--color-sky-400);
   --eye-gold: var(--color-persian-gold);
-  --art-line: var(--color-mist-400);    /* light outlines read on dark surfaces */
-  --beam: #1c3f72;                      /* navy moonlight */
+  --art-line: var(--color-mist-400); /* light outlines read on dark surfaces */
+  --beam: #1c3f72; /* navy moonlight */
   --mote: var(--color-sky-300);
-  --paw: var(--color-sky-800);          /* deep sky prints read on Night without glowing */
+  --paw: var(--color-sky-800); /* deep sky prints read on Night without glowing */
   --paw-alt: var(--color-sky-800);
   --footer: #070e16;
   --on-footer: var(--color-mist-100);
@@ -236,11 +329,15 @@
 
 /* Fraunces always runs with rounded serifs; italics add the WONK forms. */
 @utility font-soft {
-  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 0;
   font-optical-sizing: auto;
 }
 @utility font-wonk {
-  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
   font-optical-sizing: auto;
 }
 
@@ -285,7 +382,7 @@
     transition: color 0.45s var(--ease-silk);
   }
   .btn-primary::before {
-    content: "";
+    content: '';
     position: absolute;
     inset: -2px;
     z-index: -1;
@@ -294,11 +391,17 @@
     transform: translateY(102%);
     transition: transform 0.6s var(--ease-fluff);
   }
-  .btn-primary:hover { color: var(--canvas); }
-  .btn-primary:hover::before { transform: none; }
-  .btn-primary:active { scale: 0.96; }
+  .btn-primary:hover {
+    color: var(--canvas);
+  }
+  .btn-primary:hover::before {
+    transform: none;
+  }
+  .btn-primary:active {
+    scale: 0.96;
+  }
 
-    /* Outline pill - border firms up to ink on hover. */
+  /* Outline pill - border firms up to ink on hover. */
   .btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -310,9 +413,14 @@
     font-weight: 600;
     letter-spacing: 0.01em;
     white-space: nowrap;
-    transition: border-color 0.45s var(--ease-silk), background-color 0.45s var(--ease-silk);
+    transition:
+      border-color 0.45s var(--ease-silk),
+      background-color 0.45s var(--ease-silk);
   }
-  .btn-ghost:hover { border-color: var(--ink); background: var(--surface); }
+  .btn-ghost:hover {
+    border-color: var(--ink);
+    background: var(--surface);
+  }
 }
 
 /* Hidden until GSAP sets the intro's start state (only when JS is running). */
@@ -325,8 +433,12 @@ html.theme-fade,
 html.theme-fade *,
 html.theme-fade *::before,
 html.theme-fade *::after {
-  transition: background-color 0.9s var(--ease-purr), color 0.9s var(--ease-purr),
-    border-color 0.9s var(--ease-purr), fill 0.9s var(--ease-purr), stroke 0.9s var(--ease-purr) !important;
+  transition:
+    background-color 0.9s var(--ease-purr),
+    color 0.9s var(--ease-purr),
+    border-color 0.9s var(--ease-purr),
+    fill 0.9s var(--ease-purr),
+    stroke 0.9s var(--ease-purr) !important;
 }
 
 /* Circular Day/Night reveal: ThemeToggle animates ::view-transition-new(root). */
@@ -337,12 +449,21 @@ html.theme-fade *::after {
 }
 
 /* ---------- Laser-pointer cursor (components/Cursor.tsx) ---------- */
-.cursor-root { display: none; transition: opacity 0.35s var(--ease-silk); }
-html.has-cursor .cursor-root { display: block; }
+.cursor-root {
+  display: none;
+  transition: opacity 0.35s var(--ease-silk);
+}
+html.has-cursor .cursor-root {
+  display: block;
+}
 /* The dot itself is the native cursor image (set as --laser-cursor by Cursor.tsx), so it never lags the pointer. */
 html.has-cursor,
-html.has-cursor * { cursor: var(--laser-cursor, auto) !important; }
-html.cursor-hidden .cursor-root { opacity: 0; }
+html.has-cursor * {
+  cursor: var(--laser-cursor, auto) !important;
+}
+html.cursor-hidden .cursor-root {
+  opacity: 0;
+}
 
 /* Soft light spilling around the dot. */
 .laser-halo {
@@ -358,7 +479,9 @@ html.cursor-hidden .cursor-root { opacity: 0; }
     color-mix(in srgb, var(--color-laser-red) 9%, transparent) 42%,
     transparent 70%
   );
-  transition: scale 0.45s var(--ease-silk), opacity 0.45s var(--ease-silk);
+  transition:
+    scale 0.45s var(--ease-silk),
+    opacity 0.45s var(--ease-silk);
 }
 .laser-speckle {
   position: absolute;
@@ -368,14 +491,19 @@ html.cursor-hidden .cursor-root { opacity: 0; }
   height: 44px;
 }
 /* Links, buttons and toys: the glow swells and breathes. */
-.laser:is([data-mode="link"], [data-mode="magnet"], [data-mode="play"]) .laser-halo {
+.laser:is([data-mode='link'], [data-mode='magnet'], [data-mode='play']) .laser-halo {
   scale: 1.45;
   animation: laser-pulse 0.9s var(--ease-drift) infinite;
 }
 /* Over the headline the light spreads wide and faint, so the letters stay readable. */
-.laser[data-mode="text"] .laser-halo { scale: 2.8; opacity: 0.6; }
+.laser[data-mode='text'] .laser-halo {
+  scale: 2.8;
+  opacity: 0.6;
+}
 @keyframes laser-pulse {
-  50% { scale: 1.8; }
+  50% {
+    scale: 1.8;
+  }
 }
 /* "Bat!", "Pet", "Drag" - a Sky tag beside the dot. */
 .laser-tag {
@@ -387,7 +515,9 @@ html.cursor-hidden .cursor-root { opacity: 0; }
   background: var(--primary);
   color: var(--on-primary);
   /* A page-coloured ring keeps the tag's edge readable on Sky things like the yarn ball. */
-  box-shadow: 0 0 0 2px var(--canvas), 0 6px 14px -6px rgb(15 34 54 / 0.35);
+  box-shadow:
+    0 0 0 2px var(--canvas),
+    0 6px 14px -6px rgb(15 34 54 / 0.35);
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -395,9 +525,14 @@ html.cursor-hidden .cursor-root { opacity: 0; }
   opacity: 0;
   scale: 0.4;
   transform-origin: 0 0;
-  transition: opacity 0.25s var(--ease-silk), scale 0.6s var(--ease-pounce);
+  transition:
+    opacity 0.25s var(--ease-silk),
+    scale 0.6s var(--ease-pounce);
 }
-.laser[data-mode="play"] .laser-tag { opacity: 1; scale: 1; }
+.laser[data-mode='play'] .laser-tag {
+  opacity: 1;
+  scale: 1;
+}
 /* An ordinary press: one faint ring of laser light spreading from the dot. GSAP drives it. */
 .laser-ripple {
   width: 40px;
@@ -413,19 +548,43 @@ html.cursor-hidden .cursor-root { opacity: 0; }
 }
 
 /* ---------- The cat sleeps at night ---------- */
-.cat-eyes-open { transform-box: fill-box; transform-origin: 50% 50%; transition: opacity 0.6s var(--ease-silk); }
-.cat-eyes-closed { opacity: 0; transition: opacity 0.6s var(--ease-silk); }
-.cat-tail { transform-box: fill-box; transform-origin: 0% 100%; }
-[data-theme="dark"] .cat-eyes-open { opacity: 0; }
-[data-theme="dark"] .cat-eyes-closed { opacity: 1; }
+.cat-eyes-open {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: opacity 0.6s var(--ease-silk);
+}
+.cat-eyes-closed {
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-silk);
+}
+.cat-tail {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+}
+[data-theme='dark'] .cat-eyes-open {
+  opacity: 0;
+}
+[data-theme='dark'] .cat-eyes-closed {
+  opacity: 1;
+}
 /* An explicit asleep/awake (Rituals scenes) overrides the theme. */
-[data-asleep="true"] .cat-eyes-open { opacity: 0; }
-[data-asleep="true"] .cat-eyes-closed { opacity: 1; }
-[data-asleep="false"] .cat-eyes-open { opacity: 1; }
-[data-asleep="false"] .cat-eyes-closed { opacity: 0; }
+[data-asleep='true'] .cat-eyes-open {
+  opacity: 0;
+}
+[data-asleep='true'] .cat-eyes-closed {
+  opacity: 1;
+}
+[data-asleep='false'] .cat-eyes-open {
+  opacity: 1;
+}
+[data-asleep='false'] .cat-eyes-closed {
+  opacity: 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

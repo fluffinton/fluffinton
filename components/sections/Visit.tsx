@@ -13,29 +13,53 @@ import VisitMap from '@/components/VisitMap'
  * gutter, then back across the bottom margin toward the footer.
  */
 const TRAIL: PawSegment[] = [
-  { anchor: 'top', points: [[560, 92], [820, 84], [1100, 72], [1380, 64]] },
-  { anchor: 'right', points: [[34, 150], [28, 420], [34, 690], [30, 860]] },
-  { anchor: 'bottom', points: [[1300, 60], [900, 64], [500, 56], [90, 60]] },
+  {
+    anchor: 'top',
+    points: [
+      [560, 92],
+      [820, 84],
+      [1100, 72],
+      [1380, 64],
+    ],
+  },
+  {
+    anchor: 'right',
+    points: [
+      [34, 150],
+      [28, 420],
+      [34, 690],
+      [30, 860],
+    ],
+  },
+  {
+    anchor: 'bottom',
+    points: [
+      [1300, 60],
+      [900, 64],
+      [500, 56],
+      [90, 60],
+    ],
+  },
 ]
 
 /** Visit details. Each line is [text, link]. */
 const CONTACT: { term: string; lines: [string, string?][] }[] = [
-  { term: "Address", lines: [["25/32G Gramburg Place,"], ["Maharagama"]] },
-  { term: "Working Hours", lines: [["9am – 6pm"]] },
+  { term: 'Address', lines: [['25/32G Gramburg Place,'], ['Maharagama']] },
+  { term: 'Working Hours', lines: [['9am – 6pm']] },
   {
-    term: "Call",
+    term: 'Call',
     lines: [
-      ["070 145 4255", "tel:+94701454255"],
-      ["071 995 6936", "tel:+94719956936"],
+      ['070 145 4255', 'tel:+94701454255'],
+      ['071 995 6936', 'tel:+94719956936'],
     ],
   },
   {
-    term: "Write",
-    lines: [["cfluffinton@gmail.com", "mailto:cfluffinton@gmail.com"]],
+    term: 'Write',
+    lines: [['cfluffinton@gmail.com', 'mailto:cfluffinton@gmail.com']],
   },
-];
+]
 
-const SUITE_OPTIONS =['The Window Seat', 'The Cloud Loft', 'The Reading Nook', 'The Penthouse Perch']
+const SUITE_OPTIONS = ['The Window Seat', 'The Cloud Loft', 'The Reading Nook', 'The Penthouse Perch']
 
 const field =
   'h-[52px] w-full rounded-2xl border-[1.5px] border-line-strong bg-surface px-[18px] text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-500 ease-silk placeholder:text-muted hover:border-ink focus:border-primary-deep focus:shadow-[0_0_0_4px_var(--primary-soft)]'
@@ -120,10 +144,7 @@ export default function Visit() {
     >
       <Clouds
         tone="canvas"
-        clouds={[
-          "left-[-8%] top-[4%] h-[420px] w-[620px]",
-          "right-[-6%] top-[30%] h-[440px] w-[520px]",
-        ]}
+        clouds={['left-[-8%] top-[4%] h-[420px] w-[620px]', 'right-[-6%] top-[30%] h-[440px] w-[520px]']}
       />
       <PawTrail segments={TRAIL} />
 
@@ -139,16 +160,12 @@ export default function Visit() {
           ]}
           aside={
             <p className="text-body text-muted">
-              Tell us who’s coming and when. We’ll come back to confirm the
-              suite and arrange a visit before their stay.
+              Tell us who’s coming and when. We’ll come back to confirm the suite and arrange a visit before their stay.
             </p>
           }
         />
 
-        <div
-          data-visit-grid
-          className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]"
-        >
+        <div data-visit-grid className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <form
             data-visit-card
             onSubmit={submit}
@@ -164,7 +181,7 @@ export default function Visit() {
                 placeholder="e.g. Biscuit"
                 autoComplete="off"
                 value={form.name}
-                onChange={update("name")}
+                onChange={update('name')}
                 className={field}
               />
             </div>
@@ -172,24 +189,16 @@ export default function Visit() {
               checkIn={form.checkIn}
               checkOut={form.checkOut}
               onChange={(checkIn, checkOut) => {
-                setForm((f) => ({ ...f, checkIn, checkOut }));
-                setSent(false);
+                setForm((f) => ({ ...f, checkIn, checkOut }))
+                setSent(false)
               }}
               fieldClassName={field}
             />
             <div className="flex flex-col gap-2">
-              <label
-                htmlFor="visit-suite"
-                className="text-[14px] font-semibold"
-              >
+              <label htmlFor="visit-suite" className="text-[14px] font-semibold">
                 Suite
               </label>
-              <select
-                id="visit-suite"
-                value={form.suite}
-                onChange={update("suite")}
-                className={field}
-              >
+              <select id="visit-suite" value={form.suite} onChange={update('suite')} className={field}>
                 <option value="">Not sure yet - help us choose</option>
                 {SUITE_OPTIONS.map((s) => (
                   <option key={s} value={s}>
@@ -245,8 +254,8 @@ export default function Visit() {
                   <strong>
                     {form.name.trim()
                       ? `Thanks - we can’t wait to meet ${form.name.trim()}.`
-                      : "Thanks - request noted."}
-                  </strong>{" "}
+                      : 'Thanks - request noted.'}
+                  </strong>{' '}
                   Booking isn’t connected yet, so nothing was sent.
                 </span>
               </div>
@@ -255,7 +264,7 @@ export default function Visit() {
                 type="submit"
                 data-cursor="magnet"
                 data-magnetic
-                className="btn-primary group h-14 justify-between pl-[26px] pr-2 text-[16px]"
+                className="btn-primary group h-14 justify-between pr-2 pl-[26px] text-[16px]"
               >
                 Request a stay
                 <span className="grid size-10 place-items-center rounded-full bg-on-primary text-primary transition-[rotate,background-color,color] duration-500 ease-pounce group-hover:-rotate-45 group-hover:bg-primary group-hover:text-on-primary">
@@ -280,30 +289,27 @@ export default function Visit() {
           <div className="@container flex flex-col gap-6">
             <dl
               data-visit-card
-              className="grid grid-cols-1 gap-x-6 gap-y-7 rounded-[36px] @[26rem]:grid-cols-2 border border-line bg-surface p-8"
+              className="grid grid-cols-1 gap-x-6 gap-y-7 rounded-[36px] border border-line bg-surface p-8 @[26rem]:grid-cols-2"
             >
               {CONTACT.map(({ term, lines }) => (
-                <div
-                  key={term}
-                  className={`min-w-0 ${term === "Write" ? "@[26rem]:col-span-2" : ""}`}
-                >
-                  <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
-                    {term}
-                  </dt>
-                  <dd className={`mt-1.5 flex flex-col font-display font-soft text-[24px] leading-tight ${lines.some(([, href]) => href) ? 'gap-2' : ''}`}>
+                <div key={term} className={`min-w-0 ${term === 'Write' ? '@[26rem]:col-span-2' : ''}`}>
+                  <dt className="font-mono text-[12px] tracking-[0.12em] text-muted uppercase">{term}</dt>
+                  <dd
+                    className={`mt-1.5 flex flex-col font-display text-[24px] leading-tight font-soft ${lines.some(([, href]) => href) ? 'gap-2' : ''}`}
+                  >
                     {lines.map(([text, href]) => (
                       <span key={text} className="block">
                         {href ? (
                           <a
                             href={href}
                             data-cursor="link"
-                            className={`${text.includes("@") ? "" : "whitespace-nowrap"} -my-1.5 inline-block py-1.5 underline decoration-line-strong decoration-1 underline-offset-4 transition-colors duration-500 ease-silk hover:text-primary-deep hover:decoration-current`}
+                            className={`${text.includes('@') ? '' : 'whitespace-nowrap'} -my-1.5 inline-block py-1.5 underline decoration-line-strong decoration-1 underline-offset-4 transition-colors duration-500 ease-silk hover:text-primary-deep hover:decoration-current`}
                           >
                             {/* An email may only wrap at its "@" */}
-                            {text.includes("@") ? (
+                            {text.includes('@') ? (
                               <>
-                                {text.split("@")[0]}
-                                <wbr />@{text.split("@")[1]}
+                                {text.split('@')[0]}
+                                <wbr />@{text.split('@')[1]}
                               </>
                             ) : (
                               text
@@ -323,5 +329,5 @@ export default function Visit() {
         </div>
       </div>
     </section>
-  );
+  )
 }

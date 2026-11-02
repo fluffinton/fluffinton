@@ -2,6 +2,19 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.10.1 — 2026-11-02 · Formatting and linting
+
+### Added
+- **Prettier:** `.prettierrc.json` sets no semicolons, single quotes, 120-character lines and trailing commas, and sorts Tailwind classes with `prettier-plugin-tailwindcss`. Markdown is not formatted. The whole codebase was formatted once.
+- **ESLint:** `eslint.config.mjs` uses `eslint-config-next` (Core Web Vitals and TypeScript), with `eslint-config-prettier` so the two don't conflict. Next 16 no longer has `next lint`.
+- **Scripts:** `npm run lint`, `lint:fix`, `format` and `format:check`.
+- **VS Code:** the workspace formats with Prettier on save and runs ESLint fixes. The Prettier, ESLint and Tailwind extensions are recommended.
+
+### Fixed
+- **Hero:** the logo link uses `next/link`.
+- **Daily rituals:** the current moment is copied into a ref inside an effect, not during render.
+- **Lint exceptions:** GSAP `contextSafe` handlers and the two read-after-hydration effects (theme, sound setting) are flagged by React Compiler rules but are correct. Each has an inline `eslint-disable` comment with the reason.
+
 ## 1.10.0 — 2026-10-14 · Peeking footer
 
 ### Changed

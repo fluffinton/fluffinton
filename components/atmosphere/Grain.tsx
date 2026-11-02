@@ -29,7 +29,7 @@ export default function Grain() {
     <svg
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed -left-1/2 -top-1/2 z-[95] h-[200%] w-[200%] opacity-[0.05] dark:opacity-[0.06]"
+      className="pointer-events-none fixed -top-1/2 -left-1/2 z-[95] h-[200%] w-[200%] opacity-[0.05] dark:opacity-[0.06]"
     >
       <filter id="fluffinton-grain">
         <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} stitchTiles="stitch" />

@@ -69,7 +69,8 @@ function addPin(map: google.maps.Map) {
     el = document.createElement('div')
     onAdd() {
       this.el.innerHTML = PIN
-      this.el.style.cssText = 'position:absolute;transform:translate(-50%,-100%);filter:drop-shadow(0 8px 10px rgb(15 34 54 / .25))'
+      this.el.style.cssText =
+        'position:absolute;transform:translate(-50%,-100%);filter:drop-shadow(0 8px 10px rgb(15 34 54 / .25))'
       this.getPanes()?.overlayMouseTarget.append(this.el)
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gsap.from(this.el.firstElementChild, { y: -26, autoAlpha: 0, duration: 0.7, ease: 'pounce', delay: 0.3 })
@@ -152,11 +153,27 @@ export default function VisitMap({ className = '' }: { className?: string }) {
       className={`relative h-60 overflow-hidden rounded-[20px] border border-line bg-surface ${className}`}
     >
       {/* Illustrated placeholder: shown until the map has drawn, and kept if it can't load */}
-      <svg viewBox="0 0 520 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 size-full">
+      <svg
+        viewBox="0 0 520 240"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+        className="absolute inset-0 size-full"
+      >
         <rect width="520" height="240" style={{ fill: 'var(--canvas-alt)' }} />
-        <path d="M-10 70C120 90 220 40 330 80S470 150 540 120M60 -10C90 80 70 160 110 260M300 -10C280 90 340 170 320 260M-10 190C140 170 300 210 540 180" fill="none" strokeWidth="14" strokeLinecap="round" style={{ stroke: 'var(--surface)' }} />
+        <path
+          d="M-10 70C120 90 220 40 330 80S470 150 540 120M60 -10C90 80 70 160 110 260M300 -10C280 90 340 170 320 260M-10 190C140 170 300 210 540 180"
+          fill="none"
+          strokeWidth="14"
+          strokeLinecap="round"
+          style={{ stroke: 'var(--surface)' }}
+        />
         <circle cx="420" cy="60" r="34" style={{ fill: 'var(--primary-soft)' }} />
-        <path d="M262 92C262 74 276 62 292 62S322 74 322 92C322 116 292 140 292 140S262 116 262 92Z" strokeWidth="2.5" strokeLinejoin="round" style={{ fill: 'var(--primary)', stroke: 'var(--art-line)' }} />
+        <path
+          d="M262 92C262 74 276 62 292 62S322 74 322 92C322 116 292 140 292 140S262 116 262 92Z"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+          style={{ fill: 'var(--primary)', stroke: 'var(--art-line)' }}
+        />
         <g style={{ fill: 'var(--on-primary)' }}>
           <ellipse cx="292" cy="94" rx="7" ry="6" />
           <circle cx="283" cy="84" r="2.6" />
@@ -165,16 +182,29 @@ export default function VisitMap({ className = '' }: { className?: string }) {
           <circle cx="301" cy="84" r="2.6" />
         </g>
       </svg>
-      <div ref={canvas} className={`absolute inset-0 transition-opacity duration-700 ease-silk ${ready ? 'opacity-100' : 'opacity-0'}`} />
+      <div
+        ref={canvas}
+        className={`absolute inset-0 transition-opacity duration-700 ease-silk ${ready ? 'opacity-100' : 'opacity-0'}`}
+      />
       <a
         href={DIRECTIONS}
         target="_blank"
         rel="noopener noreferrer"
         data-cursor="link"
-        className="absolute left-3.5 top-3.5 z-[1] inline-flex h-11 items-center gap-2 rounded-full bg-surface px-4 text-[14px] font-semibold text-ink shadow-[0_6px_14px_-6px_rgb(15_34_54/0.35)] transition-colors duration-500 ease-silk hover:text-primary-deep"
+        className="absolute top-3.5 left-3.5 z-[1] inline-flex h-11 items-center gap-2 rounded-full bg-surface px-4 text-[14px] font-semibold text-ink shadow-[0_6px_14px_-6px_rgb(15_34_54/0.35)] transition-colors duration-500 ease-silk hover:text-primary-deep"
       >
         Get directions
-        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <path d="M7 17 17 7M9 7h8v8" />
         </svg>
         <span className="sr-only">(opens Google Maps in a new tab)</span>

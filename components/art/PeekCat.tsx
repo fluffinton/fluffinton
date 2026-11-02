@@ -37,8 +37,20 @@ export default function PeekCat() {
         opacity="0.45"
         style={fur}
       />
-      <path d="M54 99Q80 111 106 99" fill="none" strokeWidth="5" strokeLinecap="round" style={{ stroke: 'var(--primary)' }} />
-      <circle cx="80" cy="108" r="4.5" strokeWidth="1.2" style={{ fill: 'var(--primary-soft)', stroke: 'var(--primary)' }} />
+      <path
+        d="M54 99Q80 111 106 99"
+        fill="none"
+        strokeWidth="5"
+        strokeLinecap="round"
+        style={{ stroke: 'var(--primary)' }}
+      />
+      <circle
+        cx="80"
+        cy="108"
+        r="4.5"
+        strokeWidth="1.2"
+        style={{ fill: 'var(--primary-soft)', stroke: 'var(--primary)' }}
+      />
 
       {/* Ears pivot from their base so a flick reads as a twitch, not a slide */}
       <g data-ear>
@@ -71,8 +83,20 @@ export default function PeekCat() {
 
       <g data-eyes>
         <g className="cat-eyes-open animate-blink">
-          <circle cx="65" cy="60" r="9.5" strokeWidth="1" style={{ fill: 'var(--eye-gold)', stroke: 'var(--cat-line)' }} />
-          <circle cx="95" cy="60" r="9.5" strokeWidth="1" style={{ fill: 'var(--eye-blue)', stroke: 'var(--cat-line)' }} />
+          <circle
+            cx="65"
+            cy="60"
+            r="9.5"
+            strokeWidth="1"
+            style={{ fill: 'var(--eye-gold)', stroke: 'var(--cat-line)' }}
+          />
+          <circle
+            cx="95"
+            cy="60"
+            r="9.5"
+            strokeWidth="1"
+            style={{ fill: 'var(--eye-blue)', stroke: 'var(--cat-line)' }}
+          />
           <g data-glance>
             <g data-look>
               <ellipse cx="65" cy="60" rx="3.2" ry="6.6" style={{ fill: 'var(--cat-line)' }} />
@@ -122,7 +146,14 @@ export function LedgePaw() {
         strokeLinejoin="round"
         style={coat}
       />
-      <path d="M14 18V25M20 17V26M26 18V25" fill="none" strokeWidth="1.3" strokeLinecap="round" opacity="0.5" style={fur} />
+      <path
+        d="M14 18V25M20 17V26M26 18V25"
+        fill="none"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        opacity="0.5"
+        style={fur}
+      />
     </svg>
   )
 }

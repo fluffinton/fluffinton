@@ -45,7 +45,8 @@ function layout(segments: PawSegment[]): CSSProperties[] {
         side = -side
         const rotate = `${Math.round(((ang * 180) / Math.PI + 450) % 360)}deg`
         if (anchor === 'top') out.push({ left: `${(x / REF_W) * 100}%`, top: y, translate: '-50% -50%', rotate })
-        else if (anchor === 'bottom') out.push({ left: `${(x / REF_W) * 100}%`, bottom: y, translate: '-50% 50%', rotate })
+        else if (anchor === 'bottom')
+          out.push({ left: `${(x / REF_W) * 100}%`, bottom: y, translate: '-50% 50%', rotate })
         else if (anchor === 'left') out.push({ left: x, top: y, translate: '-50% -50%', rotate })
         else out.push({ right: x, top: y, translate: '50% -50%', rotate })
         break
@@ -76,13 +77,13 @@ export default function PawTrail({ segments }: { segments: PawSegment[] }) {
         { motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-reduced-motion: reduce)' },
         (ctx) => {
           const { motion } = ctx.conditions as {
-            motion: boolean;
-            reduce: boolean;
-          };
-          const els = gsap.utils.toArray<SVGSVGElement>("[data-paw-print]");
+            motion: boolean
+            reduce: boolean
+          }
+          const els = gsap.utils.toArray<SVGSVGElement>('[data-paw-print]')
           if (!motion) {
-            gsap.set(els, { autoAlpha: 0.8 });
-            return;
+            gsap.set(els, { autoAlpha: 0.8 })
+            return
           }
           // Long, overlapping fades (stagger 0.4 / duration 1) spread from "section entering" to
           // "section mostly passed" - roughly one print per 100px of scroll, never a burst.
@@ -93,16 +94,16 @@ export default function PawTrail({ segments }: { segments: PawSegment[] }) {
               autoAlpha: 1,
               scale: 1,
               duration: 1,
-              ease: "silk",
+              ease: 'silk',
               stagger: 0.4,
               scrollTrigger: {
                 trigger: section,
-                start: "top 85%",
-                end: "bottom 30%",
+                start: 'top 85%',
+                end: 'bottom 30%',
                 scrub: 1.4,
               },
             },
-          );
+          )
         },
       )
       return () => mm.revert()
@@ -111,9 +112,19 @@ export default function PawTrail({ segments }: { segments: PawSegment[] }) {
   )
 
   return (
-    <div ref={root} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] hidden overflow-hidden lg:block">
+    <div
+      ref={root}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-[1] hidden overflow-hidden lg:block"
+    >
       {prints.map((style, i) => (
-        <svg key={i} data-paw-print viewBox="-12 -14 24 26" className="absolute h-8 w-[30px] opacity-0" style={{ ...style, fill: 'var(--paw)' }}>
+        <svg
+          key={i}
+          data-paw-print
+          viewBox="-12 -14 24 26"
+          className="absolute h-8 w-[30px] opacity-0"
+          style={{ ...style, fill: 'var(--paw)' }}
+        >
           <ellipse cx="0" cy="4" rx="7" ry="6" />
           <circle cx="-6.5" cy="-4" r="2.7" />
           <circle cx="-2.2" cy="-8.5" r="2.7" />

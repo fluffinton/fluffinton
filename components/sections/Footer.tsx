@@ -91,7 +91,11 @@ export default function Footer() {
         const peek = gsap
           .timeline({ paused: true })
           .to(paws, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: 'pounce', stagger: 0.12 })
-          .to('[data-ear]', { rotation: (i) => (i ? 12 : -12), duration: 0.16, ease: 'silk', yoyo: true, repeat: 3 }, 0.25)
+          .to(
+            '[data-ear]',
+            { rotation: (i) => (i ? 12 : -12), duration: 0.16, ease: 'silk', yoyo: true, repeat: 3 },
+            0.25,
+          )
           .fromTo(
             '[data-bubble]',
             { autoAlpha: 0, scale: 0.3, rotation: -10 },
@@ -193,10 +197,10 @@ export default function Footer() {
     <footer ref={root} className="group/footer relative overflow-hidden bg-footer text-on-footer">
       {/* Soft shapes drifting behind everything */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-[12%] top-[30%] aspect-square w-[46vw] animate-blob bg-on-footer/[0.035]" />
-        <div className="absolute -right-[10%] top-[48%] aspect-square w-[38vw] animate-blob bg-on-footer/[0.035] [animation-delay:-6s]" />
-        <div className="absolute right-[9%] top-[14%] aspect-square w-[min(120px,12vw)] animate-blob bg-primary/[0.12] [animation-delay:-3s]" />
-        <div className="absolute left-[7%] top-[24%] aspect-square w-[min(72px,8vw)] animate-blob bg-primary/[0.1] [animation-delay:-9s]" />
+        <div className="absolute top-[30%] -left-[12%] aspect-square w-[46vw] animate-blob bg-on-footer/[0.035]" />
+        <div className="absolute top-[48%] -right-[10%] aspect-square w-[38vw] animate-blob bg-on-footer/[0.035] [animation-delay:-6s]" />
+        <div className="absolute top-[14%] right-[9%] aspect-square w-[min(120px,12vw)] animate-blob bg-primary/[0.12] [animation-delay:-3s]" />
+        <div className="absolute top-[24%] left-[7%] aspect-square w-[min(72px,8vw)] animate-blob bg-primary/[0.1] [animation-delay:-9s]" />
       </div>
 
       {/* The scene */}
@@ -204,7 +208,7 @@ export default function Footer() {
         <p className={heading}>Cat boarding · Maharagama</p>
         <p
           data-word
-          className="mt-5 font-display font-wonk text-[clamp(52px,14vw,96px)] italic leading-[0.92] tracking-[-0.04em] md:text-[clamp(96px,10vw,172px)]"
+          className="mt-5 font-display text-[clamp(52px,14vw,96px)] leading-[0.92] tracking-[-0.04em] italic font-wonk md:text-[clamp(96px,10vw,172px)]"
         >
           <span className="sr-only">A lap for every cat.</span>
           <span aria-hidden="true">
@@ -237,12 +241,14 @@ export default function Footer() {
         </p>
       </div>
 
-      <div
-        className="relative mt-[clamp(40px,6vw,88px)] px-[clamp(10px,1.6vw,24px)] pb-[clamp(10px,1.6vw,24px)] [clip-path:inset(-100vh_-100vw_clamp(10px,1.6vw,24px)_-100vw)]"
-      >
+      <div className="relative mt-[clamp(40px,6vw,88px)] px-[clamp(10px,1.6vw,24px)] pb-[clamp(10px,1.6vw,24px)] [clip-path:inset(-100vh_-100vw_clamp(10px,1.6vw,24px)_-100vw)]">
         {/* (clip-path: the cat's body ends at the panel's bottom edge, not in the gutter below it) */}
         {/* The part of the cat above the panel's edge; the rest of the drawing hangs down behind the glass. */}
-        <div data-peek-window className={`relative mx-auto ${CAT_WIDTH}`} style={{ aspectRatio: `${VW} / ${PEEK_LEDGE - VY}` }}>
+        <div
+          data-peek-window
+          className={`relative mx-auto ${CAT_WIDTH}`}
+          style={{ aspectRatio: `${VW} / ${PEEK_LEDGE - VY}` }}
+        >
           <div data-peek className="absolute inset-x-0 top-0" style={{ aspectRatio: `${VW} / ${VH}` }}>
             <PeekCat />
 
@@ -257,7 +263,7 @@ export default function Footer() {
             </span>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute hidden font-display font-wonk text-[clamp(18px,2vw,30px)] italic text-sky-300 dark:block"
+              className="pointer-events-none absolute hidden font-display text-[clamp(18px,2vw,30px)] text-sky-300 italic font-wonk dark:block"
               style={at(120, 16)}
             >
               {['z', 'z', 'Z'].map((z, i) => (
@@ -275,7 +281,7 @@ export default function Footer() {
               <span
                 key={id}
                 aria-hidden="true"
-                className="pointer-events-none absolute -ml-3.5 -mt-10 size-7"
+                className="pointer-events-none absolute -mt-10 -ml-3.5 size-7"
                 style={{ ...NOSE, translate: `${((id % 7) - 3) * 9}px 0` }}
               >
                 <span className="block size-full animate-heart text-primary">
@@ -299,10 +305,13 @@ export default function Footer() {
         {/* The glass panel */}
         <div
           data-panel
-          className="relative rounded-panel border border-on-footer/10 bg-footer/70 px-[clamp(20px,3.6vw,56px)] pb-6 pt-[clamp(40px,4.4vw,64px)] shadow-[0_-24px_60px_-40px_rgb(0_0_0/0.6)] backdrop-blur-2xl backdrop-saturate-150"
+          className="relative rounded-panel border border-on-footer/10 bg-footer/70 px-[clamp(20px,3.6vw,56px)] pt-[clamp(40px,4.4vw,64px)] pb-6 shadow-[0_-24px_60px_-40px_rgb(0_0_0/0.6)] backdrop-blur-2xl backdrop-saturate-150"
         >
           {/* The cat's front paws, hooked over the edge */}
-          <div aria-hidden="true" className={`pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 ${CAT_WIDTH}`}>
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 ${CAT_WIDTH}`}
+          >
             {[64, 96].map((x) => (
               <span
                 key={x}
@@ -321,7 +330,12 @@ export default function Footer() {
               <p className="max-w-[24ch] text-[15px] leading-relaxed text-on-footer/75">
                 A soft place to land while you&rsquo;re away.
               </p>
-              <button type="button" onClick={toTop} data-cursor="link" className={`${link} gap-2 text-[15px] font-medium`}>
+              <button
+                type="button"
+                onClick={toTop}
+                data-cursor="link"
+                className={`${link} gap-2 text-[15px] font-medium`}
+              >
                 Back to top
                 <svg
                   width="16"
@@ -356,7 +370,7 @@ export default function Footer() {
 
             <div>
               <p className={heading}>Find us</p>
-              <address className="mt-4 text-[17px] not-italic leading-relaxed">
+              <address className="mt-4 text-[17px] leading-relaxed not-italic">
                 25/32G Gramburg Place,
                 <br />
                 Maharagama
@@ -370,13 +384,18 @@ export default function Footer() {
               <a
                 href={`mailto:${EMAIL}`}
                 data-cursor="link"
-                className={`${link} mt-1 break-all font-display font-soft text-[clamp(22px,2.2vw,32px)] leading-tight`}
+                className={`${link} mt-1 font-display text-[clamp(22px,2.2vw,32px)] leading-tight break-all font-soft`}
               >
                 {EMAIL}
               </a>
               <div className="mt-4 flex flex-col">
                 {PHONES.map(([label, href]) => (
-                  <a key={href} href={href} data-cursor="link" className={`${link} self-start whitespace-nowrap text-[17px]`}>
+                  <a
+                    key={href}
+                    href={href}
+                    data-cursor="link"
+                    className={`${link} self-start text-[17px] whitespace-nowrap`}
+                  >
                     {label}
                   </a>
                 ))}

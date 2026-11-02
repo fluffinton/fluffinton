@@ -33,7 +33,7 @@ export function Thread() {
     <svg
       viewBox="0 0 400 260"
       aria-hidden="true"
-      className="pointer-events-none absolute right-[62%] top-[62%] -z-10 aspect-[400/260] w-[150%] overflow-visible"
+      className="pointer-events-none absolute top-[62%] right-[62%] -z-10 aspect-[400/260] w-[150%] overflow-visible"
     >
       <path
         data-draw
@@ -53,13 +53,26 @@ export function Thread() {
 export function SmallYarn() {
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true" className="block size-full overflow-visible">
-      <circle cx="50" cy="50" r="44" strokeWidth="1.2" style={{ fill: 'var(--yarn-alt)', stroke: 'var(--line-strong)' }} />
+      <circle
+        cx="50"
+        cy="50"
+        r="44"
+        strokeWidth="1.2"
+        style={{ fill: 'var(--yarn-alt)', stroke: 'var(--line-strong)' }}
+      />
       <g fill="none" strokeWidth="2.4" strokeLinecap="round" opacity="0.8" style={{ stroke: 'var(--primary)' }}>
         <path d="M6 50A44 14 0 0 0 94 50" transform="rotate(32 50 50)" />
         <path d="M6 50A44 28 0 0 0 94 50" transform="rotate(32 50 50)" />
         <path d="M6 50A44 20 0 0 1 94 50" transform="rotate(-50 50 50)" />
       </g>
-      <path d="M84 72C96 84 104 96 122 98" fill="none" strokeWidth="2" strokeLinecap="round" opacity="0.8" style={{ stroke: 'var(--primary)' }} />
+      <path
+        d="M84 72C96 84 104 96 122 98"
+        fill="none"
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity="0.8"
+        style={{ stroke: 'var(--primary)' }}
+      />
     </svg>
   )
 }
@@ -85,12 +98,7 @@ export function Cat({ pupilsRef, asleep }: { pupilsRef?: Ref<SVGGElement>; aslee
       className="block h-auto w-full overflow-visible"
     >
       {/* Tail, body, ears (behind the head) */}
-      <g
-        strokeWidth="2"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-        style={coat}
-      >
+      <g strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" style={coat}>
         <path
           className="cat-tail animate-tail"
           d="M118 186C138 192 154 182 153 164C159 156 157 144 149 140C153 130 147 118 137 118C131 110 119 114 121 124C129 128 135 136 133 146C131 156 137 162 133 172C129 179 123 181 114 181Z"
@@ -100,22 +108,10 @@ export function Cat({ pupilsRef, asleep }: { pupilsRef?: Ref<SVGGElement>; aslee
         <path d="M117 46Q118 24 104 18Q95 25 92 34Z" />
       </g>
       {/* Inner ears */}
-      <path
-        d="M48 40Q48 28 56 24Q61 29 63 34Z"
-        style={{ fill: "var(--primary)" }}
-      />
-      <path
-        d="M112 40Q112 28 104 24Q99 29 97 34Z"
-        style={{ fill: "var(--primary)" }}
-      />
+      <path d="M48 40Q48 28 56 24Q61 29 63 34Z" style={{ fill: 'var(--primary)' }} />
+      <path d="M112 40Q112 28 104 24Q99 29 97 34Z" style={{ fill: 'var(--primary)' }} />
       {/* Chest ruff, side and tail fur */}
-      <g
-        fill="none"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        opacity="0.55"
-        style={fur}
-      >
+      <g fill="none" strokeWidth="1.4" strokeLinecap="round" opacity="0.55" style={fur}>
         <path d="M50 102Q54 116 62 118Q64 131 72 132Q76 145 80 145Q84 145 88 132Q96 131 98 118Q106 116 110 102" />
         <path d="M36 160Q42 164 42 172" />
         <path d="M124 160Q118 164 118 172" />
@@ -129,13 +125,7 @@ export function Cat({ pupilsRef, asleep }: { pupilsRef?: Ref<SVGGElement>; aslee
         <path d="M80 24C98 24 112 32 118 46C126 50 128 60 123 66C128 72 124 82 116 84C110 94 96 100 80 100C64 100 50 94 44 84C36 82 32 72 37 66C32 60 34 50 42 46C48 32 62 24 80 24Z" />
       </g>
       {/* Toes, forehead and cheek tufts */}
-      <g
-        fill="none"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        opacity="0.5"
-        style={fur}
-      >
+      <g fill="none" strokeWidth="1.3" strokeLinecap="round" opacity="0.5" style={fur}>
         <path d="M60 189V195M68 189V195M92 189V195M100 189V195" />
         <path d="M74 28Q77 33 75 38M86 28Q83 33 85 38" />
         <path d="M44 70Q49 72 52 77M116 70Q111 72 108 77M76 96Q80 92 84 96" />
@@ -146,14 +136,14 @@ export function Cat({ pupilsRef, asleep }: { pupilsRef?: Ref<SVGGElement>; aslee
         fill="none"
         strokeWidth="5"
         strokeLinecap="round"
-        style={{ stroke: "var(--primary)" }}
+        style={{ stroke: 'var(--primary)' }}
       />
       <circle
         cx="80"
         cy="108"
         r="4.5"
         strokeWidth="1.5"
-        style={{ fill: "var(--primary-soft)", stroke: "var(--primary)" }}
+        style={{ fill: 'var(--primary-soft)', stroke: 'var(--primary)' }}
       />
       {/* Eyes - open by day */}
       <g className="cat-eyes-open animate-blink">
@@ -162,47 +152,29 @@ export function Cat({ pupilsRef, asleep }: { pupilsRef?: Ref<SVGGElement>; aslee
           cy="60"
           r="9.5"
           strokeWidth="1.6"
-          style={{ fill: "var(--eye-gold)", stroke: "var(--cat-line)" }}
+          style={{ fill: 'var(--eye-gold)', stroke: 'var(--cat-line)' }}
         />
         <circle
           cx="95"
           cy="60"
           r="9.5"
           strokeWidth="1.6"
-          style={{ fill: "var(--eye-blue)", stroke: "var(--cat-line)" }}
+          style={{ fill: 'var(--eye-blue)', stroke: 'var(--cat-line)' }}
         />
         <g ref={pupilsRef}>
-          <ellipse
-            cx="65"
-            cy="60"
-            rx="3.2"
-            ry="6.6"
-            style={{ fill: "var(--cat-line)" }}
-          />
-          <ellipse
-            cx="95"
-            cy="60"
-            rx="3.2"
-            ry="6.6"
-            style={{ fill: "var(--cat-line)" }}
-          />
+          <ellipse cx="65" cy="60" rx="3.2" ry="6.6" style={{ fill: 'var(--cat-line)' }} />
+          <ellipse cx="95" cy="60" rx="3.2" ry="6.6" style={{ fill: 'var(--cat-line)' }} />
         </g>
         <circle cx="61.8" cy="56.4" r="2.2" fill="#fff" />
         <circle cx="91.8" cy="56.4" r="2.2" fill="#fff" />
       </g>
       {/* Eyes - closed at night */}
-      <g
-        className="cat-eyes-closed"
-        fill="none"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        style={fur}
-      >
+      <g className="cat-eyes-closed" fill="none" strokeWidth="2.2" strokeLinecap="round" style={fur}>
         <path d="M56 61Q65 68 74 61" />
         <path d="M86 61Q95 68 104 61" />
       </g>
       {/* Nose, mouth, whiskers */}
-      <path d="M76.5 70H83.5L80 74Z" style={{ fill: "var(--primary)" }} />
+      <path d="M76.5 70H83.5L80 74Z" style={{ fill: 'var(--primary)' }} />
       <path
         d="M80 74V76.5M80 76.5Q77 79.5 74 77.5M80 76.5Q83 79.5 86 77.5"
         fill="none"
@@ -210,18 +182,12 @@ export function Cat({ pupilsRef, asleep }: { pupilsRef?: Ref<SVGGElement>; aslee
         strokeLinecap="round"
         style={fur}
       />
-      <g
-        fill="none"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        opacity="0.7"
-        style={fur}
-      >
+      <g fill="none" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" style={fur}>
         <path d="M54 76L26 72M54 80L28 84M56 84L33 93" />
         <path d="M106 76L134 72M106 80L132 84M104 84L127 93" />
       </g>
     </svg>
-  );
+  )
 }
 
 /** Cloud cushion the cat sinks into. */
@@ -247,12 +213,27 @@ export function Cushion() {
 
 /** Dust motes inside the light patch. [x, y, r] in the 1440×900 hero frame. */
 const MOTES: [number, number, number][] = [
-  [1075, 440, 2.2], [1150, 480, 1.6], [1215, 430, 2.6], [1290, 505, 1.8], [1350, 455, 2.4], [1395, 540, 1.6],
-  [1120, 560, 2.2], [1240, 590, 1.7], [1360, 640, 2.1], [1170, 700, 1.5], [1300, 720, 2], [1405, 760, 1.9],
+  [1075, 440, 2.2],
+  [1150, 480, 1.6],
+  [1215, 430, 2.6],
+  [1290, 505, 1.8],
+  [1350, 455, 2.4],
+  [1395, 540, 1.6],
+  [1120, 560, 2.2],
+  [1240, 590, 1.7],
+  [1360, 640, 2.1],
+  [1170, 700, 1.5],
+  [1300, 720, 2],
+  [1405, 760, 1.9],
 ]
 /** Paw prints walking toward the cushion. [x, y]. */
 const PAWS: [number, number][] = [
-  [330, 879], [459, 851], [588, 868], [717, 840], [846, 857], [975, 829],
+  [330, 879],
+  [459, 851],
+  [588, 868],
+  [717, 840],
+  [846, 857],
+  [975, 829],
 ]
 
 /**
