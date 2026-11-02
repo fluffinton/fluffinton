@@ -28,3 +28,5 @@ export const WHISKERS = [
   'logo-whisker-5',
   'logo-whisker-6',
 ] as const
+/** The pupil inside each logo eye (head units), so it can be redrawn and moved (Eye in parts.tsx). */
+export const PUPILS = { l: { cx: 116.55, cy: 129.22, r: 12.47 }, r: { cx: 183.07, cy: 128.82, r: 12.43 } } as const

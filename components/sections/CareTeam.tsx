@@ -1,11 +1,13 @@
 'use client'
 
 import { useRef, type ReactNode } from 'react'
+import Image, { type StaticImageData } from 'next/image'
 import { gsap, STAGGER, useGSAP } from '@/lib/gsap'
 import Clouds from '@/components/atmosphere/Clouds'
 import PawTrail, { type PawSegment } from '@/components/atmosphere/PawTrail'
 import { PortraitHeshan, PortraitSaumya } from '@/components/art/Portraits'
 import SectionHeading, { Em } from './SectionHeading'
+import saumyaPhoto from '@/public/team/saumya.png'
 
 /**
  * Along the top margin, down the right gutter beside the cards, back along the bottom margin. The last print
@@ -40,8 +42,15 @@ const TRAIL: PawSegment[] = [
   },
 ]
 
-/** The whole team: the two founders. Portraits are illustrated placeholders until real photos arrive. */
-const TEAM = [
+/** The whole team: the two founders. A `photo` replaces the illustrated placeholder portrait. */
+const TEAM: {
+  name: string
+  role: string
+  bio: string
+  facts: string[]
+  Portrait: () => ReactNode
+  photo?: StaticImageData
+}[] = [
   {
     name: 'Heshan',
     role: 'Co-founder · Chief Treat Officer',
@@ -55,6 +64,7 @@ const TEAM = [
     bio: 'Can tell a hungry meow from a merely dramatic one at forty paces. Runs nap time like clockwork, hums lullabies that work on cats and humans alike, and has yet to meet a cat who didn’t pick her lap first.',
     facts: ['Laps claimed: all of them', 'Lullaby success rate: 100%', 'Drama detector: on'],
     Portrait: PortraitSaumya,
+    photo: saumyaPhoto,
   },
 ]
 
@@ -183,7 +193,7 @@ export default function CareTeam() {
         />
 
         <div data-team className="grid gap-6 lg:grid-cols-2">
-          {TEAM.map(({ name, role, bio, facts, Portrait }) => (
+          {TEAM.map(({ name, role, bio, facts, Portrait, photo }) => (
             <article
               key={name}
               data-member
@@ -191,9 +201,20 @@ export default function CareTeam() {
             >
               <div className="relative aspect-[1/1.18] overflow-hidden rounded-[20px] bg-canvas-alt">
                 <div data-portrait className="absolute -inset-[6%]">
-                  <Portrait />
+                  {photo ? (
+                    <Image
+                      src={photo}
+                      alt={`${name}, pixel-art portrait`}
+                      fill
+                      sizes="(min-width: 640px) 270px, 100vw"
+                      placeholder="blur"
+                      className="object-cover object-top"
+                    />
+                  ) : (
+                    <Portrait />
+                  )}
                 </div>
-                <span className="absolute top-3.5 right-3.5 font-mono text-[11px] text-muted">[Photo]</span>
+                {!photo && <span className="absolute top-3.5 right-3.5 font-mono text-[11px] text-muted">[Photo]</span>}
               </div>
               <div className="flex flex-col gap-3 py-3">
                 <p className="font-mono text-[12px] tracking-[0.1em] text-primary-deep uppercase">{role}</p>

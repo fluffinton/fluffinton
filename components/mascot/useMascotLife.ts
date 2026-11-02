@@ -22,7 +22,7 @@ type Options = {
   ears: boolean
   /** The tail to sway, if the pose has one. */
   tail?: TailRig
-  /** Head and face follow a fine pointer. */
+  /** Head, face and pupils follow a fine pointer. */
   follow: boolean
   /** Idle glances round the room (eyes open, awake). */
   glance: boolean
@@ -41,17 +41,23 @@ const MAX_TURN = 6
 const FACE_X = 4.5
 const FACE_Y = 3.5
 
-type Aim = { turn: number; fx: number; fy: number }
-const REST: Aim = { turn: 0, fx: 0, fy: 0 }
+/** Pupil travel inside the eye (head units). */
+const LOOK_X = 3
+const LOOK_Y = 2.4
+
+type Aim = { turn: number; fx: number; fy: number; lx: number; ly: number }
+const REST: Aim = { turn: 0, fx: 0, fy: 0, lx: 0, ly: 0 }
 
 /**
- * Springs instead of tweens: the head and face settle with a little overshoot, so nothing
- * arrives on a timer. [stiffness, damping] per channel, per 60 Hz frame.
+ * Springs instead of tweens: the eyes get there first, the head follows with a little
+ * overshoot, so nothing arrives on a timer. [stiffness, damping] per channel, per 60 Hz frame.
  */
 const SPRING: Record<keyof Aim, [number, number]> = {
   turn: [0.045, 0.82],
   fx: [0.05, 0.8],
   fy: [0.05, 0.8],
+  lx: [0.22, 0.6],
+  ly: [0.22, 0.6],
 }
 
 /** A swell that rises and falls over `p` from 0 to 1. */
@@ -143,7 +149,7 @@ export function useMascotLife(
       tailEls.marks?.setAttribute('d', s.marks)
     }
 
-    /* Springs: head turn (plus roll) and face slide. */
+    /* Springs: head turn (plus roll), face slide, pupils. */
     const cur: Aim = { ...REST }
     const vel: Aim = { ...REST }
     let aim: Aim = { ...REST }
@@ -167,6 +173,8 @@ export function useMascotLife(
       el.style.setProperty('--fluff-turn', `${cur.turn.toFixed(3)}deg`)
       el.style.setProperty('--fluff-face-x', `${cur.fx.toFixed(3)}px`)
       el.style.setProperty('--fluff-face-y', `${cur.fy.toFixed(3)}px`)
+      el.style.setProperty('--fluff-look-x', `${cur.lx.toFixed(3)}px`)
+      el.style.setProperty('--fluff-look-y', `${cur.ly.toFixed(3)}px`)
       settled = !moving
     }
     const tick = (now: number) => {
@@ -205,7 +213,7 @@ export function useMascotLife(
         },
         glance: (gx, gy = 0, ms = 900) => {
           if (!full || !alive) return
-          aim = { turn: gx * 3, fx: gx * FACE_X * 0.8, fy: gy * FACE_Y }
+          aim = { turn: gx * 3, fx: gx * FACE_X * 0.8, fy: gy * FACE_Y, lx: gx * LOOK_X, ly: gy * LOOK_Y }
           kick()
           later(ms, () => {
             aim = { ...REST }
@@ -243,7 +251,7 @@ export function useMascotLife(
           if (performance.now() - pointerAt < 2500) return
           const gx = rand(-1, 1)
           const gy = rand(-0.7, 0.5)
-          aim = { turn: gx * 3, fx: gx * FACE_X * 0.8, fy: gy * FACE_Y }
+          aim = { turn: gx * 3, fx: gx * FACE_X * 0.8, fy: gy * FACE_Y, lx: gx * LOOK_X, ly: gy * LOOK_Y }
           roll = Math.random() < 0.35 ? rand(-4, 4) : 0
           if (blink && Math.random() < 0.3) blinkNow()
           kick()
@@ -280,6 +288,8 @@ export function useMascotLife(
         turn: clamp((dx / (window.innerWidth / 2)) * MAX_TURN, -MAX_TURN, MAX_TURN),
         fx: gx * FACE_X,
         fy: gy * FACE_Y,
+        lx: gx * LOOK_X,
+        ly: gy * LOOK_Y,
       }
       kick()
     }
@@ -306,7 +316,8 @@ export function useMascotLife(
       window.removeEventListener('pointermove', onMove)
       document.documentElement.removeEventListener('pointerleave', onLeave)
       el.removeAttribute('data-paused')
-      for (const v of ['--fluff-turn', '--fluff-face-x', '--fluff-face-y']) el.style.removeProperty(v)
+      for (const v of ['--fluff-turn', '--fluff-face-x', '--fluff-face-y', '--fluff-look-x', '--fluff-look-y'])
+        el.style.removeProperty(v)
       if (tail && tailEls) {
         tailEls.fill?.setAttribute('d', tail.still.line)
         tailEls.line?.setAttribute('d', tail.still.line)

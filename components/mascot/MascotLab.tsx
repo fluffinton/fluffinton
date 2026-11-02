@@ -41,7 +41,7 @@ export default function MascotLab() {
           Head follow
         </Toggle>
         <Toggle on={t.hunt} onClick={() => flip('hunt')}>
-          Hunting
+          Hunting pupils
         </Toggle>
         <span className="ml-auto font-mono text-[13px] text-muted" aria-live="polite">
           Pets: {pets}

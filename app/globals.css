@@ -625,12 +625,17 @@ html.cursor-hidden .cursor-root {
 .fluff[data-eyes='shut'] .fluff-eyes-open {
   opacity: 0;
 }
-/* Hunting the laser: his eyes go wide. */
-.fluff-eye-art {
+/* Pupils: they slide toward the pointer (springs in JS), and go wide while he hunts the laser. */
+.fluff-look {
+  transform: translate(var(--fluff-look-x, 0px), var(--fluff-look-y, 0px));
+}
+.fluff-pupil {
+  transform-box: fill-box;
+  transform-origin: center;
   transition: transform 0.35s var(--ease-pounce);
 }
-.fluff[data-hunt] .fluff-eye-art {
-  transform: scale(1.07);
+.fluff[data-hunt] .fluff-pupil {
+  transform: scale(1.14);
 }
 
 /*

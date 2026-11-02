@@ -17,9 +17,9 @@ export type FluffintonProps = Omit<HTMLAttributes<HTMLElement>, 'children' | 'on
   petLabel?: string
   /** Accessible name for a meaningful, non-interactive image. Omit for decoration (aria-hidden). */
   label?: string
-  /** Head and face follow a fine pointer, clamped to a few degrees. */
+  /** Head, face and pupils follow a fine pointer (the head clamped to a few degrees). */
   follow?: boolean
-  /** Eyes go wide (the laser is close). */
+  /** Pupils go wide (the laser is close). */
   hunting?: boolean
   /** Show the zzz. Defaults to on when the pose sleeps with its eyes shut. */
   zzz?: boolean

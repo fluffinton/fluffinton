@@ -10,7 +10,7 @@
 import type { CSSProperties } from 'react'
 import type { EyeSet, ExpressionDef, MouthSet } from './expressions'
 import { fur } from './fur'
-import { LOGO_TO_HEAD, WHISKERS } from './logo-face'
+import { LOGO_TO_HEAD, PUPILS, WHISKERS } from './logo-face'
 import type { TailRig } from './tail'
 
 /** transform-origin at a pivot, in the group's own user units. */
@@ -50,11 +50,17 @@ function Ear({ side, angle }: { side: 'l' | 'r'; angle: number }) {
 }
 
 /* Eyes: the logo's own. Hazel is his right eye, so it sits on the viewer's left (the logo has it right). */
-const EYE = { l: { x: 116 }, r: { x: 184 } } as const
+const EYE = { l: { x: 116, iris: 'var(--fluff-eye-hazel)' }, r: { x: 184, iris: 'var(--fluff-eye-sky)' } } as const
 const EYE_Y = 130
+/** Where the pupils rest for an expression (head units) and how big they are. */
+const GAZE: Partial<Record<EyeSet, { dy: number; size: number }>> = {
+  down: { dy: 2.6, size: 0.94 },
+  meh: { dy: 1.6, size: 0.96 },
+  curious: { dy: -0.6, size: 1.08 },
+}
 
 function Eye({ side, set }: { side: 'l' | 'r'; set: EyeSet }) {
-  const { x } = EYE[side]
+  const { x, iris } = EYE[side]
   let body
   if (set === 'happy') {
     body = (
@@ -63,17 +69,28 @@ function Eye({ side, set }: { side: 'l' | 'r'; set: EyeSet }) {
       </g>
     )
   } else {
-    // Curious opens them a touch wider; sleepy and unimpressed lower a lid over them.
-    const wide = set === 'curious' ? `translate(${x} ${EYE_Y}) scale(1.07) translate(${-x} ${-EYE_Y})` : undefined
+    /*
+     * The logo's pupil is part of its dark eye shape, so the eye is rebuilt to let it move: the logo's
+     * outline and lash, then inside the opening (its iris crescent plus the pupil it wraps) the iris
+     * colour, and a pupil with the logo's highlights that slides toward the pointer (--fluff-look).
+     * At rest it lands exactly on the logo's own. Sleepy and unimpressed lower a lid over it.
+     */
+    const p = PUPILS[side]
+    const gaze = GAZE[set] ?? { dy: 0, size: 1 }
     body = (
       <>
-        <g transform={wide}>
-          <g className="fluff-eye-art" style={pivot(x, EYE_Y)}>
-            <g transform={LOGO_TO_HEAD}>
-              <Layer id={`eye-${side}-dark`} />
-              <Layer id={`eye-${side}-iris`} />
-              <Layer id={`eye-${side}-shine`} />
-              <Layer id={`eye-${side}-glint`} />
+        <g transform={LOGO_TO_HEAD}>
+          <Layer id={`eye-${side}-dark`} />
+        </g>
+        <g clipPath={`url(#fluff-clip-eye-${side})`}>
+          <rect x={p.cx - 20} y={p.cy - 20} width={40} height={40} fill={iris} />
+          <g className="fluff-look">
+            <g transform={gaze.dy ? `translate(0 ${gaze.dy})` : undefined}>
+              <circle className="fluff-pupil" cx={p.cx} cy={p.cy} r={p.r * gaze.size} fill="var(--fluff-line)" />
+              <g transform={LOGO_TO_HEAD}>
+                <Layer id={`eye-${side}-shine`} />
+                <Layer id={`eye-${side}-glint`} />
+              </g>
             </g>
           </g>
         </g>

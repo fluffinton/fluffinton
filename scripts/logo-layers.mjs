@@ -27,6 +27,8 @@ export function logoLayers(svg) {
       tag,
       fill,
       box,
+      xs,
+      ys,
       cx: (box.x0 + box.x1) / 2,
       cy: (box.y0 + box.y1) / 2,
       w: box.x1 - box.x0,
@@ -144,7 +146,38 @@ export function logoLayers(svg) {
     fur,
     line,
     eyes: { l: { x: irisL.cx, y: irisL.cy }, r: { x: irisR.cx, y: irisR.cy } },
+    /** The pupil each iris crescent wraps: a circle fitted to the crescent's inner edge. */
+    pupils: { l: pupilOf(irisL), r: pupilOf(irisR) },
   }
+}
+
+/**
+ * The iris is drawn as a crescent round a pupil that is part of the eye's dark shape. Its inner
+ * edge is the nearer half of its points (by distance from the crescent's own middle); a least-squares
+ * circle through them is the pupil. Logo units.
+ */
+function pupilOf(iris) {
+  const pts = iris.xs.map((x, i) => [x, iris.ys[i]])
+  const d = (p) => Math.hypot(p[0] - iris.cx, p[1] - iris.cy)
+  const inner = [...pts].sort((a, b) => d(a) - d(b)).slice(0, Math.floor(pts.length / 2))
+  // Kasa fit: x² + y² + Dx + Ey + F = 0, by Cramer's rule on the normal equations.
+  const sum = (fn) => inner.reduce((t, p) => t + fn(p), 0)
+  const [x, y, z] = [(p) => p[0], (p) => p[1], (p) => p[0] * p[0] + p[1] * p[1]]
+  const m = [
+    [sum((p) => x(p) * x(p)), sum((p) => x(p) * y(p)), sum(x)],
+    [sum((p) => x(p) * y(p)), sum((p) => y(p) * y(p)), sum(y)],
+    [sum(x), sum(y), inner.length],
+  ]
+  const v = [-sum((p) => x(p) * z(p)), -sum((p) => y(p) * z(p)), -sum(z)]
+  const det = (a) =>
+    a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1]) -
+    a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0]) +
+    a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0])
+  const swap = (k) => m.map((row, i) => row.map((c, j) => (j === k ? v[i] : c)))
+  const [D, E, F] = [0, 1, 2].map((k) => det(swap(k)) / det(m))
+  const cx = -D / 2
+  const cy = -E / 2
+  return { cx, cy, r: Math.sqrt(cx * cx + cy * cy - F) }
 }
 
 /** The logo's SVG with `id="logo-<role>"` on every layer the mascot draws. */

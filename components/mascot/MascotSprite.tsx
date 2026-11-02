@@ -1,4 +1,4 @@
-import { HEAD_LAYERS, LOGO_TO_HEAD } from './logo-face'
+import { HEAD_LAYERS, LOGO_TO_HEAD, PUPILS } from './logo-face'
 
 /**
  * Shapes every Fluffinton on the page shares, defined once (like LogoSprite, which must come first:
@@ -7,6 +7,7 @@ import { HEAD_LAYERS, LOGO_TO_HEAD } from './logo-face'
  * - #fluff-skull       the logo's head without its face, in head units
  * - #fluff-clip-skull  the skull minus its ears; #fluff-clip-ear-l / -r: each ear, cut along its base
  *                      through plain fur (with a little overlap there, so no gap opens as it moves)
+ * - #fluff-clip-eye-l / -r  each eye's opening: the logo's iris crescent plus the pupil it wraps
  * - #fluff-clip-nose   the logo's nose without its smile (for the other mouths)
  *
  * An ear moves by a shear about the line through its two junctions with the head (outer edge meets
@@ -45,6 +46,12 @@ export default function MascotSprite() {
         <clipPath id="fluff-clip-ear-r">
           <path d={`${EAR.r.top} ${EAR.r.lap}`} />
         </clipPath>
+        {(['l', 'r'] as const).map((side) => (
+          <clipPath key={side} id={`fluff-clip-eye-${side}`}>
+            <use href={`#logo-eye-${side}-iris`} transform={LOGO_TO_HEAD} />
+            <circle cx={PUPILS[side].cx} cy={PUPILS[side].cy} r={PUPILS[side].r} />
+          </clipPath>
+        ))}
         <clipPath id="fluff-clip-nose">
           <rect x={120} y={130} width={60} height={34} />
         </clipPath>
