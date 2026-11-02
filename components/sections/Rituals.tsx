@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useLenis } from 'lenis/react'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { createCatSounds, type CatSounds } from '@/lib/catSounds'
 import Clouds from '@/components/atmosphere/Clouds'
 import PawTrail, { type PawSegment } from '@/components/atmosphere/PawTrail'
-import { Cat, Cushion } from '@/components/HeroArt'
+import { Cushion } from '@/components/HeroArt'
+import { Fluffinton, type Expression, type Pose } from '@/components/mascot'
 import SectionHeading, { Em } from './SectionHeading'
 
 /* The window is its own little world: its sky does not follow the site theme. */
@@ -17,7 +18,7 @@ const SCENES = [
     text: 'Breakfast served slowly, the way they like it, then a long stretch in the first patch of sun.',
     sky: '#EFF5F9',
     sun: [22, 60],
-    alt: 'Morning: the white Persian, eyes open, beside a breakfast bowl in pale sunrise light.',
+    alt: 'Morning: the white Persian mid-stretch, yawning, beside a breakfast bowl in pale sunrise light.',
   },
   {
     label: 'Midday',
@@ -25,7 +26,7 @@ const SCENES = [
     text: 'Feathers, yarn and a carer who knows exactly which toy wins.',
     sky: '#CCDFEC',
     sun: [50, 14],
-    alt: 'Midday: the cat wide awake next to a yarn ball under a high sun.',
+    alt: 'Midday: the cat sitting up, eyeing a yarn ball under a high sun.',
   },
   {
     label: 'Afternoon',
@@ -33,7 +34,7 @@ const SCENES = [
     text: 'Quiet halls, soft light, nobody in a hurry.',
     sky: '#E5EFF6',
     sun: [78, 38],
-    alt: 'Afternoon: the cat napping on its cushion in soft, low light.',
+    alt: 'Afternoon: the cat napping in a loaf on its cushion in soft, low light.',
   },
   {
     label: 'Evening',
@@ -41,9 +42,17 @@ const SCENES = [
     text: 'Lights down, a last cuddle and a goodnight from someone who knows their name.',
     sky: '#0F1C2A',
     sun: [72, 16],
-    alt: 'Evening: the cat asleep under a crescent moon and stars.',
+    alt: 'Evening: the cat asleep on its back under a crescent moon and stars.',
   },
 ] as const
+
+/** Fluffinton through the day: a pose per moment, and how much of the cushion it takes up. */
+const CATS: { pose: Pose; expression?: Expression; className: string }[] = [
+  { pose: 'stretch', className: 'w-full' },
+  { pose: 'sit', expression: 'watching', className: 'w-[62%] translate-x-[7%]' },
+  { pose: 'loaf', className: 'w-[80%]' },
+  { pose: 'sleep', className: 'w-[92%]' },
+]
 
 /** Session key for the sound switch: on by default, and remembered for the visit once someone turns it off. */
 const SOUND_KEY = 'fluffinton-sound'
@@ -84,7 +93,7 @@ const TRAIL: PawSegment[] = [
  * 03 - Daily rituals. "A day at Fluffinton" in four moments.
  * Desktop: the section pins for ~2.4 screens and the scroll walks the day (ScrollTrigger); the list jumps
  * to a moment. Smaller screens / reduced motion: no pin, the list switches moments directly.
- * The window's sky, sun→moon arc, the cat's eyes and the props all ease between moments.
+ * The window's sky, sun→moon arc, the cat's pose and the props all ease between moments.
  */
 export default function Rituals() {
   const root = useRef<HTMLElement>(null)
@@ -406,22 +415,19 @@ export default function Rituals() {
                   strokeLinecap="round"
                 />
               </svg>
+              {/* One cat per moment, stacked on the cushion; only the one on screen moves. His zzz match the sky. */}
               <div
-                aria-hidden="true"
-                className={`absolute top-[-6%] left-[62%] flex items-end gap-[3px] transition-opacity duration-700 ${m >= 2 ? 'opacity-100' : 'opacity-0'}`}
+                className="grid"
+                style={{ '--fluff-note': night ? 'var(--color-sky-300)' : 'var(--color-sky-700)' } as CSSProperties}
               >
-                {[18, 24, 30].map((size, i) => (
-                  <span
-                    key={size}
-                    className={`inline-block animate-zzz font-display leading-none italic ${night ? 'text-sky-300' : 'text-sky-700'}`}
-                    style={{ fontSize: size, animationDelay: `${i * 0.8}s` }}
+                {CATS.map((c, i) => (
+                  <div
+                    key={c.pose}
+                    className={`col-start-1 row-start-1 self-end justify-self-center transition-opacity duration-700 ease-purr ${c.className} ${m === i ? 'opacity-100' : 'opacity-0'}`}
                   >
-                    z
-                  </span>
+                    <Fluffinton pose={c.pose} expression={c.expression} motion={m === i ? 'auto' : 'off'} />
+                  </div>
                 ))}
-              </div>
-              <div className="mx-auto w-[52%]">
-                <Cat asleep={m >= 2} />
               </div>
               <Cushion />
             </div>

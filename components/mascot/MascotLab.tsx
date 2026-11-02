@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { memo, useCallback, useState } from 'react'
 import { EXPRESSIONS, EXPRESSION_LIST, type Expression } from './expressions'
 import Fluffinton from './Fluffinton'
 import { POSES, POSE_LIST, type Pose } from './poses'
@@ -18,6 +18,8 @@ export default function MascotLab() {
   const [pets, setPets] = useState(0)
   const motion = !t.animate ? 'off' : t.reduced ? 'reduced' : 'auto'
   const flip = (k: keyof Toggles) => setT((s) => ({ ...s, [k]: !s[k] }))
+  // Stable, so a pet only re-renders the counter, not the hundred cats on the boards.
+  const onPet = useCallback(() => setPets((n) => n + 1), [])
 
   return (
     <main className="mx-auto max-w-[1440px] px-4 pt-10 pb-24 sm:px-8">
@@ -39,7 +41,7 @@ export default function MascotLab() {
           Head follow
         </Toggle>
         <Toggle on={t.hunt} onClick={() => flip('hunt')}>
-          Hunting pupils
+          Hunting
         </Toggle>
         <span className="ml-auto font-mono text-[13px] text-muted" aria-live="polite">
           Pets: {pets}
@@ -51,27 +53,21 @@ export default function MascotLab() {
           <div key={th.id} data-theme={th.id} className="rounded-[28px] bg-canvas p-6 text-ink">
             <p className="font-mono text-[13px] tracking-[0.12em] text-muted uppercase">Live · {th.label}</p>
             <div className="mt-4 grid grid-cols-2 items-end gap-6">
-              <Fluffinton
-                pose="sit"
-                follow={t.follow}
-                hunting={t.hunt}
-                motion={motion}
-                onPet={() => setPets((n) => n + 1)}
-              />
-              <Fluffinton pose="sleep" motion={motion} onPet={() => setPets((n) => n + 1)} />
+              <Fluffinton pose="sit" follow={t.follow} hunting={t.hunt} motion={motion} onPet={onPet} />
+              <Fluffinton pose="sleep" motion={motion} onPet={onPet} />
             </div>
           </div>
         ))}
       </section>
 
       {POSE_LIST.map((pose) => (
-        <PoseBoard key={pose} pose={pose} t={t} motion={motion} onPet={() => setPets((n) => n + 1)} />
+        <PoseBoard key={pose} pose={pose} t={t} motion={motion} onPet={onPet} />
       ))}
     </main>
   )
 }
 
-function PoseBoard({
+const PoseBoard = memo(function PoseBoard({
   pose,
   t,
   motion,
@@ -120,7 +116,7 @@ function PoseBoard({
       ))}
     </section>
   )
-}
+})
 
 function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (

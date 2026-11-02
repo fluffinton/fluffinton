@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { Fluffinton } from './mascot'
 
 /**
  * Laser-pointer cursor: the red dot a cat would chase.
@@ -10,7 +11,7 @@ import { gsap, useGSAP } from '@/lib/gsap'
  *   A dot drawn by the page can only move when the page renders a frame, so it always trails the hand.
  * - The glow follows the pointer on the page. Fast moves leave a streak that fades in ~0.12s (full-screen canvas).
  * - The glow shimmers with laser speckle, redrawn ~14×/s like the film grain.
- * - Every press brings the Persian's paw down on the dot. Like a real laser, the dot stays on top of the paw.
+ * - Every press on a toy brings Fluffinton's paw down on the dot. Like a real laser, the dot stays on top of the paw.
  *
  * Opt elements in with data attributes - no wiring per component:
  *   data-cursor="link"   glow swells and breathes
@@ -311,7 +312,7 @@ export default function Cursor() {
       <canvas ref={trail} className="absolute inset-0 size-full" />
       <div ref={ripple} className="laser-ripple fixed top-0 left-0" />
       <div ref={paw} className="laser-paw fixed top-0 left-0 w-14">
-        <Paw />
+        <Fluffinton pose="paw" motion="off" />
       </div>
       <div ref={laser} data-mode="default" className="laser fixed top-0 left-0">
         <div ref={halo} className="laser-halo" />
@@ -319,32 +320,5 @@ export default function Cursor() {
         <span ref={label} className="laser-tag" />
       </div>
     </div>
-  )
-}
-
-/** The Persian's front paw seen from above: four toes, a fluffy back and the house Midnight outline. */
-function Paw() {
-  const shapes = (
-    <>
-      <circle cx="15" cy="25" r="8" />
-      <circle cx="25" cy="18" r="9" />
-      <circle cx="39" cy="18" r="9" />
-      <circle cx="49" cy="25" r="8" />
-      <ellipse cx="32" cy="39" rx="20" ry="17" />
-    </>
-  )
-  return (
-    <svg viewBox="0 0 64 64" className="block h-auto w-full overflow-visible">
-      {/* Outline pass, then a fill pass on top, so only the outer edge of the toes + palm shows. */}
-      <g strokeWidth="3" style={{ fill: 'var(--cat-fill)', stroke: 'var(--cat-line)' }}>
-        {shapes}
-      </g>
-      <g style={{ fill: 'var(--cat-fill)' }}>{shapes}</g>
-      {/* Toe creases and side tufts */}
-      <g fill="none" strokeWidth="1.4" strokeLinecap="round" opacity="0.5" style={{ stroke: 'var(--cat-line)' }}>
-        <path d="M19.5 22Q21 26 22.5 29M32 14V23M44.5 22Q43 26 41.5 29" />
-        <path d="M13 42Q16 44 16 48M51 42Q48 44 48 48" />
-      </g>
-    </svg>
   )
 }

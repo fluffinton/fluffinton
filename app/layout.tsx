@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { DM_Mono, Fraunces, Instrument_Sans } from 'next/font/google'
 import LogoSprite from '@/components/LogoSprite'
+import MascotSprite from '@/components/mascot/MascotSprite'
 import SmoothScroll from '@/components/SmoothScroll'
 import './globals.css'
 
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* Extensions like Grammarly add attributes to <body> before React loads; ignore that mismatch. */}
       <body className="bg-canvas text-ink" suppressHydrationWarning>
         <LogoSprite />
+        <MascotSprite />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

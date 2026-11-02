@@ -1,3 +1,5 @@
+import { FluffArt } from '@/components/mascot/FluffArt'
+
 /**
  * Suite illustrations - flat shapes with a fine outline, coloured only by tokens so they follow Day/Night.
  * All share a 400×300 viewBox and fill their (positioned) media frame.
@@ -58,6 +60,8 @@ export function CloudLoftArt() {
         strokeWidth="2.5"
         style={{ ...line, fill: 'var(--primary-soft)' }}
       />
+      {/* Fluffinton behind the top cushion: only his ears and crown peek over it */}
+      <FluffArt x={200} y={122} scale={0.45} />
       <rect
         x="126"
         y="154"
@@ -76,14 +80,6 @@ export function CloudLoftArt() {
         strokeWidth="2.5"
         style={{ ...line, fill: 'var(--primary-soft)' }}
       />
-      {/* A pair of ears peeking over the top cushion */}
-      <path
-        d="M176 114L184 92L196 110M224 114L216 92L204 110"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-        style={{ ...line, fill: 'var(--cat-fill)' }}
-      />
-      <path d="M180 108L185 97L191 106M220 108L215 97L209 106" style={{ fill: 'var(--primary)' }} />
       <circle cx="310" cy="80" r="6" style={{ fill: 'var(--primary)' }} />
       <circle cx="90" cy="120" r="4" style={{ fill: 'var(--primary)' }} />
     </svg>

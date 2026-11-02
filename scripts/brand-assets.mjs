@@ -1,16 +1,18 @@
 /**
  * Builds the logo's derived files from brand/logo.svg and brand/logo.png (the sources of truth).
- * Run after the logo changes: `node scripts/brand-assets.mjs`
+ * Run after the logo changes: `node scripts/brand-assets.mjs` (add `--no-icons` to skip the image files)
  *
- * - components/logo-art.ts  the SVG's shapes, untouched (editor prolog, comment, size and label removed)
+ * - components/logo-art.ts  the SVG's shapes (editor prolog, comment, size and label removed), each layer
+ *                           the mascot draws tagged `id="logo-<role>"` (scripts/logo-layers.mjs)
  * - app/icon.svg            the full logo as the SVG favicon
  * - app/favicon.ico         32 × 32, transparent
  * - app/apple-icon.png      180 × 180 on Cream, as brand/logo.md asks
+ * - components/mascot/logo-face.ts  how the mascot places the logo's head on his body (scripts/mascot-face.mjs)
  *
  * Uses sharp, which ships with Next.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
-import sharp from 'sharp'
+import { logoLayers, tagLayers } from './logo-layers.mjs'
 
 const root = new URL('../', import.meta.url)
 const path = (p) => new URL(p, root)
@@ -18,12 +20,15 @@ const CREAM = '#FCEBD9'
 
 const svg = readFileSync(path('brand/logo.svg'), 'utf8')
 const viewBox = svg.match(/<svg[^>]*\sviewBox="([^"]+)"/)[1]
-const art = svg
-  .replace(/^[\s\S]*?<svg[^>]*>/, '')
-  .replace(/<\/svg>\s*$/, '')
-  .replace(/<!--[\s\S]*?-->/g, '')
-  .replace(/\n/g, '')
-  .trim()
+/** The shapes alone: editor prolog, comment, size and label removed. */
+const shapes = (source) =>
+  source
+    .replace(/^[\s\S]*?<svg[^>]*>/, '')
+    .replace(/<\/svg>\s*$/, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\n/g, '')
+    .trim()
+const art = shapes(tagLayers(svg, logoLayers(svg).roles))
 if (art.includes("'")) throw new Error('Logo artwork contains a single quote; update the string escaping.')
 
 writeFileSync(
@@ -38,7 +43,16 @@ if (!readFileSync(path('components/Logo.tsx'), 'utf8').includes(`'${viewBox}'`))
   console.warn(`viewBox is now "${viewBox}": update ART_VIEWBOX, RATIO and BADGE in components/Logo.tsx.`)
 }
 
-writeFileSync(path('app/icon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${art}</svg>\n`)
+writeFileSync(
+  path('app/icon.svg'),
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${shapes(svg)}</svg>\n`,
+)
+
+// The mascot wears the logo's head: re-place it whenever the logo changes.
+await import('./mascot-face.mjs')
+
+if (process.argv.includes('--no-icons')) process.exit(0)
+const { default: sharp } = await import('sharp')
 
 const png = path('brand/logo.png').pathname
 const transparent = { r: 0, g: 0, b: 0, alpha: 0 }

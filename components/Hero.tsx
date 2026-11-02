@@ -4,10 +4,11 @@ import Link from 'next/link'
 import { useRef, useState, type MouseEvent } from 'react'
 import { gsap, useGSAP, STAGGER } from '@/lib/gsap'
 import ThemeToggle from './ThemeToggle'
-import { Cat, Cushion, Heart, SmallYarn, Sparkle, Thread, WindowLight, YarnBall } from './HeroArt'
+import { Cushion, SmallYarn, Sparkle, Thread, WindowLight, YarnBall } from './HeroArt'
 import { LogoLockup } from './Logo'
 import { meow } from '@/lib/catSounds'
 import DotField from './atmosphere/DotField'
+import { Fluffinton } from './mascot'
 
 const NAV = [
   { label: 'Suites', href: '#suites' },
@@ -53,6 +54,8 @@ const SWELL_WEIGHT = 340 // added at the cursor → 680
 
 /** How close (px from the cat's eyes) the laser dot has to come before the cat starts hunting it. */
 const HUNT_RADIUS = 380
+/** His eyes as a share of the day pose's box (head units 150, 130 in the sitting viewBox). */
+const EYES = [0.417, 0.394] as const
 
 /**
  * Manual character split (SSR-safe, no layout shift). Each char reads its weight from
@@ -85,9 +88,8 @@ function MaskLine({ children, className = '' }: { children: React.ReactNode; cla
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
-  const catBtn = useRef<HTMLButtonElement>(null)
-  const pupils = useRef<SVGGElement>(null)
-  const [pets, setPets] = useState(0)
+  const cat = useRef<HTMLDivElement>(null)
+  const [hunting, setHunting] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
   const { contextSafe } = useGSAP(
@@ -197,7 +199,7 @@ export default function Hero() {
 
         if (!fine) return
 
-        /* 4. Pointer: spring-feel parallax, headline swell, the cat's gaze. */
+        /* 4. Pointer: spring-feel parallax, headline swell, the laser hunt. (His gaze is his own.) */
         const layers = gsap.utils.toArray<HTMLElement>('[data-depth]').map((el) => {
           const depth = Number(el.dataset.depth ?? 0)
           // Deeper (closer) layers react faster - reads as mass.
@@ -217,22 +219,13 @@ export default function Hero() {
         gsap.set(chars, { '--w': BASE_WEIGHT })
         const weights = chars.map((c) => gsap.quickTo(c, '--w', { duration: 0.5, ease: 'silk' }))
 
-        const eyeX = pupils.current ? gsap.quickTo(pupils.current, 'x', { duration: 0.4, ease: 'silk' }) : null
-        const eyeY = pupils.current ? gsap.quickTo(pupils.current, 'y', { duration: 0.4, ease: 'silk' }) : null
-
-        // Hunt mode: while the laser dot moves near the cat, its slit pupils open wide and round.
-        // They narrow again once the dot goes still or wanders off.
-        const slits = gsap.utils.toArray<SVGEllipseElement>(pupils.current?.querySelectorAll('ellipse') ?? [])
-        let hunting = false
+        // Hunt mode: while the laser dot moves near him, his pupils go wide.
+        // They settle again once the dot goes still or wanders off.
+        let hunt = false
         const setHunt = (on: boolean) => {
-          if (on === hunting) return
-          hunting = on
-          gsap.to(slits, {
-            attr: on ? { rx: 5.6, ry: 7.2 } : { rx: 3.2, ry: 6.6 },
-            duration: on ? 0.35 : 1.1,
-            ease: on ? 'silk' : 'purr',
-            overwrite: true,
-          })
+          if (on === hunt) return
+          hunt = on
+          setHunting(on)
         }
         const calm = gsap.delayedCall(1.4, () => setHunt(false)).pause()
 
@@ -264,14 +257,9 @@ export default function Hero() {
             weights[i](BASE_WEIGHT + SWELL_WEIGHT * k)
           })
 
-          if (catBtn.current && eyeX && eyeY) {
-            const b = catBtn.current.getBoundingClientRect()
-            const dx = e.clientX - (b.left + b.width * 0.5)
-            const dy = e.clientY - (b.top + b.height * 0.31)
-            const d = Math.hypot(dx, dy) || 1
-            const k = Math.min(1, d / 260)
-            eyeX((dx / d) * 2.8 * k)
-            eyeY((dy / d) * 2.2 * k)
+          const b = cat.current?.getBoundingClientRect()
+          if (b?.width) {
+            const d = Math.hypot(e.clientX - (b.left + b.width * EYES[0]), e.clientY - (b.top + b.height * EYES[1]))
             if (d < HUNT_RADIUS) {
               setHunt(true)
               calm.restart(true)
@@ -288,8 +276,6 @@ export default function Hero() {
             l.r(0)
           })
           weights.forEach((w) => w(BASE_WEIGHT))
-          eyeX?.(0)
-          eyeY?.(0)
           calm.pause()
           setHunt(false)
         }
@@ -324,17 +310,8 @@ export default function Hero() {
       .to(el, { x: 0, y: 0, rotation: 0, duration: 1.3, ease: 'knead' })
   })
 
-  /** Petting the cat: a happy wiggle and a few hearts. */
-  // eslint-disable-next-line react-hooks/refs -- contextSafe wraps an event handler; it never runs during render
-  const pet = contextSafe(() => {
-    setPets((p) => p + 1)
-    meow()
-    gsap.fromTo(
-      catBtn.current,
-      { rotation: -5, scale: 1.04 },
-      { rotation: 0, scale: 1, duration: 1.1, ease: 'knead', transformOrigin: '50% 100%', overwrite: true },
-    )
-  })
+  /** Petting him: he does his own thing (slow blink, a nuzzle, hearts, "prrr"); the hero adds the meow. */
+  const pet = () => meow()
 
   return (
     <section
@@ -446,56 +423,26 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Cat on its cushion */}
+        {/* Fluffinton on his cushion: sitting up by day, asleep belly up at night (he stirs if petted) */}
         <div
           data-depth="0.45"
           className="pointer-events-auto absolute right-[3.5%] bottom-[6%] w-[clamp(200px,25vw,420px)] max-[700px]:-right-[3%] max-[700px]:bottom-[2%] max-[700px]:w-[210px]"
         >
           <div data-pop className="relative flex flex-col items-center">
-            {/* Night: zzz */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[-2%] left-[62%] flex items-end gap-[3px] opacity-0 transition-opacity duration-1000 dark:opacity-100"
-            >
-              {[18, 24, 30].map((size, i) => (
-                <span
-                  key={size}
-                  className="inline-block animate-zzz font-display leading-none text-primary-deep italic"
-                  style={{ fontSize: size, animationDelay: `${i * 0.8}s` }}
-                >
-                  z
-                </span>
-              ))}
+            <div ref={cat} className="w-[64%] translate-x-[7%] dark:hidden">
+              <Fluffinton
+                pose="sit"
+                expression="watching"
+                follow
+                hunting={hunting}
+                onPet={pet}
+                data-cursor="play"
+                data-cursor-label="Pet"
+              />
             </div>
-            {/* Petting hearts - keyed so each pet replays the animation */}
-            {pets > 0 && (
-              <div
-                key={pets}
-                aria-hidden="true"
-                className="pointer-events-none absolute top-[-4%] left-1/2 text-primary"
-              >
-                <span className="absolute -left-[34px] block size-5 animate-heart opacity-0">
-                  <Heart />
-                </span>
-                <span className="absolute left-[14px] block size-4 animate-heart opacity-0 [animation-delay:150ms]">
-                  <Heart />
-                </span>
-                <span className="absolute -left-[8px] block size-[13px] animate-heart opacity-0 [animation-delay:300ms]">
-                  <Heart />
-                </span>
-              </div>
-            )}
-            <button
-              ref={catBtn}
-              type="button"
-              aria-label="Pet the cat"
-              data-cursor="play"
-              data-cursor-label="Pet"
-              onClick={pet}
-              className="block w-[52%] rounded-[28px]"
-            >
-              <Cat pupilsRef={pupils} />
-            </button>
+            <div className="hidden w-[88%] dark:block">
+              <Fluffinton pose="sleep" onPet={pet} data-cursor="play" data-cursor-label="Pet" />
+            </div>
             <Cushion />
           </div>
         </div>

@@ -1,14 +1,17 @@
 /**
- * Fluffinton's parts, drawn on a 300-unit head artboard (centre x 150, neck at 150, 196).
- * Proportions follow the reference art: a big round head, wide-set eyes, wispy tufts
- * everywhere (see fur.ts), a grey collar with a pink bell.
+ * Fluffinton's parts, on a 300-unit head artboard (centre x 150, eyes on y 130, neck pivot 150, 200).
+ * His head is the logo itself: its layers live once per page in the logo sprite (LogoSprite, ids
+ * tagged by scripts/brand-assets.mjs) and in MascotSprite, and every cat draws them with <use>,
+ * placed by LOGO_TO_HEAD (logo-face.ts). The body, paws, collar and bell are drawn here to match.
  *
  * Animated groups never carry a transform attribute (CSS transform would replace it):
  * placement lives on a wrapper, motion on the group inside it.
  */
 import type { CSSProperties } from 'react'
 import type { EyeSet, ExpressionDef, MouthSet } from './expressions'
-import { fur, type Anchor } from './fur'
+import { fur } from './fur'
+import { LOGO_TO_HEAD, WHISKERS } from './logo-face'
+import type { TailRig } from './tail'
 
 /** transform-origin at a pivot, in the group's own user units. */
 export const pivot = (x: number, y: number): CSSProperties => ({ transformOrigin: `${x}px ${y}px` })
@@ -19,48 +22,26 @@ export const strokeFor = (scale: number) => ({ '--fluff-k': 1 / scale }) as CSSP
 export const FUR = 'var(--fluff-fur)'
 export const SHADE = 'var(--fluff-fur-shadow)'
 const LINE = 'var(--fluff-line)'
+const PINK = 'var(--fluff-nose)'
 
-/* ---------- Ears ---------- */
+/* ---------- Head: the logo's ---------- */
 
-const EAR = fur(
-  [[124, 60, 0, 1], [100, 44, 0], [70, 32, 0, 1], [63, 50, 1.5], [57, 72, 3.5], [52, 94, 5], [54, 112, 0, 1], [96, 96, 0]],
-  { seed: 11, step: 7 },
-)
-const EAR_PINK = fur([[114, 65, 0, 1], [94, 53, 0], [75, 44, 0, 1], [69, 64, 0], [65, 96, 0, 1], [100, 86, 0]], { seed: 12 })
-const EAR_TUFT_ANCHORS: Anchor[] = [[61, 84, 4], [72, 70, 8], [88, 64, 8], [112, 72, 4]]
-const EAR_TUFT_EDGE = fur(EAR_TUFT_ANCHORS, { closed: false, seed: 13, step: 6, droop: -0.3 })
-
-function EarArt() {
-  return (
-    <>
-      <path className="ln" fill={FUR} d={EAR} />
-      <path fill="var(--fluff-ear)" d={EAR_PINK} />
-      {/* White fluff inside the ear, its tufts reaching for the tip. */}
-      <path fill={FUR} d={`${EAR_TUFT_EDGE} L106 102 L58 106 Z`} />
-      <path className="th" d={EAR_TUFT_EDGE} />
-    </>
-  )
-}
+/** One of the logo sprite's layers, in logo units (wrap in <g transform={LOGO_TO_HEAD}>). */
+const Layer = ({ id }: { id: string }) => <use href={`#logo-${id}`} />
 
 /**
- * Ear: flick (random) > listen (random swivel) > relax (petting) > expression angle > art.
- * The right ear is the left one mirrored about the head's centre line.
+ * An ear: the skull's own, cut along its base (MascotSprite). flick (random) > listen (swivel) >
+ * relax (petting) > expression, each a shear about the ear's hinge (globals.css), outward by `angle`.
  */
 function Ear({ side, angle }: { side: 'l' | 'r'; angle: number }) {
-  const px = side === 'l' ? 92 : 208
-  const o = pivot(px, 100)
+  const out = Math.abs(angle)
+  const pose = { '--ear-skew': `calc(var(--s) * ${out}deg)`, '--ear-squash': 1 - out * 0.006 } as CSSProperties
   return (
-    <g className={`fluff-ear fluff-ear-${side}`} style={o}>
-      <g className="fluff-ear-listen" style={o}>
-        <g className="fluff-ear-relax" style={o}>
-          <g className="fluff-ear-pose" style={{ ...o, transform: `rotate(${angle}deg)` }}>
-            {side === 'l' ? (
-              <EarArt />
-            ) : (
-              <g transform="matrix(-1 0 0 1 300 0)">
-                <EarArt />
-              </g>
-            )}
+    <g className={`fluff-ear fluff-ear-${side}`}>
+      <g className="fluff-ear-listen">
+        <g className="fluff-ear-relax">
+          <g className="fluff-ear-pose" style={pose}>
+            <use href="#fluff-skull" clipPath={`url(#fluff-clip-ear-${side})`} />
           </g>
         </g>
       </g>
@@ -68,206 +49,164 @@ function Ear({ side, angle }: { side: 'l' | 'r'; angle: number }) {
   )
 }
 
-/* ---------- Head ---------- */
-
-/** Crown to cheeks, clockwise from the lower-left cheek. The chin closes it. */
-const HEAD_RIM: Anchor[] = [
-  [84, 190, 6], [64, 178, 9], [50, 160, 10], [46, 140, 9], [50, 118, 4], [60, 96, 2], [80, 72, 2], [112, 56, 3],
-  [150, 50, 4.5], [188, 56, 3], [220, 72, 2], [240, 96, 2], [250, 118, 4], [254, 140, 9], [250, 160, 10],
-  [236, 178, 9], [216, 190, 6],
-]
-const CHIN: Anchor[] = [[216, 190, 3], [186, 200, 3.5], [150, 204, 3.5], [114, 200, 3.5], [84, 190, 3]]
-const HEAD_LINE = fur(HEAD_RIM, { closed: false, seed: 21, step: 8 })
-const CHIN_LINE = fur(CHIN, { closed: false, seed: 22, step: 7 })
-const HEAD_FILL = `${HEAD_LINE}${fur(CHIN, { closed: false, seed: 22, step: 7, move: false })} Z`
-/** Fur flow on the cheeks and crown. */
-const HEAD_MARKS =
-  'M60 150 Q66 156 64 164 M70 168 Q76 172 76 180 M240 150 Q234 156 236 164 M230 168 Q224 172 224 180 M140 62 Q144 68 142 74 M160 62 Q156 68 158 74'
-
-function HeadShape() {
-  return (
-    <>
-      <path fill={FUR} d={HEAD_FILL} />
-      <path className="ln" fill="none" d={HEAD_LINE} />
-      <path className="th" d={CHIN_LINE} />
-      <path className="th fluff-soft" d={HEAD_MARKS} />
-    </>
-  )
-}
-
-/* Eyes: hazel is his right eye, so it sits on the viewer's left. Never swap. */
-const EYE = { l: { x: 115, iris: 'var(--fluff-eye-hazel)' }, r: { x: 185, iris: 'var(--fluff-eye-sky)' } } as const
+/* Eyes: the logo's own. Hazel is his right eye, so it sits on the viewer's left (the logo has it right). */
+const EYE = { l: { x: 116 }, r: { x: 184 } } as const
 const EYE_Y = 130
-const RX = 20.5
-const RY = 22
-
-function Pupil({ cx, cy, rx, ry }: { cx: number; cy: number; rx: number; ry: number }) {
-  return (
-    <g className="fluff-look">
-      <ellipse className="fluff-pupil" cx={cx} cy={cy} rx={rx} ry={ry} fill="var(--fluff-pupil)" />
-      <circle cx={cx - rx * 0.36} cy={cy - ry * 0.42} r={rx * 0.42} fill={FUR} />
-      <circle cx={cx + rx * 0.42} cy={cy + ry * 0.4} r={rx * 0.17} fill={FUR} />
-    </g>
-  )
-}
 
 function Eye({ side, set }: { side: 'l' | 'r'; set: EyeSet }) {
-  const { x, iris } = EYE[side]
-  const out = side === 'l' ? -1 : 1 // towards the cheek
+  const { x } = EYE[side]
   let body
   if (set === 'happy') {
-    body = <path className="ln ln-heavy" fill="none" d="M-15 6 C-10 -9 10 -9 15 6" />
+    body = (
+      <g transform={`translate(${x} ${EYE_Y})`}>
+        <path className="ln ln-heavy" fill="none" d="M-13 5 C-8 -8 8 -8 13 5" />
+      </g>
+    )
   } else {
-    const big = set === 'curious'
-    const pupil =
-      set === 'down'
-        ? { cx: -out * 2, cy: 7, rx: 13, ry: 13.5 }
-        : set === 'meh'
-          ? { cx: -out * 1.5, cy: 5, rx: 12.5, ry: 13 }
-          : big
-            ? { cx: -out * 1.5, cy: -1, rx: 16.5, ry: 18 }
-            : { cx: -out * 2.5, cy: 1, rx: 14.5, ry: 16 }
+    // Curious opens them a touch wider; sleepy and unimpressed lower a lid over them.
+    const wide = set === 'curious' ? `translate(${x} ${EYE_Y}) scale(1.07) translate(${-x} ${-EYE_Y})` : undefined
     body = (
       <>
-        {/* The little lash flick at the outer corner. */}
-        <path fill={LINE} d={`M${out * 15} -15 Q${out * 23} -18 ${out * 27} -23 Q${out * 25} -13 ${out * 19} -8 Z`} />
-        <ellipse className="ln" cx={0} cy={0} rx={RX} ry={RY} fill={iris} />
-        <Pupil {...pupil} />
-        {/* Heavier upper lid, as inked. */}
-        <path className="ln ln-heavy" fill="none" d={`M${-RX + 1} -6 C${-RX + 4} -27 ${RX - 4} -27 ${RX - 1} -6`} />
+        <g transform={wide}>
+          <g className="fluff-eye-art" style={pivot(x, EYE_Y)}>
+            <g transform={LOGO_TO_HEAD}>
+              <Layer id={`eye-${side}-dark`} />
+              <Layer id={`eye-${side}-iris`} />
+              <Layer id={`eye-${side}-shine`} />
+              <Layer id={`eye-${side}-glint`} />
+            </g>
+          </g>
+        </g>
         {set === 'sleepy' && (
-          <>
-            <path fill={FUR} d={`M-24 2 C-24 -34 24 -34 24 2 C12 -3 -12 -3 -24 2 Z`} />
-            <path className="ln ln-heavy" fill="none" d="M-21 1 C-10 -4 10 -4 21 1" />
-          </>
+          <g transform={`translate(${x} ${EYE_Y})`}>
+            <path fill={FUR} d="M-21 0 C-21 -24 21 -24 21 0 C10 -3.5 -10 -3.5 -21 0 Z" />
+            <path className="ln ln-heavy" fill="none" d="M-17.5 -0.5 C-8 -4 8 -4 17.5 -0.5" />
+          </g>
         )}
         {set === 'meh' && (
-          <>
-            <path fill={FUR} d="M-25 -4 L-25 -34 L25 -34 L25 -4 Z" />
-            <path className="ln ln-heavy" fill="none" d="M-21 -4 L21 -4" />
-          </>
+          <g transform={`translate(${x} ${EYE_Y})`}>
+            <path fill={FUR} d="M-21 -3.5 L-21 -23 L21 -23 L21 -3.5 Z" />
+            <path className="ln ln-heavy" fill="none" d="M-18 -3.5 L18 -3.5" />
+          </g>
         )}
       </>
     )
   }
   // Pivot a little below centre: the upper lid travels further than the lower.
   return (
-    <g className={`fluff-eye fluff-eye-${side}`} style={pivot(x, EYE_Y + 8)}>
-      <g transform={`translate(${x} ${EYE_Y})`}>{body}</g>
+    <g className={`fluff-eye fluff-eye-${side}`} style={pivot(x, EYE_Y + 6)}>
+      {body}
     </g>
   )
 }
 
-const TONGUE = (
-  <>
-    <path className="th" fill="var(--fluff-mouth)" d="M144 164 C143 174 157 174 156 164 Z" />
-    <path className="th fluff-soft" d="M150 166 L150 170" />
-  </>
-)
+const MOUTH_W =
+  'M150 162 L150 170 M150 170 C147 175 143 177 138.5 176.7 C133 176.3 128.5 173.5 125.5 170 M150 170 C153 175 157 177 161.5 176.7 C167 176.3 171.5 173.5 174.5 170'
 
-function Mouth({ set }: { set: MouthSet }) {
-  const w = 'M150 156 L150 161 M150 161 C148 168 138 170 132 166 C129 164 127 162 126 160 M150 161 C152 168 162 170 168 166 C171 164 173 162 174 160'
+/** Every mouth but the smile, which is the logo's own (drawn with the nose in Head). */
+function Mouth({ set }: { set: Exclude<MouthSet, 'smile'> }) {
   switch (set) {
-    case 'smile':
-      return (
-        <>
-          {TONGUE}
-          <path className="ln" fill="none" d={w} />
-        </>
-      )
     case 'small':
-      return <path className="ln" fill="none" d={w} />
+      return <path className="ln" fill="none" d={MOUTH_W} />
     case 'open':
       return (
         <>
-          <path className="ln" fill="none" d="M150 156 L150 160" />
-          <path className="ln" fill={LINE} d="M134 161 C136 182 164 182 166 161 C158 165 142 165 134 161 Z" />
-          <path fill="var(--fluff-mouth)" d="M140 174 C143 166 157 166 160 174 C155 179 145 179 140 174 Z" />
+          <path className="ln" fill="none" d="M150 162 L150 169" />
+          <path className="ln" fill={LINE} d="M135 170 C137 190 163 190 165 170 C157 173.5 143 173.5 135 170 Z" />
+          <path fill="var(--fluff-mouth)" d="M141 182 C144 175 156 175 159 182 C154 187 146 187 141 182 Z" />
         </>
       )
     case 'flat':
-      return <path className="ln" fill="none" d="M150 156 L150 162 M138 165 C144 163 156 163 162 165" />
+      return <path className="ln" fill="none" d="M150 162 L150 171 M138 174 C144 172.5 156 172.5 162 174" />
     case 'o':
       return (
         <>
-          <path className="ln" fill="none" d="M150 156 L150 160" />
-          <ellipse className="ln" cx={150} cy={167} rx={4.5} ry={5.5} fill="var(--fluff-mouth)" />
+          <path className="ln" fill="none" d="M150 162 L150 169" />
+          <ellipse className="ln" cx={150} cy={175} rx={4.5} ry={5.5} fill="var(--fluff-mouth)" />
         </>
       )
     case 'yawn':
       return (
         <>
-          <path className="ln" fill={LINE} d="M136 159 C134 190 166 190 164 159 C158 155 142 155 136 159 Z" />
-          <path fill="var(--fluff-mouth)" d="M140 179 C143 170 157 170 160 179 C155 185 145 185 140 179 Z" />
-          <path className="th" style={{ stroke: FUR }} d="M141 161 L143 166 M159 161 L157 166" />
+          <path className="ln" fill="none" d="M150 162 L150 168.5" />
+          <path className="ln" fill={LINE} d="M137 171 C135 200 165 200 163 171 C157 167.5 143 167.5 137 171 Z" />
+          <path fill="var(--fluff-mouth)" d="M141 190 C144 181 156 181 159 190 C154 195.5 146 195.5 141 190 Z" />
+          <path className="th" style={{ stroke: FUR }} d="M142 173 L144 178 M158 173 L156 178" />
         </>
       )
   }
 }
 
-/** Grey collar under the chin. The bell is separate so it can hang in front of the fur. */
-function CollarBand() {
-  return (
-    <path
-      className="ln"
-      fill="var(--fluff-collar)"
-      d="M98 194 C122 210 178 210 202 194 L204 203 C180 220 120 220 96 203 Z"
-    />
-  )
-}
+/** Grey collar under the chin, its ends tucked into the neck fur behind the jaw. */
+const COLLAR = 'M88 189 C110 214 190 214 212 189 C190 230 110 230 88 189 Z'
 
 /** The bell: touch it with the cursor and it rings (useMascotLife). */
 function Bell() {
   return (
-    <g className="fluff-bell" style={pivot(150, 211)}>
-      <circle cx={150} cy={222} r={14} fill="transparent" />
-      <circle className="th" cx={150} cy={211.5} r={2.6} fill="var(--fluff-collar)" />
-      <circle className="ln" cx={150} cy={222} r={8.5} fill="var(--fluff-nose)" />
-      <path className="th" d="M141.8 221 C146 223 154 223 158.2 221" />
-      <path className="th" d="M150 225 L150 229" />
-      <circle cx={150} cy={225} r={1.7} fill={LINE} />
-      <ellipse cx={146.5} cy={217.5} rx={2.4} ry={1.6} fill={FUR} opacity={0.75} />
+    <g className="fluff-bell" style={pivot(150, 219)}>
+      <circle cx={150} cy={228} r={12} fill="transparent" />
+      <circle className="lt" cx={150} cy={219.5} r={2.4} fill="var(--fluff-collar)" />
+      <circle className="ln" cx={150} cy={228.5} r={7} fill={PINK} />
+      <path className="th" d="M143.2 227.8 C147 229.6 153 229.6 156.8 227.8" />
+      <path className="th" d="M150 231.2 L150 234.6" />
+      <circle cx={150} cy={231.2} r={1.5} fill={LINE} />
+      <ellipse cx={147} cy={224.8} rx={2} ry={1.3} fill={FUR} opacity={0.75} />
     </g>
   )
 }
 
 /**
- * The whole head (centre 150, 128; neck pivot 150, 196).
- * follow (pointer and glances, JS spring) > drift (idle) > tilt (expression) > ears, skull, face.
- * The face sits on its own layer that slides further than the skull: a cheap 3D turn.
+ * The whole head (eyes on y 130; neck pivot 150, 200): the logo's head and face, layered so the face
+ * can blink, change expression and slide across the skull as he turns (a cheap 3D turn).
+ * follow (pointer and glances, JS springs) > drift (idle) > tilt (expression) > skull, face.
  */
 export function Head({ e, collar = true }: { e: ExpressionDef; collar?: boolean }) {
   return (
-    <g className="fluff-head fluff-follow" style={pivot(150, 196)}>
-      <g className="fluff-drift" style={pivot(150, 196)}>
-        <g className="fluff-tilt" style={{ ...pivot(150, 196), transform: `rotate(${e.tilt}deg)` }}>
-          {collar && <CollarBand />}
+    <g className="fluff-head fluff-follow" style={pivot(150, 200)} data-ears={e.ears[0] || e.ears[1] ? '' : undefined}>
+      <g className="fluff-drift" style={pivot(150, 200)}>
+        <g className="fluff-tilt" style={{ ...pivot(150, 200), transform: `rotate(${e.tilt}deg)` }}>
+          {collar && <path className="ln" fill="var(--fluff-collar)" d={COLLAR} />}
+          <use className="fluff-skull" href="#fluff-skull" />
           <g className="fluff-ears">
             <Ear side="l" angle={e.ears[0]} />
             <Ear side="r" angle={e.ears[1]} />
           </g>
-          <HeadShape />
           <g className="fluff-face">
-            <ellipse cx={150} cy={142} rx={10} ry={8} fill={SHADE} opacity={0.6} />
-            <path
-              className="wh"
-              d="M112 150 Q92 145 70 146 M112 155 Q92 155 68 159 M113 160 Q95 165 74 172 M188 150 Q208 145 230 146 M188 155 Q208 155 232 159 M187 160 Q205 165 226 172"
-            />
-            <g className="fluff-eyes-open" style={pivot(150, EYE_Y + 8)}>
+            <g transform={LOGO_TO_HEAD}>
+              <Layer id="muzzle" />
+              <Layer id="chin" />
+              {WHISKERS.map((w) => (
+                <use key={w} href={`#${w}`} />
+              ))}
+            </g>
+            <g className="fluff-eyes-open" style={pivot(150, EYE_Y + 6)}>
               <Eye side="l" set={e.eyes} />
               <Eye side="r" set={e.eyes} />
             </g>
             <g className="fluff-eyes-shut">
-              <path className="ln ln-heavy" fill="none" d="M99 128 Q115 142 131 128 M169 128 Q185 142 201 128" />
-              <path className="th" d="M99 128 L94 125 M201 128 L206 125" />
+              <path className="ln ln-heavy" fill="none" d="M100 129 Q116 139 132 129 M168 129 Q184 139 200 129" />
+              <path className="th" d="M100 129 L95.5 126 M200 129 L204.5 126" />
             </g>
-            <Mouth set={e.mouth} />
-            <path
-              className="ln"
-              fill="var(--fluff-nose)"
-              d="M140 146 C139 141 161 141 160 146 C159 151 154 155 150 156 C146 155 141 151 140 146 Z"
-            />
-            <ellipse cx={146} cy={145} rx={3} ry={1.6} fill={FUR} opacity={0.7} />
+            {e.mouth === 'smile' ? (
+              <g transform={LOGO_TO_HEAD}>
+                <Layer id="mouth" />
+                <Layer id="nose" />
+                <Layer id="tongue" />
+              </g>
+            ) : (
+              <>
+                <Mouth set={e.mouth} />
+                {/* The logo's nose without its smile. */}
+                <g clipPath="url(#fluff-clip-nose)">
+                  <g transform={LOGO_TO_HEAD}>
+                    <Layer id="mouth" />
+                  </g>
+                </g>
+                <g transform={LOGO_TO_HEAD}>
+                  <Layer id="nose" />
+                </g>
+              </>
+            )}
           </g>
           {collar && <Bell />}
         </g>
@@ -278,24 +217,48 @@ export function Head({ e, collar = true }: { e: ExpressionDef; collar?: boolean 
 
 /* ---------- Paws ---------- */
 
-const MITTEN = fur(
-  [[-21, 0, 0, 1], [-21, -9, 1.5], [-13, -19, 2.5], [0, -22, 2.5], [13, -19, 2.5], [21, -9, 1.5], [21, 0, 0, 1], [0, 3, 0]],
-  { seed: 31, step: 6 },
-)
-
-/** Front paw from the front, toes down; (x, y) is the middle of its sole. */
+/** Front paw from the front, resting; (x, y) is the middle of its sole. Pink toes peek under. */
 export function Mitten({ x, y, t = '' }: { x: number; y: number; t?: string }) {
   return (
     <g transform={`translate(${x} ${y}) ${t}`}>
-      <path className="ln" fill={FUR} d={MITTEN} />
-      <path className="th" d="M-6.5 1 L-6.5 -6 M6.5 1 L6.5 -6" />
+      <path
+        className="ln"
+        fill={FUR}
+        d="M-14 0 C-15.5 -9 -8.5 -16.5 0 -16.5 C8.5 -16.5 15.5 -9 14 0 C10 2.6 -10 2.6 -14 0 Z"
+      />
+      <g fill={PINK} opacity={0.85}>
+        <ellipse cx={-9.3} cy={-0.9} rx={2.5} ry={1.3} />
+        <ellipse cx={0} cy={-0.1} rx={2.6} ry={1.3} />
+        <ellipse cx={9.3} cy={-0.9} rx={2.5} ry={1.3} />
+      </g>
+      <path className="th" d="M-4.6 1.6 C-5.6 -1.4 -5.2 -4.3 -3.8 -6.6 M4.6 1.6 C5.6 -1.4 5.2 -4.3 3.8 -6.6" />
+    </g>
+  )
+}
+
+/** Hind foot peeking out in front of a haunch. */
+export function HindFoot({ x, y, t = '' }: { x: number; y: number; t?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) ${t}`}>
+      <path className="ln" fill={FUR} d="M-12 0 C-13 -7 -6 -11 0 -11 C6 -11 13 -7 12 0 C8 2 -8 2 -12 0 Z" />
+      <path className="th" d="M-3.6 1.2 L-3.6 -3.6 M3.6 1.2 L3.6 -3.6" />
     </g>
   )
 }
 
 const SOLE = fur(
-  [[-14, 4, 1.5], [-16, -8, 2], [-8, -18, 2], [4, -19, 2], [14, -12, 2], [15, 2, 1.5], [6, 13, 0], [-6, 13, 0]],
-  { seed: 33, step: 6 },
+  [
+    [-13, 7, 2.5],
+    [-15.5, -5, 2],
+    [-9, -16.5, 1],
+    [0, -19.5, 1],
+    [9, -16.5, 1],
+    [15.5, -5, 2],
+    [13, 7, 2.5],
+    [6, 15, 3],
+    [-6, 15, 3],
+  ],
+  { step: 6.5, seed: 33 },
 )
 
 /** A paw turned up to show its beans (asleep, or reaching). */
@@ -303,13 +266,26 @@ export function Beans({ x, y, t = '' }: { x: number; y: number; t?: string }) {
   return (
     <g transform={`translate(${x} ${y}) ${t}`}>
       <path className="ln" fill={FUR} d={SOLE} />
-      <g fill="var(--fluff-nose)">
-        <path d="M-6 6 C-7 0 7 0 6 6 C5 10 -5 10 -6 6 Z" />
-        <ellipse cx={-8.5} cy={-3} rx={2.6} ry={3.2} />
-        <ellipse cx={-3} cy={-8} rx={2.6} ry={3.2} />
-        <ellipse cx={3.5} cy={-8} rx={2.6} ry={3.2} />
-        <ellipse cx={8.5} cy={-2.5} rx={2.6} ry={3.2} />
+      <g fill={PINK} stroke="var(--fluff-mouth)" strokeWidth={0.8}>
+        <path d="M-7 7.5 C-8.5 1.5 -4 -1 0 -1 C4 -1 8.5 1.5 7 7.5 C5.5 11 -5.5 11 -7 7.5 Z" />
+        <ellipse cx={-9.5} cy={-4.5} rx={2.9} ry={3.5} transform="rotate(-22 -9.5 -4.5)" />
+        <ellipse cx={-3.4} cy={-10} rx={2.9} ry={3.5} transform="rotate(-6 -3.4 -10)" />
+        <ellipse cx={3.4} cy={-10} rx={2.9} ry={3.5} transform="rotate(6 3.4 -10)" />
+        <ellipse cx={9.5} cy={-4.5} rx={2.9} ry={3.5} transform="rotate(22 9.5 -4.5)" />
       </g>
+    </g>
+  )
+}
+
+/** The tail, one continuous plume. useMascotLife bends it every frame. */
+export function Tail({ rig }: { rig: TailRig }) {
+  const s = rig.still
+  return (
+    <g className="fluff-tail">
+      <path className="fluff-tail-fill" fill={FUR} d={s.line} />
+      <path className="fluff-tail-shade" fill={SHADE} d={s.shade} />
+      <path className="fluff-tail-marks th fluff-soft" d={s.marks} />
+      <path className="fluff-tail-line ln" fill="none" d={s.line} />
     </g>
   )
 }
@@ -346,12 +322,12 @@ export function Hearts({ x, y, scale = 1 }: { x: number; y: number; scale?: numb
       <g className="fluff-heart">
         <path d={heart} />
       </g>
-      <g transform="translate(-26 18)">
+      <g className="fluff-heart-2" transform="translate(-26 18)">
         <g className="fluff-heart">
           <path d={heart} transform="scale(.75)" />
         </g>
       </g>
-      <g transform="translate(14 22)">
+      <g className="fluff-heart-3" transform="translate(14 22)">
         <g className="fluff-heart">
           <path d={heart} transform="scale(.6)" />
         </g>

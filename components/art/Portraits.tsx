@@ -1,3 +1,5 @@
+import { FluffArt } from '@/components/mascot/FluffArt'
+
 /**
  * Illustrated placeholder portraits for the two founders - swap for real photos when ready
  * (keep the 1 : 1.18 frame). Drawn in the house style: flat token colours, fine outline.
@@ -49,46 +51,25 @@ export function PortraitHeshan() {
         [300, 96, 6],
         [88, 140, 7],
       ].map(([cx, cy, r]) => (
-        <circle
-          key={`${cx}-${cy}`}
-          cx={cx}
-          cy={cy}
-          r={r}
-          strokeWidth="2"
-          style={{ ...line, fill: 'var(--eye-gold)' }}
-        />
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} strokeWidth="2" style={{ ...line, fill: 'var(--treat)' }} />
       ))}
     </svg>
   )
 }
 
-/** Saumya - Head of Cuddles & Calm: with the odd-eyed white Persian on her shoulder. */
+/** Saumya - Head of Cuddles & Calm: with Fluffinton peeking over her shoulder. */
 export function PortraitSaumya() {
   return (
     <svg {...svgProps}>
       <circle cx="200" cy="176" r="74" strokeWidth="2.5" style={{ ...line, fill: 'var(--surface)' }} />
+      {/* He sits behind her shoulder: head first, the shoulder over his chin, his paws on top. */}
+      <FluffArt x={252} y={292} scale={0.34} rotate={14} />
       <path
         d="M72 472C72 362 132 300 200 300S328 362 328 472Z"
         strokeWidth="2.5"
         style={{ ...line, fill: 'var(--primary-soft)' }}
       />
-      <path
-        d="M246 300L254 268L272 290L292 270L296 304C296 326 280 338 270 338C254 338 242 324 246 300Z"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-        style={{ ...line, fill: 'var(--cat-fill)' }}
-      />
-      <path d="M252 282L255 274L262 282M290 282L288 274L282 282" style={{ fill: 'var(--color-sky-200, #ccdfec)' }} />
-      <circle cx="262" cy="308" r="3.4" strokeWidth="1.2" style={{ ...line, fill: 'var(--eye-gold)' }} />
-      <circle cx="282" cy="308" r="3.4" strokeWidth="1.2" style={{ ...line, fill: 'var(--eye-blue)' }} />
-      <path d="M298 330C330 340 336 372 316 390" fill="none" strokeWidth="9" strokeLinecap="round" style={line} />
-      <path
-        d="M298 330C330 340 336 372 316 390"
-        fill="none"
-        strokeWidth="5"
-        strokeLinecap="round"
-        style={{ stroke: 'var(--cat-fill)' }}
-      />
+      <FluffArt x={252} y={292} scale={0.34} rotate={14} part="paws" />
       <path
         d="M112 112c4 8 10 12 18 12-8 0-14 4-18 12-4-8-10-12-18-12 8 0 14-4 18-12z"
         style={{ fill: 'var(--primary)' }}

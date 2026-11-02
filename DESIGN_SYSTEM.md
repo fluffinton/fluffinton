@@ -1,4 +1,4 @@
-# Fluffinton Design System - v1.7
+# Fluffinton Design System - v1.8
 
 Cat boarding. Playful, sophisticated, soft to the touch.
 Live, interactive spec: [Fluffinton - Phase 1 canvas](https://claude.ai/artifact/PaCSK2fFJoT7icShVnTZtg) (boards 01–04 + hero prototype).
@@ -6,7 +6,7 @@ Code source of truth: `app/globals.css` (tokens) and `lib/gsap.ts` (motion).
 
 **Vibe:** clean mornings, sky-blue afternoons - cool, airy, no warm tones, like the coat of a white Persian. Rounded serifs that literally read fluffy, a crisp sans that stays quiet, and motion that lands like a cat - soft, sure, never in a hurry. Night mode is the same hotel with the lights down: the cat falls asleep.
 
-**Mascot:** Casper, an odd-eyed white Persian - round flat face, cheek fluff, chest ruff, plumed tail, sky collar. His **right** eye is hazel (the viewer's left), his left eye Fluffinton Sky - Casper's own eye blue.
+**Mascot:** Casper, our 4-month-old odd-eyed white kitten (a boy), drawn as `Fluffinton` (§8): his head is the logo itself, on a slim body on long fluffy legs, pink toe beans, one plume of a tail and a grey collar with a nose-pink bell. His **right** eye is hazel (the viewer's left), his left eye Fluffinton Sky - Casper's own eye blue.
 
 Reference studied: catskills-showcase.pages.dev. Its condensed serif with italic emphasis words, expo-out entrances, gentle back-out overshoots, wiggles and rounded organic cards are reinterpreted here, not copied.
 
@@ -45,7 +45,7 @@ Reference studied: catskills-showcase.pages.dev. Its condensed serif with italic
 | `--primary-deep` | `#3C6784` | `#A9CAE0` | Links, focus ring, italic accents | 5.77 AA (5.62 on Mist) / 10.69 AAA |
 | `--primary-soft` | `#E5EFF6` | `#22323D` | Tints, selected states, the cushion | ink on it 13.83 / 12.23 |
 
-Illustration tokens: `--cat-fill` (fur white / mist-200 at night), `--cat-line` (Midnight, both modes), `--eye-blue`, `--eye-gold`, `--cushion` (sky-100 / ink-700), `--cushion-edge`, `--art-line` (outlines in suite art and portraits: Midnight by day, mist-400 at night).
+Illustration tokens: the mascot's `--fluff-fur`, `--fluff-fur-shadow`, `--fluff-line` (Cocoa), `--fluff-eye-hazel`, `--fluff-eye-sky`, `--fluff-nose`, `--fluff-mouth`, `--fluff-ear`, `--fluff-collar` (grey `#A6A9AD`) and `--fluff-heart` (mouth pink) are the same in both modes; `--fluff-note` (zzz and "prrr": hazel-dark by day, mist-400 at night). `--treat` (hazel: the treats in the founders' portraits), `--cushion` (sky-100 / ink-700), `--cushion-edge`, `--art-line` (outlines in suite art and portraits: Midnight by day, mist-400 at night).
 
 Atmosphere tokens: `--beam` (window light: sky-100 by day, `#314B5D` at night), `--mote` (sky-400 / sky-300), `--paw` (sky-300 / sky-800). Footer: `--footer` (Midnight / `#070E16`), `--on-footer` (mist-100). Shadows: `--shadow-soft` (cards), `--shadow-pop` (floating panels, i.e. the date picker). The Daily rituals window sun is a warm `#FFE8A6` - illustration only, like Persian Gold.
 
@@ -149,8 +149,8 @@ The cursor is the red dot a cat would chase.
 - **Streak:** fast moves leave a tapered red streak that fades within 0.12s.
 - **Speckle:** a 44px grain of red and pink specks around the dot, redrawn ~14×/s. It's the shimmer real laser light has on a matte surface, and it echoes the film grain.
 - **Press:** an ordinary press sends one faint 40px ring of laser light out from the dot (0.55s) and the halo flickers. That's all.
-- **Pounce (pressing a toy, `data-cursor="play"`):** the Persian's white paw drops onto the dot. It comes in big and lands hard (0.17s), squashes on impact, settles with knead, then lifts away (purr). The dot stays on top of the paw the whole time, like a real laser, and the halo flares (pounce).
-- **Hunt mode (hero cat):** while the dot moves within 380px of the cat's eyes, its slit pupils open wide and round (0.35s silk). They narrow again (1.1s purr) when the dot stops for 1.4s or moves away. At night the cat is asleep and ignores it.
+- **Pounce (pressing a toy, `data-cursor="play"`):** Fluffinton's white paw (`pose="paw"`) drops onto the dot. It comes in big and lands hard (0.17s), squashes on impact, settles with knead, then lifts away (purr). The dot stays on top of the paw the whole time, like a real laser, and the halo flares (pounce).
+- **Hunt mode (hero cat):** while the dot moves within 380px of his eyes, they go wide (0.35s pounce) and settle again when the dot stops for 1.4s or moves away. At night he is asleep and ignores it.
 
 States (`data-cursor` on any element):
 
@@ -207,3 +207,26 @@ Paw trails must read as **behind** content and stay in empty space: top/bottom m
 - **Rules:** clear space ≥ ¼ of the logo width · minimum 32 px tall · never swap the eyes, recolour, stretch, crop the ears, rotate or add effects · colours are fixed, not theme tokens.
 - **Icons:** `app/icon.svg` (full logo), `app/favicon.ico` (32 px), `app/apple-icon.png` (180 px on Cream). Rebuild with `node scripts/brand-assets.mjs`.
 - **Code:** `components/Logo.tsx` (`Logo`, `LogoLockup`), `components/LogoSprite.tsx` (artwork, once per page).
+
+## 8. Mascot
+
+`<Fluffinton pose expression />` in `components/mascot`. Review board (dev only): `/mascot-lab`, every pose × expression × theme with motion toggles.
+
+| Pose | Where |
+|---|---|
+| `sit` (with `watching`, follows the pointer, hunts the laser) | Hero by day · Rituals midday |
+| `sleep`: belly up, paws in the air, zzz | Hero by night · Rituals evening |
+| `stretch`: play bow with a yawn | Rituals morning, beside the bowl |
+| `loaf`: the afternoon nap, zzz | Rituals afternoon |
+| `peek`: head and paws over an edge | Footer (the glass panel is his ledge: `ledge={false}`, the panel hooks the paws) |
+| `head` | Icons, expressions |
+| `paw`: from above, white, no pads | The cursor's pounce |
+
+Still drawings inside other art use `FluffArt` (Saumya's portrait: peeking over her shoulder; Cloud Loft: ears over the top cushion).
+
+- **Head:** the logo itself. Its layers are defined once per page (`LogoSprite`, ids tagged `logo-<role>` by `scripts/brand-assets.mjs`; `MascotSprite` builds the skull) and every cat draws them with `<use>`, placed by `logo-face.ts` (`node scripts/mascot-face.mjs`). The face sits on its own layer so it can blink and change expression: sleepy and unimpressed lower a lid over the logo eyes, shut and happy swap in arcs, the other mouths keep the logo nose. Each ear is cut from the skull along its base and leans by a shear about its hinge (the line through its two junctions with the head), so the outline never breaks.
+- **Expressions:** neutral, content (eyes shut), sleepy, curious, delighted, unimpressed, watching ("eyeing the yarn"), yawning.
+- **Fur (body and tail):** smooth outlines broken into flame-shaped locks only on the chest, legs and tail (`fur.ts`, seeded so server and client draw the same cat).
+- **Life:** breathing, an idle head drift, blinks (quick close, slower open), glances, ear twitches and listening leans, the tail's travelling sway with the odd swish or tip flick, the head and face following the pointer on springs (the face slides further than the skull). Petting: slow blink, ears relax, a nuzzle, hearts and a "prrr". The bell rings once when the cursor touches it (silent until the first click or key press, a browser rule).
+- **Motion rules:** only transform and opacity animate, except the tail (one path bent every frame: paint only). Off-screen cats pause. Reduced motion: a still pose; blinks and the pet reaction snap.
+- **Access:** decorative cats are `aria-hidden`; a pettable one is a button named "Pet Fluffinton".

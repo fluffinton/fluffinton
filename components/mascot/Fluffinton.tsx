@@ -5,7 +5,7 @@ import { useReducedMotion } from '@/lib/useReducedMotion'
 import { EXPRESSIONS, type Expression } from './expressions'
 import { Hearts, Zzz, pivot } from './parts'
 import { POSES, type Pose } from './poses'
-import { useMascotLife, type MotionMode } from './useMascotLife'
+import { useMascotLife, type MascotControls, type MotionMode } from './useMascotLife'
 
 export type FluffintonProps = Omit<HTMLAttributes<HTMLElement>, 'children' | 'onClick'> & {
   pose: Pose
@@ -17,9 +17,9 @@ export type FluffintonProps = Omit<HTMLAttributes<HTMLElement>, 'children' | 'on
   petLabel?: string
   /** Accessible name for a meaningful, non-interactive image. Omit for decoration (aria-hidden). */
   label?: string
-  /** Head and pupils follow a fine pointer, clamped to a few degrees. */
+  /** Head and face follow a fine pointer, clamped to a few degrees. */
   follow?: boolean
-  /** Pupils go wide (the laser is close). */
+  /** Eyes go wide (the laser is close). */
   hunting?: boolean
   /** Show the zzz. Defaults to on when the pose sleeps with its eyes shut. */
   zzz?: boolean
@@ -27,6 +27,13 @@ export type FluffintonProps = Omit<HTMLAttributes<HTMLElement>, 'children' | 'on
   motion?: 'auto' | MotionMode
   /** Heavier line for renders under 64px. */
   small?: boolean
+  /**
+   * Peeking only: draw his paws on the edge and cut him off at it (default). Off when the scene
+   * supplies its own edge and paws, like the footer's glass panel, which he shows through.
+   */
+  ledge?: boolean
+  /** Scripted beats for a scene's choreography (an ear flick, a glance), on top of his own life. */
+  control?: RefObject<MascotControls | null>
 }
 
 /**
@@ -44,6 +51,8 @@ export default function Fluffinton({
   zzz,
   motion = 'auto',
   small = false,
+  ledge = true,
+  control,
   className,
   ...rest
 }: FluffintonProps) {
@@ -63,13 +72,14 @@ export default function Fluffinton({
     follow: follow && def.face && !shut,
     glance: def.face && !shut && e.eyes !== 'happy',
     bell: !!def.bell,
+    control,
   })
 
   const showZ = def.zzz && (zzz ?? shut)
   const svg = (
     <svg className="fluff-svg" viewBox={def.viewBox} aria-hidden="true" focusable="false">
       <g className="fluff-purr" style={pivot(...def.base)}>
-        {def.render(e, uid)}
+        {def.render(e, uid, { ledge })}
       </g>
       {showZ && def.zzz && <Zzz x={def.zzz[0]} y={def.zzz[1]} scale={def.zzz[2]} />}
       {def.face && def.hearts && <Hearts x={def.hearts[0]} y={def.hearts[1]} scale={def.hearts[2]} />}

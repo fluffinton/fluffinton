@@ -1,12 +1,11 @@
 'use client'
 
-import { Fragment, useRef, useState } from 'react'
+import { Fragment, useRef } from 'react'
 import { useLenis } from 'lenis/react'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { meow } from '@/lib/catSounds'
 import { Logo } from '@/components/Logo'
-import { Heart } from '@/components/HeroArt'
-import PeekCat, { LedgePaw, PEEK_LEDGE, PEEK_VIEWBOX } from '@/components/art/PeekCat'
+import { Fluffinton, FluffPaw, PEEK_EDGE, POSES, type MascotControls } from '@/components/mascot'
 
 const LINKS = [
   { label: 'Suites', href: '#suites' },
@@ -41,13 +40,11 @@ const MAKERS = [
 const LINES = ['A lap for', 'every cat']
 const BASE = 300
 const SWELL = 450
-/** How far the pupils may travel toward the pointer, in drawing units. */
-const LOOK = 2.6
 
-const { x: VX, y: VY, w: VW, h: VH } = PEEK_VIEWBOX
+/** The peeking pose's box, in head units; the glass panel's top edge is his ledge. */
+const [VX, VY, VW, VH] = POSES.peek.viewBox.split(' ').map(Number)
 /** A point in the cat drawing as a share of the drawing box. */
 const at = (x: number, y: number) => ({ left: `${((x - VX) / VW) * 100}%`, top: `${((y - VY) / VH) * 100}%` })
-const NOSE = at(80, 72)
 const CAT_WIDTH = 'w-[clamp(240px,34vw,500px)]'
 
 const heading = 'font-mono text-[12px] uppercase tracking-[0.14em] text-ink-300'
@@ -57,24 +54,19 @@ const link =
 /**
  * A scene and a glass panel. The scene: "A lap for every cat." in giant italic Fraunces (the logo badge
  * is its full stop; letters swell toward the cursor). Scrolling in, a frosted panel with the links,
- * contact and signature rises, and the house Persian rises behind it, peeks over its edge and hooks its
- * paws on. Fully up, it flicks its ears, glances around and says "mrrp?" (by night it dozes). Boop its
- * nose: it meows, squints happily and gives a heart. Its eyes follow the pointer.
+ * contact and signature rises, and Fluffinton rises behind it, peeks over its edge and hooks his paws
+ * on. Fully up, he flicks his ears, glances around and says "mrrp?" (by night he dozes). Pet him: he
+ * meows, slow-blinks and gives a heart. His eyes follow the pointer.
  */
 export default function Footer() {
   const root = useRef<HTMLElement>(null)
   const lenis = useLenis()
-  const [hearts, setHearts] = useState<number[]>([])
+  const cat = useRef<MascotControls | null>(null)
 
-  const { contextSafe } = useGSAP(
+  useGSAP(
     () => {
       const chars = gsap.utils.toArray<HTMLElement>('[data-fchar]')
       gsap.set(chars, { '--w': BASE })
-      // SVG parts pivot in drawing units: ears from their base, the nose from its tip.
-      const ears = gsap.utils.toArray<SVGGElement>('[data-ear]')
-      gsap.set(ears[0], { svgOrigin: '56 44' })
-      gsap.set(ears[1], { svgOrigin: '104 44' })
-      gsap.set('[data-nose]', { svgOrigin: '80 72' })
       const mm = gsap.matchMedia()
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -104,21 +96,17 @@ export default function Footer() {
         const peek = gsap
           .timeline({ paused: true })
           .to(paws, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: 'pounce', stagger: 0.12 })
-          .to(
-            '[data-ear]',
-            { rotation: (i) => (i ? 12 : -12), duration: 0.16, ease: 'silk', yoyo: true, repeat: 3 },
-            0.25,
-          )
+          .call(() => cat.current?.flick('l'), [], 0.25)
+          .call(() => cat.current?.flick('r'), [], 0.4)
           .fromTo(
             '[data-bubble]',
             { autoAlpha: 0, scale: 0.3, rotation: -10 },
             { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.7, ease: 'pounce' },
             0.45,
           )
-          .to('[data-glance]', { x: -3, duration: 0.35, ease: 'silk' }, 0.55)
-          .to('[data-glance]', { x: 3, duration: 0.5, ease: 'purr' }, '+=0.35')
-          .to('[data-glance]', { x: 0, duration: 0.45, ease: 'silk' }, '+=0.3')
-          .to('[data-bubble]', { autoAlpha: 0, scale: 0.6, duration: 0.35, ease: 'silk' }, '+=1.6')
+          .call(() => cat.current?.glance(-1, 0, 700), [], 0.55)
+          .call(() => cat.current?.glance(1, 0, 800), [], 1.6)
+          .to('[data-bubble]', { autoAlpha: 0, scale: 0.6, duration: 0.35, ease: 'silk' }, 4.3)
 
         // Panel and cat rise together; the cat starts deeper, so it catches up and pops over the edge.
         // Done once the panel's edge is a quarter up the screen, so the peek is seen even on tall phones.
@@ -145,19 +133,11 @@ export default function Footer() {
           })
           .fromTo('[data-panel]', { y: 140, scale: 0.94 }, { y: 0, scale: 1, ease: 'none' }, 0)
           .fromTo('[data-peek]', { yPercent: 46 }, { yPercent: 0, ease: 'power2.inOut' }, 0)
-
-        // Idle: the right ear twitches now and then.
-        gsap
-          .timeline({ repeat: -1, repeatDelay: 5, delay: 3 })
-          .to(ears[1], { rotation: 10, duration: 0.12, ease: 'silk', yoyo: true, repeat: 3 })
       })
 
       mm.add('(pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
         const footer = root.current!
         const weights = chars.map((c) => gsap.quickTo(c, '--w', { duration: 0.5, ease: 'silk' }))
-        const eyes = footer.querySelector<SVGGElement>('[data-look]')!
-        const lookX = gsap.quickTo(eyes, 'x', { duration: 0.5, ease: 'silk' })
-        const lookY = gsap.quickTo(eyes, 'y', { duration: 0.5, ease: 'silk' })
         const onMove = (e: PointerEvent) => {
           chars.forEach((c, i) => {
             const b = c.getBoundingClientRect()
@@ -165,19 +145,8 @@ export default function Footer() {
             k = k * k * (3 - 2 * k)
             weights[i](BASE + SWELL * k)
           })
-          const b = eyes.getBoundingClientRect()
-          const dx = e.clientX - (b.left + b.width / 2)
-          const dy = e.clientY - (b.top + b.height / 2)
-          const d = Math.hypot(dx, dy) || 1
-          const k = Math.min(1, d / 260) * LOOK
-          lookX((dx / d) * k)
-          lookY((dy / d) * k)
         }
-        const onLeave = () => {
-          weights.forEach((w) => w(BASE))
-          lookX(0)
-          lookY(0)
-        }
+        const onLeave = () => weights.forEach((w) => w(BASE))
         footer.addEventListener('pointermove', onMove)
         footer.addEventListener('pointerleave', onLeave)
         return () => {
@@ -191,18 +160,8 @@ export default function Footer() {
     { scope: root },
   )
 
-  const boop = contextSafe(() => {
-    meow()
-    setHearts((h) => [...h.slice(-5), Date.now()])
-    gsap
-      .timeline()
-      .to('[data-nose]', { scale: 0.6, duration: 0.12, ease: 'silk' })
-      .to('[data-nose]', { scale: 1, duration: 0.8, ease: 'knead' })
-      .to('[data-eyes]', { autoAlpha: 0, duration: 0.15 }, 0)
-      .to('[data-happy]', { opacity: 1, duration: 0.15 }, 0)
-      .to('[data-eyes]', { autoAlpha: 1, duration: 0.3 }, 1.1)
-      .to('[data-happy]', { opacity: 0, duration: 0.3 }, 1.1)
-  })
+  /** Petting him: his own reaction (slow blink, hearts, "prrr"), plus a meow. */
+  const pet = () => meow()
 
   const toTop = () => (lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: 'smooth' }))
 
@@ -257,58 +216,41 @@ export default function Footer() {
         <div
           data-peek-window
           className={`relative mx-auto ${CAT_WIDTH}`}
-          style={{ aspectRatio: `${VW} / ${PEEK_LEDGE - VY}` }}
+          style={{ aspectRatio: `${VW} / ${PEEK_EDGE - VY}` }}
         >
           <div data-peek className="absolute inset-x-0 top-0" style={{ aspectRatio: `${VW} / ${VH}` }}>
-            <PeekCat />
+            {/* Awake by day, dozing (zzz) by night. His chin and collar show through the glass. */}
+            <div className="dark:hidden">
+              <Fluffinton
+                pose="peek"
+                ledge={false}
+                follow
+                control={cat}
+                onPet={pet}
+                data-cursor="play"
+                data-cursor-label="Boop"
+              />
+            </div>
+            <div className="hidden dark:block">
+              <Fluffinton
+                pose="peek"
+                expression="content"
+                ledge={false}
+                onPet={pet}
+                data-cursor="play"
+                data-cursor-label="Boop"
+              />
+            </div>
 
-            {/* By day: a "mrrp?" on arrival. By night: the cat dozes. */}
+            {/* By day: a "mrrp?" on arrival. */}
             <span
               data-bubble
               aria-hidden="true"
               className="invisible absolute origin-bottom-left rounded-full rounded-bl-[6px] bg-primary px-4 py-2 font-mono text-[clamp(12px,1.1vw,15px)] font-medium tracking-[0.06em] text-on-primary shadow-[0_10px_24px_-10px_rgb(0_0_0/0.5)] dark:hidden"
-              style={at(118, 8)}
+              style={at(242, 18)}
             >
               mrrp?
             </span>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute hidden font-display text-[clamp(18px,2vw,30px)] text-sky-300 italic font-wonk dark:block"
-              style={at(120, 16)}
-            >
-              {['z', 'z', 'Z'].map((z, i) => (
-                <span
-                  key={i}
-                  className="absolute animate-zzz opacity-0"
-                  style={{ left: `${i * 0.7}em`, top: `${-i * 0.6}em`, animationDelay: `${i * 0.9}s` }}
-                >
-                  {z}
-                </span>
-              ))}
-            </span>
-
-            {hearts.map((id) => (
-              <span
-                key={id}
-                aria-hidden="true"
-                className="pointer-events-none absolute -mt-10 -ml-3.5 size-7"
-                style={{ ...NOSE, translate: `${((id % 7) - 3) * 9}px 0` }}
-              >
-                <span className="block size-full animate-heart text-primary">
-                  <Heart />
-                </span>
-              </span>
-            ))}
-
-            <button
-              type="button"
-              onClick={boop}
-              aria-label="Boop the cat's nose"
-              data-cursor="play"
-              data-cursor-label="Boop"
-              className="absolute aspect-square w-[14%] min-w-11 -translate-x-1/2 -translate-y-1/2 rounded-full"
-              style={NOSE}
-            />
           </div>
         </div>
 
@@ -322,14 +264,14 @@ export default function Footer() {
             aria-hidden="true"
             className={`pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 ${CAT_WIDTH}`}
           >
-            {[64, 96].map((x) => (
+            {[104, 196].map((x) => (
               <span
                 key={x}
                 data-paw-hook
-                className="absolute aspect-[4/3] w-[17%] -translate-x-1/2 -translate-y-[62%]"
+                className="absolute aspect-[4/3] w-[14.6%] -translate-x-1/2 -translate-y-[62%]"
                 style={{ left: at(x, 0).left }}
               >
-                <LedgePaw />
+                <FluffPaw className="block size-full overflow-visible" />
               </span>
             ))}
           </div>
