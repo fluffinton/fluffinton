@@ -423,7 +423,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Fluffinton on his cushion: sitting up by day, asleep belly up at night (he stirs if petted) */}
+        {/* Fluffinton on his cushion: sitting up by day, curled up asleep at night (he stirs if petted) */}
         <div
           data-depth="0.45"
           className="pointer-events-auto absolute right-[3.5%] bottom-[6%] w-[clamp(200px,25vw,420px)] max-[700px]:-right-[3%] max-[700px]:bottom-[2%] max-[700px]:w-[210px]"
@@ -440,8 +440,8 @@ export default function Hero() {
                 data-cursor-label="Pet"
               />
             </div>
-            <div className="hidden w-[88%] dark:block">
-              <Fluffinton pose="sleep" onPet={pet} data-cursor="play" data-cursor-label="Pet" />
+            <div className="hidden w-[84%] dark:block">
+              <Fluffinton pose="loaf" onPet={pet} data-cursor="play" data-cursor-label="Pet" />
             </div>
             <Cushion />
           </div>

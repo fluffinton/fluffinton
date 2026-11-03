@@ -512,7 +512,7 @@ export const POSES: Record<Pose, PoseDef> = {
   },
   sleep: {
     label: 'Lights out',
-    note: 'Belly up, fast asleep. Hero and Rituals at night.',
+    note: 'Belly up, fast asleep. Rituals at night.',
     viewBox: '-8 30 336 182',
     expression: 'content',
     face: true,
@@ -526,7 +526,7 @@ export const POSES: Record<Pose, PoseDef> = {
   },
   loaf: {
     label: 'The afternoon nap',
-    note: 'Loaf in a sunbeam. Rituals afternoon.',
+    note: 'Loaf in a sunbeam. Hero at night; Rituals afternoon.',
     viewBox: '44 92 246 166',
     expression: 'content',
     face: true,

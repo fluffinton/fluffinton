@@ -215,9 +215,9 @@ Paw trails must read as **behind** content and stay in empty space: top/bottom m
 | Pose | Where |
 |---|---|
 | `sit` (with `watching`, follows the pointer, hunts the laser) | Hero by day · Rituals midday |
-| `sleep`: belly up, paws in the air, zzz | Hero by night · Rituals evening |
+| `sleep`: belly up, paws in the air, zzz | Rituals evening |
 | `stretch`: play bow with a yawn | Rituals morning, beside the bowl |
-| `loaf`: the afternoon nap, zzz | Rituals afternoon |
+| `loaf`: curled up asleep, zzz | Hero by night · Rituals afternoon |
 | `peek`: head and paws over an edge | Footer (the glass panel is his ledge: `ledge={false}`, the panel hooks the paws) |
 | `head` | Icons, expressions |
 | `paw`: from above, white, no pads | The cursor's pounce |
