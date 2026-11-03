@@ -32,10 +32,10 @@ const SOCIALS = [
     ),
   },
 ]
-// TODO: swap in the real portfolio links.
+// TODO: swap in Hesh's real portfolio link.
 const MAKERS = [
   { name: 'Hesh', href: 'https://hesh.example.com' },
-  { name: 'Su', href: 'https://su.example.com' },
+  { name: 'Su', href: 'https://saumya-kumarasinghe.netlify.app/' },
 ]
 const LINES = ['A lap for', 'every cat']
 const BASE = 300
