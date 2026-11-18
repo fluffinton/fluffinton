@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { Fluffinton } from './mascot'
 
 /**
  * Laser-pointer cursor: the red dot a cat would chase.
@@ -10,9 +11,9 @@ import { gsap, useGSAP } from '@/lib/gsap'
  *   A dot drawn by the page can only move when the page renders a frame, so it always trails the hand.
  * - The glow follows the pointer on the page. Fast moves leave a streak that fades in ~0.12s (full-screen canvas).
  * - The glow shimmers with laser speckle, redrawn ~14×/s like the film grain.
- * - Every press brings the Persian's paw down on the dot. Like a real laser, the dot stays on top of the paw.
+ * - Every press on a toy brings Fluffinton's paw down on the dot. Like a real laser, the dot stays on top of the paw.
  *
- * Opt elements in with data attributes — no wiring per component:
+ * Opt elements in with data attributes - no wiring per component:
  *   data-cursor="link"   glow swells and breathes
  *   data-cursor="magnet" same look as link; add data-magnetic so the element pulls toward the pointer
  *   data-cursor="text"   glow spreads wide and soft across the headline
@@ -21,7 +22,7 @@ import { gsap, useGSAP } from '@/lib/gsap'
  * Only runs for fine pointers without reduced motion; otherwise the native cursor stays.
  */
 
-/** Laser red as an RGB triplet for canvas drawing — the same value as --color-laser-red. */
+/** Laser red as an RGB triplet for canvas drawing - the same value as --color-laser-red. */
 const RED = '255, 45, 70'
 const HOT = '255, 196, 204' // the dot's hot ring and bright speckle grains
 const DOT = 24 // px box of the cursor image; the hotspot is its centre
@@ -78,6 +79,7 @@ export default function Cursor() {
   const trail = useRef<HTMLCanvasElement>(null)
   const label = useRef<HTMLSpanElement>(null)
   const paw = useRef<HTMLDivElement>(null)
+  const ripple = useRef<HTMLDivElement>(null)
 
   useGSAP(
     () => {
@@ -89,6 +91,7 @@ export default function Cursor() {
         const haloEl = halo.current!
         const labelEl = label.current!
         const pawEl = paw.current!
+        const rippleEl = ripple.current!
         const trailEl = trail.current!
         const tctx = trailEl.getContext('2d')
         const sctx = speckle.current!.getContext('2d')
@@ -101,7 +104,7 @@ export default function Cursor() {
         const setY = gsap.quickSetter(laserEl, 'y', 'px')
         setX(-200)
         setY(-200)
-        gsap.set(pawEl, { xPercent: -50, yPercent: -50, autoAlpha: 0 })
+        gsap.set([pawEl, rippleEl], { xPercent: -50, yPercent: -50, autoAlpha: 0 })
 
         /* ---- Streak: a tapered ribbon through the last ~0.12s of pointer positions ---- */
         let vw = 0
@@ -149,7 +152,10 @@ export default function Cursor() {
           const tail = pts[0]
           const head = pts[pts.length - 1]
           // Two passes: a wide soft glow, then the hot thin streak.
-          for (const [width, alpha] of [[16, 0.16], [5, 0.7]]) {
+          for (const [width, alpha] of [
+            [16, 0.16],
+            [5, 0.7],
+          ]) {
             const grad = tctx.createLinearGradient(tail.x, tail.y, head.x, head.y)
             grad.addColorStop(0, `rgba(${RED}, 0)`)
             grad.addColorStop(1, `rgba(${RED}, ${alpha})`)
@@ -240,12 +246,27 @@ export default function Cursor() {
           pts.length = 0 // no streak across the screen when the pointer comes back somewhere else
         }
 
-        /* ---- The pounce: a paw lands on the dot, and the dot ends up on top of it ---- */
+        /*
+         * Presses. On the toys (data-cursor="play": yarn, the cat, the suites strip) a paw pounces on the dot,
+         * and the dot ends up on top of it. Everywhere else the press is quiet: one faint ring of light.
+         */
         let swat: gsap.core.Timeline | undefined
         const onDown = (e: PointerEvent) => {
           if (e.pointerType === 'touch' || e.button !== 0) return
           const { clientX: x, clientY: y } = e
           swat?.kill()
+          const playful = (e.target as Element | null)?.closest('[data-cursor="play"]')
+          if (!playful) {
+            swat = gsap
+              .timeline()
+              .fromTo(
+                rippleEl,
+                { x, y, scale: 0.3, autoAlpha: 0.9 },
+                { scale: 1, autoAlpha: 0, duration: 0.55, ease: 'power2.out' },
+              )
+              .fromTo(haloEl, { scale: 1.2 }, { scale: 1, duration: 0.45, ease: 'silk' }, 0)
+            return
+          }
           swat = gsap
             .timeline()
             // The paw comes down toward the page: big at first, then it lands hard…
@@ -289,41 +310,15 @@ export default function Cursor() {
   return (
     <div ref={root} aria-hidden="true" className="cursor-root pointer-events-none fixed inset-0 z-[100]">
       <canvas ref={trail} className="absolute inset-0 size-full" />
-      <div ref={paw} className="laser-paw fixed left-0 top-0 w-14">
-        <Paw />
+      <div ref={ripple} className="laser-ripple fixed top-0 left-0" />
+      <div ref={paw} className="laser-paw fixed top-0 left-0 w-14">
+        <Fluffinton pose="paw" motion="off" />
       </div>
-      <div ref={laser} data-mode="default" className="laser fixed left-0 top-0">
+      <div ref={laser} data-mode="default" className="laser fixed top-0 left-0">
         <div ref={halo} className="laser-halo" />
         <canvas ref={speckle} width={SPECKLE * 2} height={SPECKLE * 2} className="laser-speckle" />
         <span ref={label} className="laser-tag" />
       </div>
     </div>
-  )
-}
-
-/** The Persian's front paw seen from above: four toes, a fluffy back and the house Midnight outline. */
-function Paw() {
-  const shapes = (
-    <>
-      <circle cx="15" cy="25" r="8" />
-      <circle cx="25" cy="18" r="9" />
-      <circle cx="39" cy="18" r="9" />
-      <circle cx="49" cy="25" r="8" />
-      <ellipse cx="32" cy="39" rx="20" ry="17" />
-    </>
-  )
-  return (
-    <svg viewBox="0 0 64 64" className="block h-auto w-full overflow-visible">
-      {/* Outline pass, then a fill pass on top, so only the outer edge of the toes + palm shows. */}
-      <g strokeWidth="3" style={{ fill: 'var(--cat-fill)', stroke: 'var(--cat-line)' }}>
-        {shapes}
-      </g>
-      <g style={{ fill: 'var(--cat-fill)' }}>{shapes}</g>
-      {/* Toe creases and side tufts */}
-      <g fill="none" strokeWidth="1.4" strokeLinecap="round" opacity="0.5" style={{ stroke: 'var(--cat-line)' }}>
-        <path d="M19.5 22Q21 26 22.5 29M32 14V23M44.5 22Q43 26 41.5 29" />
-        <path d="M13 42Q16 44 16 48M51 42Q48 44 48 48" />
-      </g>
-    </svg>
   )
 }

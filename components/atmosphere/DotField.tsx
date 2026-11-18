@@ -9,7 +9,7 @@ const RADIUS = 170 // cursor influence radius
 /**
  * A breathing field of fine dots behind the hero.
  * - Dots swell and fade in a slow diagonal wave (drawn on GSAP's ticker, so it shares Lenis' clock).
- * - Near the cursor they grow, turn Fluffinton Sky and part outward — like stroking fur.
+ * - Near the cursor they grow, turn Fluffinton Sky and part outward - like stroking fur.
  * - Pauses when off-screen; draws a single static frame under reduced motion.
  * Fills its positioned parent.
  */
@@ -60,7 +60,7 @@ export default function DotField({ className = '' }: { className?: string }) {
             const wave = Math.sin(t * 1.2 + x * 0.012 + y * 0.018) * 0.5 + 0.5
             const r = 0.9 + wave * 0.5 + k * 2.4
             const a = 0.06 + wave * 0.05 + k * 0.6
-            ctx.fillStyle = k > 0.02 ? `rgba(92,185,247,${a.toFixed(3)})` : `rgba(${base},${a.toFixed(3)})`
+            ctx.fillStyle = k > 0.02 ? `rgba(145,187,215,${a.toFixed(3)})` : `rgba(${base},${a.toFixed(3)})`
             ctx.beginPath()
             ctx.arc(x + ox, y + oy, r, 0, Math.PI * 2)
             ctx.fill()

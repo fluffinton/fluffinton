@@ -14,7 +14,7 @@ function ScrollTriggerSync() {
 
 /**
  * App-wide smooth scroll. Lenis is driven by GSAP's ticker (autoRaf off) so scroll,
- * ScrollTrigger and every tween share one clock — no double rAF, no jitter.
+ * ScrollTrigger and every tween share one clock - no double rAF, no jitter.
  * Reduced motion: smooth wheel is switched off and native scrolling takes over.
  */
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {

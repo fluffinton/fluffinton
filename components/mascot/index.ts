@@ -1,0 +1,5 @@
+export { default as Fluffinton, type FluffintonProps } from './Fluffinton'
+export { EXPRESSIONS, EXPRESSION_LIST, type Expression } from './expressions'
+export { FluffArt, FluffPaw } from './FluffArt'
+export { PEEK_EDGE, POSES, POSE_LIST, type Pose } from './poses'
+export type { MascotControls } from './useMascotLife'

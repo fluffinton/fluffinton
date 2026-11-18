@@ -23,17 +23,39 @@ const monthOf = (s: string) => {
   const d = fromIso(s)
   return d.getFullYear() * 12 + d.getMonth()
 }
-const short = (s: string) => fromIso(s).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
+const short = (s: string) =>
+  fromIso(s).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
 const nightsBetween = (a: string, b: string) => Math.round((fromIso(b).getTime() - fromIso(a).getTime()) / 86_400_000)
 
 const CalendarIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-primary-deep">
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="shrink-0 text-primary-deep"
+  >
     <path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4" />
   </svg>
 )
 
 const Chevron = ({ flip = false }: { flip?: boolean }) => (
-  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d={flip ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'} />
   </svg>
 )
@@ -194,7 +216,12 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, fieldClas
         if (lenis) lenis.scrollTo(window.scrollY + overflow, { duration: reduce ? 0 : 0.8 })
         else window.scrollBy({ top: overflow, behavior: reduce ? 'auto' : 'smooth' })
       }
-      if (!reduce) gsap.fromTo(el, { autoAlpha: 0, y: -8, scale: 0.98 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: 'fluff' })
+      if (!reduce)
+        gsap.fromTo(
+          el,
+          { autoAlpha: 0, y: -8, scale: 0.98 },
+          { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: 'fluff' },
+        )
     },
     { dependencies: [open], scope: wrap },
   )
@@ -205,7 +232,11 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, fieldClas
       const dir = slideDir.current
       slideDir.current = 0
       if (!open || !dir || reduce || !monthsRef.current) return
-      gsap.fromTo(monthsRef.current, { x: Math.sign(dir) * 24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.45, ease: 'silk' })
+      gsap.fromTo(
+        monthsRef.current,
+        { x: Math.sign(dir) * 24, autoAlpha: 0 },
+        { x: 0, autoAlpha: 1, duration: 0.45, ease: 'silk' },
+      )
     },
     { dependencies: [view], scope: wrap },
   )
@@ -243,7 +274,12 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, fieldClas
             return {
               iso,
               n,
-              label: date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+              label: date.toLocaleDateString('en-GB', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+              }),
               edge: iso === checkIn || iso === checkOut,
               isToday: iso === today,
               past: iso < today,
@@ -278,7 +314,9 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, fieldClas
 
   const field = (m: Mode, label: string, value: string) => (
     <div className="flex flex-col gap-2">
-      <label htmlFor={`${id}-${m}`} className="text-[14px] font-semibold">{label}</label>
+      <label htmlFor={`${id}-${m}`} className="text-[14px] font-semibold">
+        {label}
+      </label>
       <button
         ref={(el) => {
           triggers.current[m] = el
@@ -318,17 +356,27 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, fieldClas
           ref={pop}
           role="dialog"
           aria-label="Choose check-in and check-out dates"
-          className="absolute -inset-x-4 top-[calc(100%+12px)] origin-top rounded-[28px] border border-line bg-surface px-5 pb-4 pt-5 text-ink shadow-[var(--shadow-pop)]"
+          className="absolute -inset-x-4 top-[calc(100%+12px)] origin-top rounded-[28px] border border-line bg-surface px-5 pt-5 pb-4 text-ink shadow-[var(--shadow-pop)]"
         >
           <div className="mb-2 flex items-center justify-between gap-4">
-            <p className="flex items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.1em] text-muted">
-              <b className={step(mode === 'in', !!checkIn)}>Check-in</b>
-              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <p className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[12px] tracking-[0.1em] text-muted uppercase">
+              <b className={`whitespace-nowrap ${step(mode === 'in', !!checkIn)}`}>Check-in</b>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-              <b className={step(mode === 'out', !!checkOut)}>Check-out</b>
+              <b className={`whitespace-nowrap ${step(mode === 'out', !!checkOut)}`}>Check-out</b>
             </p>
-            <div className="flex gap-2">
+            <div className="flex shrink-0 gap-2">
               {[-1, 1].map((dir) => (
                 <button
                   key={dir}
@@ -344,15 +392,25 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, fieldClas
             </div>
           </div>
 
-          <div ref={monthsRef} className={`grid gap-7 ${count === 2 ? 'grid-cols-2' : 'grid-cols-1'}`} onMouseLeave={() => setHover('')} onKeyDown={onGridKey}>
+          <div
+            ref={monthsRef}
+            className={`grid gap-7 ${count === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}
+            onMouseLeave={() => setHover('')}
+            onKeyDown={onGridKey}
+          >
             {months.map((m) => (
               <div key={m.key} role="group" aria-label={m.label}>
-                <p className="mb-2 text-center font-display font-soft text-[22px] leading-[1.3] tracking-[-0.01em]">
-                  {m.name} <span className="italic text-muted">{m.year}</span>
+                <p className="mb-2 text-center font-display text-[22px] leading-[1.3] tracking-[-0.01em] font-soft">
+                  {m.name} <span className="text-muted italic">{m.year}</span>
                 </p>
                 <div aria-hidden="true" className="grid grid-cols-7">
                   {WEEK.map((w) => (
-                    <span key={w} className="py-1.5 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{w}</span>
+                    <span
+                      key={w}
+                      className="py-1.5 text-center font-mono text-[11px] tracking-[0.08em] text-muted uppercase"
+                    >
+                      {w}
+                    </span>
                   ))}
                 </div>
                 <div className="grid grid-cols-7">
@@ -384,7 +442,11 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, fieldClas
                         className={`relative z-[1] grid size-11 max-w-full place-items-center rounded-full text-[15px] tabular-nums transition-[background-color,color,box-shadow] duration-300 ease-silk disabled:cursor-not-allowed disabled:text-muted disabled:opacity-45 ${d.edge ? 'bg-primary font-semibold text-on-primary' : 'enabled:hover:shadow-[inset_0_0_0_1.5px_var(--ink)]'} ${d.isToday ? 'font-bold' : d.edge ? '' : 'font-medium'}`}
                       >
                         {d.n}
-                        {d.isToday && <Paw className={`absolute bottom-[3px] left-1/2 size-2.5 -translate-x-1/2 ${d.edge ? 'fill-on-primary' : 'fill-primary-deep'}`} />}
+                        {d.isToday && (
+                          <Paw
+                            className={`absolute bottom-[3px] left-1/2 size-2.5 -translate-x-1/2 ${d.edge ? 'fill-on-primary' : 'fill-primary-deep'}`}
+                          />
+                        )}
                       </button>
                     </div>
                   ))}
@@ -394,7 +456,9 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, fieldClas
           </div>
 
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-line pt-3">
-            <span aria-live="polite" className="font-mono text-mono">{summary}</span>
+            <span aria-live="polite" className="font-mono text-mono">
+              {summary}
+            </span>
             <div className="flex items-center gap-1">
               <button
                 type="button"

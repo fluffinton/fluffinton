@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next'
 import { DM_Mono, Fraunces, Instrument_Sans } from 'next/font/google'
+import LogoSprite from '@/components/LogoSprite'
+import MascotSprite from '@/components/mascot/MascotSprite'
 import SmoothScroll from '@/components/SmoothScroll'
 import './globals.css'
 
-/* Display serif — variable, with the SOFT (rounded serifs) and WONK axes the brand relies on. */
+/* Display serif - variable, with the SOFT (rounded serifs) and WONK axes the brand relies on. */
 const fraunces = Fraunces({
   subsets: ['latin'],
   style: ['normal', 'italic'],
@@ -12,14 +14,14 @@ const fraunces = Fraunces({
   display: 'swap',
 })
 
-/* UI + body sans — variable 400–700. */
+/* UI + body sans - variable 400–700. */
 const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
   variable: '--font-instrument-sans',
   display: 'swap',
 })
 
-/* Meta mono — indices, eyebrows, prices, code. */
+/* Meta mono - indices, eyebrows, prices, code. */
 const dmMono = DM_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
@@ -28,13 +30,13 @@ const dmMono = DM_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Fluffinton — Luxury cat boarding',
+  title: 'Fluffinton - Cat boarding',
   description: 'Sun-warmed suites, slow mornings and a care team that learns every whisker.',
 }
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: light)', color: '#f8faf5' },
     { media: '(prefers-color-scheme: dark)', color: '#0b1520' },
   ],
 }
@@ -57,7 +59,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body className="bg-canvas text-ink">
+      {/* Extensions like Grammarly add attributes to <body> before React loads; ignore that mismatch. */}
+      <body className="bg-canvas text-ink" suppressHydrationWarning>
+        <LogoSprite />
+        <MascotSprite />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

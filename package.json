@@ -2,12 +2,16 @@
   "name": "fluffinton",
   "version": "1.0.0",
   "private": true,
-  "description": "Fluffinton — luxury cat boarding. Phase 1: design system, global setup, custom cursor and hero.",
+  "description": "Fluffinton - Cat boarding. Phase 1: design system, global setup, custom cursor and hero.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -19,9 +23,15 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
+    "@types/google.maps": "^3.66.6",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.10",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.6.0"
   }

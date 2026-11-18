@@ -1,11 +1,13 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /*
- * Fluffinton design system — Tailwind v4 tokens.
+ * Fluffinton design system - Tailwind v4 tokens.
  * Layers:
- *   1. Raw palette (@theme)          — the ONLY place hex values live.
- *   2. Semantic tokens (:root / dark) — what components read; Night mode swaps these.
- *   3. Semantic utilities (@theme inline) — bg-canvas, text-ink, bg-primary, …
+ * 1. Raw palette (@theme) - the ONLY place hex values live. * 2. Semantic tokens (:root / dark) - what components read;
+ Night mode swaps these. * 3. Semantic utilities (@theme inline) - bg-canvas,
+ text-ink,
+ bg-primary,
+ …
  * Full rationale: DESIGN_SYSTEM.md
  */
 
@@ -16,39 +18,57 @@
 @theme {
   --color-*: initial;
 
-  --color-white: #ffffff;
+  /* Fur white - Casper's coat (was #ffffff) */
+  --color-fur: #f8faf5;
 
-  /* Mist — cool, sky-tinted neutrals (v1.1 replaced Cream: no warm tones anywhere) */
+  /* Mist - cool, sky-tinted neutrals */
   --color-mist-50: #f8fbfd;
   --color-mist-100: #f2f7fb; /* bands by day, the ink at night */
   --color-mist-200: #e6eef5;
   --color-mist-300: #d3dfea;
   --color-mist-400: #b7c7d6;
 
-  /* Illustration only — the Persian's right eye. Never UI. */
-  --color-persian-gold: #f2b33d;
-  /* Cursor only — the laser dot. A crimson-leaning red (no orange), so it sits beside Sky without warming the page. */
+  /* Illustration only - Casper's hazel eye (his right, the viewer's left). Never UI. */
+  --color-hazel: #94775f;
+  /* Cursor only - the laser dot. A crimson-leaning red (no orange). */
   --color-laser-red: #ff2d46;
 
-  --color-sky-50: #f0f8ff;
-  --color-sky-100: #ddf0fe;
-  --color-sky-200: #bce2fc;
-  --color-sky-300: #8fcffa; /* links at night */
-  --color-sky-400: #5cb9f7; /* Fluffinton Sky — primary */
-  --color-sky-500: #2f9de8;
-  --color-sky-600: #1f83cc;
-  --color-sky-700: #1a6aa6; /* Sky Deep — links by day */
-  --color-sky-800: #17507c;
-  --color-sky-900: #123a59;
+  /* Fluffinton the mascot - the approved model sheet's hex values (../mascot/round-2-sheet.html). Art only. */
+  --color-fluff-fur: #f8faf5;
+  --color-fluff-fur-shadow: #e1e0dc;
+  --color-fluff-cocoa: #38150e; /* outline + pupils */
+  --color-fluff-hazel: #94775f; /* his right eye: the viewer's left */
+  --color-fluff-sky: #91bbd7; /* his left eye: the viewer's right */
+  --color-fluff-nose: #d8aba7;
+  --color-fluff-mouth: #c7828e;
+  --color-fluff-ear: #ccaea4;
+  --color-fluff-hazel-dark: #6b5242;
+  --color-fluff-collar: #a6a9ad;
+
+  /* Sky - built around Casper's eye blue #91bbd7 (each step keeps the old ramp's lightness) */
+  --color-sky-50: #f4f8fb;
+  --color-sky-100: #e5eff6;
+  --color-sky-200: #ccdfec;
+  --color-sky-300: #a9cae0; /* links at night */
+  --color-sky-400: #91bbd7;
+  /* Fluffinton Sky - primary, Casper's eye */
+  --color-sky-500: #5c95bb;
+  --color-sky-600: #497ea2;
+  --color-sky-700: #3c6784;
+  /* Sky Deep - links by day */
+  --color-sky-800: #304f63;
+  --color-sky-900: #233948;
 
   --color-ink-300: #9fb0c2; /* muted at night */
   --color-ink-500: #4e5d6e; /* muted by day */
   --color-ink-600: #2a3d52;
   --color-ink-700: #1b2e40;
   --color-ink-800: #142434; /* night surface */
-  --color-ink-900: #0f2236; /* Midnight Ink — day text */
+  --color-ink-900: #0f2236;
+  /* Midnight Ink - day text */
   --color-ink-925: #0f1c2a;
-  --color-ink-950: #0b1520; /* Night — dark canvas */
+  --color-ink-950: #0b1520;
+  /* Night - dark canvas */
 
   /* Fonts come from next/font CSS variables set on <html> in app/layout.tsx */
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -83,14 +103,56 @@
   --text-mono: 0.8125rem;
   --text-mono--line-height: 1.4;
 
-  /* Easing — identical curves to the GSAP set in lib/gsap.ts */
+  /* Easing - identical curves to the GSAP set in lib/gsap.ts */
   --ease-fluff: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-silk: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-purr: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-pounce: cubic-bezier(0.34, 1.35, 0.64, 1);
   --ease-drift: cubic-bezier(0.37, 0, 0.63, 1);
   /* elastic.out(1, 0.45) sampled to 41 stops */
-  --ease-knead: linear(0, 0.21 2.5%, 0.458 5%, 0.703 7.5%, 0.913 10%, 1.073 12.5%, 1.177 15%, 1.228 17.5%, 1.235 20%, 1.21 22.5%, 1.166 25%, 1.114 27.5%, 1.062 30%, 1.018 32.5%, 0.985 35%, 0.963 37.5%, 0.952 40%, 0.951 42.5%, 0.956 45%, 0.965 47.5%, 0.976 50%, 0.987 52.5%, 0.996 55%, 1.003 57.5%, 1.008 60%, 1.01 62.5%, 1.01 65%, 1.009 67.5%, 1.007 70%, 1.005 72.5%, 1.003 75%, 1.001 77.5%, 0.999 80%, 0.998 82.5%, 0.998 85%, 0.998 87.5%, 0.998 90%, 0.998 92.5%, 0.999 95%, 0.999 97.5%, 1);
+  --ease-knead: linear(
+    0,
+    0.21 2.5%,
+    0.458 5%,
+    0.703 7.5%,
+    0.913 10%,
+    1.073 12.5%,
+    1.177 15%,
+    1.228 17.5%,
+    1.235 20%,
+    1.21 22.5%,
+    1.166 25%,
+    1.114 27.5%,
+    1.062 30%,
+    1.018 32.5%,
+    0.985 35%,
+    0.963 37.5%,
+    0.952 40%,
+    0.951 42.5%,
+    0.956 45%,
+    0.965 47.5%,
+    0.976 50%,
+    0.987 52.5%,
+    0.996 55%,
+    1.003 57.5%,
+    1.008 60%,
+    1.01 62.5%,
+    1.01 65%,
+    1.009 67.5%,
+    1.007 70%,
+    1.005 72.5%,
+    1.003 75%,
+    1.001 77.5%,
+    0.999 80%,
+    0.998 82.5%,
+    0.998 85%,
+    0.998 87.5%,
+    0.998 90%,
+    0.998 92.5%,
+    0.999 95%,
+    0.999 97.5%,
+    1
+  );
 
   --radius-card: 1.75rem;
   --radius-panel: 2.25rem;
@@ -98,107 +160,119 @@
   --animate-twinkle: twinkle 3.6s var(--ease-drift) infinite;
   --animate-blob: blob 16s var(--ease-drift) infinite;
   --animate-cue: cue 2.2s var(--ease-silk) infinite;
-  --animate-tail: tail 3.4s var(--ease-drift) infinite;
-  --animate-blink: blink 5.2s infinite;
-  --animate-zzz: zzz 3s var(--ease-drift) infinite;
-  --animate-heart: heart 1.3s var(--ease-fluff) forwards;
 
   @keyframes twinkle {
-    0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0deg); }
-    50% { opacity: 1; transform: scale(1) rotate(45deg); }
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.6) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1) rotate(45deg);
+    }
   }
   @keyframes blob {
-    0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg); }
-    50% { border-radius: 58% 42% 38% 62% / 55% 38% 62% 45%; transform: rotate(8deg); }
+    0%,
+    100% {
+      border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+      transform: rotate(0deg);
+    }
+    50% {
+      border-radius: 58% 42% 38% 62% / 55% 38% 62% 45%;
+      transform: rotate(8deg);
+    }
   }
   @keyframes cue {
-    0% { transform: translateY(0); opacity: 0; }
-    25% { opacity: 1; }
-    80%, 100% { transform: translateY(12px); opacity: 0; }
-  }
-  @keyframes tail {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-10deg); }
-  }
-  @keyframes blink {
-    0%, 93%, 100% { transform: scaleY(1); }
-    96% { transform: scaleY(0.08); }
-  }
-  @keyframes zzz {
-    0% { opacity: 0; transform: translate(0, 6px) scale(0.7); }
-    30% { opacity: 1; }
-    100% { opacity: 0; transform: translate(10px, -26px) scale(1.15); }
-  }
-  @keyframes heart {
-    0% { opacity: 0; transform: translateY(0) scale(0.4); }
-    25% { opacity: 1; }
-    100% { opacity: 0; transform: translateY(-72px) scale(1.1); }
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    80%,
+    100% {
+      transform: translateY(12px);
+      opacity: 0;
+    }
   }
 }
 
 /* ---------- 2. Semantic tokens ---------- */
 :root,
-[data-theme="light"] {
+[data-theme='light'] {
   color-scheme: light;
-  --canvas: var(--color-white);
+  --canvas: var(--color-fur);
   --canvas-alt: var(--color-mist-100);
-  --surface: var(--color-white);        /* cards carry a hairline border on white */
-  --ink: var(--color-ink-900);          /* 16.12:1 on canvas, 14.95:1 on mist */
-  --muted: var(--color-ink-500);        /* 6.74:1 (6.25:1 on mist) */
+  --surface: var(--color-fur); /* cards carry a hairline border on fur white */
+  --ink: var(--color-ink-900); /* 15.34:1 on canvas, 14.95:1 on mist */
+  --muted: var(--color-ink-500); /* 6.42:1 (6.25:1 on mist) */
   --line: rgb(15 34 54 / 0.14);
   --line-strong: rgb(15 34 54 / 0.3);
-  --primary: var(--color-sky-400);      /* fill only — never text on white (2.16:1) */
-  --on-primary: var(--color-ink-900);   /* 7.48:1 on primary */
-  --primary-deep: var(--color-sky-700); /* links, focus, italic accents — 5.74:1 */
+  --primary: var(--color-sky-400);
+  /* fill only - never text on fur white (1.94:1) */
+  --on-primary: var(--color-ink-900); /* 7.90:1 on primary */
+  --primary-deep: var(--color-sky-700);
+  /* links, focus, italic accents - 5.77:1 */
   --primary-soft: var(--color-sky-100);
   --yarn-line: var(--color-sky-600);
   --yarn-hi: var(--color-sky-100);
-  --yarn-alt: var(--color-white);
+  --yarn-alt: var(--color-fur);
   --cushion: var(--color-sky-100);
   --cushion-edge: var(--color-sky-200);
-  /* The odd-eyed white Persian */
-  --cat-fill: var(--color-white);
-  --cat-line: var(--color-ink-900);
-  --eye-blue: var(--color-sky-400);
-  --eye-gold: var(--color-persian-gold);
+  --treat: var(--color-hazel); /* the treats in the founders' portraits */
+  /* Fluffinton (components/mascot). Fur and eyes never change with the theme. */
+  --fluff-fur: var(--color-fluff-fur);
+  --fluff-fur-shadow: var(--color-fluff-fur-shadow);
+  --fluff-line: var(--color-fluff-cocoa);
+  --fluff-eye-hazel: var(--color-fluff-hazel);
+  --fluff-eye-sky: var(--color-fluff-sky);
+  --fluff-nose: var(--color-fluff-nose);
+  --fluff-mouth: var(--color-fluff-mouth);
+  --fluff-ear: var(--color-fluff-ear);
+  --fluff-note: var(--color-fluff-hazel-dark); /* zzz + "prrr" */
+  --fluff-collar: var(--color-fluff-collar);
+  --fluff-heart: var(--color-fluff-mouth);
   /* Atmosphere + illustration */
-  --art-line: var(--color-ink-900);     /* outlines in suite art and portraits */
-  --beam: var(--color-sky-100);         /* hero window light — pale sky by day */
-  --mote: var(--color-sky-400);         /* dust motes in the light */
-  --paw: var(--color-sky-300);          /* paw-print trails — Sky 300 so the cat's path reads clearly */
-  --paw-alt: var(--color-sky-300);      /* trails on Mist bands (kept separate for tuning) */
+  --art-line: var(--color-ink-900); /* outlines in suite art and portraits */
+  --beam: var(--color-sky-100);
+  /* hero window light - pale sky by day */
+  --mote: var(--color-sky-400); /* dust motes in the light */
+  --paw: var(--color-sky-300);
+  /* paw-print trails - Sky 300 so the cat's path reads clearly */
+  --paw-alt: var(--color-sky-300); /* trails on Mist bands (kept separate for tuning) */
   --footer: var(--color-ink-900);
   --on-footer: var(--color-mist-100);
   --shadow-soft: 0 30px 60px -36px rgb(15 34 54 / 0.45);
-  --shadow-pop: 0 32px 64px -28px rgb(15 34 54 / 0.32), 0 2px 6px rgb(15 34 54 / 0.05); /* floating panels (date picker) */
+  --shadow-pop:
+    0 32px 64px -28px rgb(15 34 54 / 0.32), 0 2px 6px rgb(15 34 54 / 0.05); /* floating panels (date picker) */
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   color-scheme: dark;
   --canvas: var(--color-ink-950);
   --canvas-alt: var(--color-ink-925);
   --surface: var(--color-ink-800);
-  --ink: var(--color-mist-100);         /* Mist becomes the ink — 17.05:1 */
-  --muted: var(--color-ink-300);        /* 8.28:1 */
+  --ink: var(--color-mist-100);
+  /* Mist becomes the ink - 17.05:1 */
+  --muted: var(--color-ink-300); /* 8.28:1 */
   --line: rgb(242 247 251 / 0.14);
   --line-strong: rgb(242 247 251 / 0.32);
-  --primary: var(--color-sky-400);      /* 8.52:1 on canvas */
-  --on-primary: var(--color-ink-950);   /* 8.52:1 */
-  --primary-deep: var(--color-sky-300); /* 10.92:1 */
-  --primary-soft: #15324a;
+  --primary: var(--color-sky-400); /* 9.01:1 on canvas */
+  --on-primary: var(--color-ink-950); /* 9.01:1 */
+  --primary-deep: var(--color-sky-300); /* 10.69:1 */
+  --primary-soft: #22323d;
   --yarn-line: var(--color-sky-800);
   --yarn-hi: var(--color-sky-200);
   --yarn-alt: var(--color-mist-200);
   --cushion: var(--color-ink-700);
   --cushion-edge: var(--color-ink-600);
-  --cat-fill: var(--color-mist-200);    /* moonlit coat */
-  --cat-line: var(--color-ink-900);
-  --eye-blue: var(--color-sky-400);
-  --eye-gold: var(--color-persian-gold);
-  --art-line: var(--color-mist-400);    /* light outlines read on dark surfaces */
-  --beam: #1c3f72;                      /* navy moonlight */
+  --fluff-note: var(--color-mist-400); /* the coat and its Cocoa outline stay as drawn */
+  --art-line: var(--color-mist-400); /* light outlines read on dark surfaces */
+  --beam: #314b5d; /* moonlight in Casper's blue */
   --mote: var(--color-sky-300);
-  --paw: var(--color-sky-800);          /* deep sky prints read on Night without glowing */
+  --paw: var(--color-sky-800); /* deep sky prints read on Night without glowing */
   --paw-alt: var(--color-sky-800);
   --footer: #070e16;
   --on-footer: var(--color-mist-100);
@@ -225,11 +299,15 @@
 
 /* Fraunces always runs with rounded serifs; italics add the WONK forms. */
 @utility font-soft {
-  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 0;
   font-optical-sizing: auto;
 }
 @utility font-wonk {
-  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
   font-optical-sizing: auto;
 }
 
@@ -255,7 +333,7 @@
 
 /* ---------- Buttons (UI elements board) ---------- */
 @layer components {
-  /* Sky pill, Midnight text (7.48:1). Hover: an ink fill rises from below, text turns white. */
+  /* Sky pill, Midnight text (7.90:1). Hover: an ink fill rises from below, text turns the page colour. */
   .btn-primary {
     position: relative;
     isolation: isolate;
@@ -274,7 +352,7 @@
     transition: color 0.45s var(--ease-silk);
   }
   .btn-primary::before {
-    content: "";
+    content: '';
     position: absolute;
     inset: -2px;
     z-index: -1;
@@ -283,11 +361,17 @@
     transform: translateY(102%);
     transition: transform 0.6s var(--ease-fluff);
   }
-  .btn-primary:hover { color: var(--canvas); }
-  .btn-primary:hover::before { transform: none; }
-  .btn-primary:active { scale: 0.96; }
+  .btn-primary:hover {
+    color: var(--canvas);
+  }
+  .btn-primary:hover::before {
+    transform: none;
+  }
+  .btn-primary:active {
+    scale: 0.96;
+  }
 
-  /* Outline pill — border firms up to ink on hover. */
+  /* Outline pill - border firms up to ink on hover. */
   .btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -299,9 +383,14 @@
     font-weight: 600;
     letter-spacing: 0.01em;
     white-space: nowrap;
-    transition: border-color 0.45s var(--ease-silk), background-color 0.45s var(--ease-silk);
+    transition:
+      border-color 0.45s var(--ease-silk),
+      background-color 0.45s var(--ease-silk);
   }
-  .btn-ghost:hover { border-color: var(--ink); background: var(--surface); }
+  .btn-ghost:hover {
+    border-color: var(--ink);
+    background: var(--surface);
+  }
 }
 
 /* Hidden until GSAP sets the intro's start state (only when JS is running). */
@@ -314,8 +403,12 @@ html.theme-fade,
 html.theme-fade *,
 html.theme-fade *::before,
 html.theme-fade *::after {
-  transition: background-color 0.9s var(--ease-purr), color 0.9s var(--ease-purr),
-    border-color 0.9s var(--ease-purr), fill 0.9s var(--ease-purr), stroke 0.9s var(--ease-purr) !important;
+  transition:
+    background-color 0.9s var(--ease-purr),
+    color 0.9s var(--ease-purr),
+    border-color 0.9s var(--ease-purr),
+    fill 0.9s var(--ease-purr),
+    stroke 0.9s var(--ease-purr) !important;
 }
 
 /* Circular Day/Night reveal: ThemeToggle animates ::view-transition-new(root). */
@@ -326,12 +419,21 @@ html.theme-fade *::after {
 }
 
 /* ---------- Laser-pointer cursor (components/Cursor.tsx) ---------- */
-.cursor-root { display: none; transition: opacity 0.35s var(--ease-silk); }
-html.has-cursor .cursor-root { display: block; }
+.cursor-root {
+  display: none;
+  transition: opacity 0.35s var(--ease-silk);
+}
+html.has-cursor .cursor-root {
+  display: block;
+}
 /* The dot itself is the native cursor image (set as --laser-cursor by Cursor.tsx), so it never lags the pointer. */
 html.has-cursor,
-html.has-cursor * { cursor: var(--laser-cursor, auto) !important; }
-html.cursor-hidden .cursor-root { opacity: 0; }
+html.has-cursor * {
+  cursor: var(--laser-cursor, auto) !important;
+}
+html.cursor-hidden .cursor-root {
+  opacity: 0;
+}
 
 /* Soft light spilling around the dot. */
 .laser-halo {
@@ -347,7 +449,9 @@ html.cursor-hidden .cursor-root { opacity: 0; }
     color-mix(in srgb, var(--color-laser-red) 9%, transparent) 42%,
     transparent 70%
   );
-  transition: scale 0.45s var(--ease-silk), opacity 0.45s var(--ease-silk);
+  transition:
+    scale 0.45s var(--ease-silk),
+    opacity 0.45s var(--ease-silk);
 }
 .laser-speckle {
   position: absolute;
@@ -357,16 +461,21 @@ html.cursor-hidden .cursor-root { opacity: 0; }
   height: 44px;
 }
 /* Links, buttons and toys: the glow swells and breathes. */
-.laser:is([data-mode="link"], [data-mode="magnet"], [data-mode="play"]) .laser-halo {
+.laser:is([data-mode='link'], [data-mode='magnet'], [data-mode='play']) .laser-halo {
   scale: 1.45;
   animation: laser-pulse 0.9s var(--ease-drift) infinite;
 }
 /* Over the headline the light spreads wide and faint, so the letters stay readable. */
-.laser[data-mode="text"] .laser-halo { scale: 2.8; opacity: 0.6; }
-@keyframes laser-pulse {
-  50% { scale: 1.8; }
+.laser[data-mode='text'] .laser-halo {
+  scale: 2.8;
+  opacity: 0.6;
 }
-/* "Bat!", "Pet", "Drag" — a Sky tag beside the dot. */
+@keyframes laser-pulse {
+  50% {
+    scale: 1.8;
+  }
+}
+/* "Bat!", "Pet", "Drag" - a Sky tag beside the dot. */
 .laser-tag {
   position: absolute;
   left: 14px;
@@ -376,7 +485,9 @@ html.cursor-hidden .cursor-root { opacity: 0; }
   background: var(--primary);
   color: var(--on-primary);
   /* A page-coloured ring keeps the tag's edge readable on Sky things like the yarn ball. */
-  box-shadow: 0 0 0 2px var(--canvas), 0 6px 14px -6px rgb(15 34 54 / 0.35);
+  box-shadow:
+    0 0 0 2px var(--canvas),
+    0 6px 14px -6px rgb(15 34 54 / 0.35);
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -384,29 +495,519 @@ html.cursor-hidden .cursor-root { opacity: 0; }
   opacity: 0;
   scale: 0.4;
   transform-origin: 0 0;
-  transition: opacity 0.25s var(--ease-silk), scale 0.6s var(--ease-pounce);
+  transition:
+    opacity 0.25s var(--ease-silk),
+    scale 0.6s var(--ease-pounce);
 }
-.laser[data-mode="play"] .laser-tag { opacity: 1; scale: 1; }
-/* The paw that lands on the dot when you press. GSAP drives it; it starts hidden. */
+.laser[data-mode='play'] .laser-tag {
+  opacity: 1;
+  scale: 1;
+}
+/* An ordinary press: one faint ring of laser light spreading from the dot. GSAP drives it. */
+.laser-ripple {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--color-laser-red) 75%, transparent);
+  visibility: hidden;
+}
+/* The paw that lands on the dot when you press a toy. GSAP drives it; it starts hidden. */
 .laser-paw {
   visibility: hidden;
   filter: drop-shadow(0 10px 12px rgb(15 34 54 / 0.2));
 }
 
-/* ---------- The cat sleeps at night ---------- */
-.cat-eyes-open { transform-box: fill-box; transform-origin: 50% 50%; transition: opacity 0.6s var(--ease-silk); }
-.cat-eyes-closed { opacity: 0; transition: opacity 0.6s var(--ease-silk); }
-.cat-tail { transform-box: fill-box; transform-origin: 0% 100%; }
-[data-theme="dark"] .cat-eyes-open { opacity: 0; }
-[data-theme="dark"] .cat-eyes-closed { opacity: 1; }
-/* An explicit asleep/awake (Rituals scenes) overrides the theme. */
-[data-asleep="true"] .cat-eyes-open { opacity: 0; }
-[data-asleep="true"] .cat-eyes-closed { opacity: 1; }
-[data-asleep="false"] .cat-eyes-open { opacity: 1; }
-[data-asleep="false"] .cat-eyes-closed { opacity: 0; }
+/* ---------- Fluffinton mascot rig (components/mascot) ----------
+ * Every movable part is a <g> whose transform-origin is its pivot.
+ * Only transform and opacity animate, except the tail: one path whose shape useMascotLife
+ * bends every frame (paint only, no layout). Random beats (blink, flick, listen, pet, ring)
+ * arrive as data attributes, and the head turn as CSS variables driven by springs,
+ * both set by useMascotLife on the client. Loops use unrelated periods and uneven
+ * keyframes so nothing visibly repeats in step.
+ */
+.fluff {
+  --fluff-sw: 2.6; /* outline, on the 300-unit head artboard */
+  --fluff-sw2: 1.6; /* details, inner fur */
+  --fluff-k: 1; /* stroke compensation inside scaled groups */
+  --fluff-ease: cubic-bezier(0.45, 0, 0.55, 1); /* sine in-out, per keyframe */
+  position: relative;
+  display: block;
+}
+/* Below 64px a heavier line. */
+.fluff[data-small] {
+  --fluff-sw: 5;
+  --fluff-sw2: 3;
+}
+.fluff-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fluff-svg g {
+  transform-box: view-box;
+}
+.fluff .ln {
+  stroke: var(--fluff-line);
+  stroke-width: calc(var(--fluff-sw) * var(--fluff-k));
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.fluff .ln-heavy {
+  stroke-width: calc(var(--fluff-sw) * 1.35 * var(--fluff-k));
+}
+.fluff .th {
+  fill: none;
+  stroke: var(--fluff-line);
+  stroke-width: calc(var(--fluff-sw2) * var(--fluff-k));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fluff .fluff-soft {
+  opacity: 0.55;
+}
+.fluff .lt {
+  stroke: var(--fluff-line);
+  stroke-width: calc(var(--fluff-sw2) * var(--fluff-k));
+  stroke-linejoin: round;
+}
+.fluff .ln-double {
+  stroke-width: calc(var(--fluff-sw) * 2 * var(--fluff-k));
+}
+
+/* Pettable: a real button with a visible focus ring. Buttons shrink to fit even as blocks: fill the box. */
+.fluff-pet {
+  width: 100%;
+  cursor: pointer;
+  border-radius: 28px;
+  -webkit-tap-highlight-color: transparent;
+}
+.fluff-pet:focus-visible {
+  outline: 2px solid var(--primary-deep);
+  outline-offset: 4px;
+}
+
+/* Breathing: the chest swells (a little wider, more taller); the head rides it. */
+.fluff-breath {
+  animation: fluff-breathe 4.3s var(--fluff-ease) infinite;
+}
+.fluff-breath-sleep {
+  animation: fluff-breathe-sleep 5.6s var(--fluff-ease) infinite;
+}
+/* The head never sits still: a slow, uneven drift on a long period. */
+.fluff-drift {
+  animation: fluff-drift 13.7s var(--fluff-ease) infinite;
+}
+.fluff[data-eyes='shut'] .fluff-drift {
+  animation-duration: 19s;
+}
+/* Head turn: springs in JS write the variables every frame, so no transition here. */
+.fluff-follow {
+  transform: rotate(var(--fluff-turn, 0deg));
+}
+.fluff-face {
+  transform: translate(var(--fluff-face-x, 0px), var(--fluff-face-y, 0px));
+}
+.fluff-tilt {
+  transition: transform 0.7s var(--ease-pounce);
+}
+
+/* Blink: a quick close, a slower open, about a pivot below the eye's centre. */
+.fluff[data-blink] .fluff-eye {
+  animation: fluff-blink 0.22s;
+}
+/* Open or shut eyes come from the expression; petting swaps them. */
+.fluff-eyes-open,
+.fluff-eyes-shut {
+  transition: opacity 0.3s var(--ease-silk);
+}
+.fluff[data-eyes='open'] .fluff-eyes-shut,
+.fluff[data-eyes='shut'] .fluff-eyes-open {
+  opacity: 0;
+}
+/* Pupils: they slide toward the pointer (springs in JS), and go wide while he hunts the laser. */
+.fluff-look {
+  transform: translate(var(--fluff-look-x, 0px), var(--fluff-look-y, 0px));
+}
+.fluff-pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s var(--ease-pounce);
+}
+.fluff[data-hunt] .fluff-pupil {
+  transform: scale(1.14);
+}
+
+/*
+ * Ears: the logo's own, cut from the skull along their base. Each layer shears about the ear's hinge,
+ * the line through its two junctions with the head (outer edge meets cheek, inner edge meets crown),
+ * so those points never move and the outline never breaks. --ear-skew leans it (outward for --s 1),
+ * --ear-squash flattens it toward the hinge. The hinges match EAR in MascotSprite.tsx.
+ */
+@property --ear-skew {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --ear-squash {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+.fluff-ear-l {
+  --ox: 60px;
+  --oy: 99px;
+  --sa: -33.4deg;
+  --s: 1;
+}
+.fluff-ear-r {
+  --ox: 240px;
+  --oy: 99px;
+  --sa: -144.8deg;
+  --s: -1;
+}
+.fluff-ear,
+.fluff-ear-listen,
+.fluff-ear-relax,
+.fluff-ear-pose {
+  transform-origin: 0 0;
+  transform: translate(var(--ox), var(--oy)) rotate(var(--sa)) skewX(var(--ear-skew)) scaleY(var(--ear-squash))
+    rotate(calc(var(--sa) * -1)) translate(calc(var(--ox) * -1), calc(var(--oy) * -1));
+}
+.fluff-ear-pose {
+  transition:
+    --ear-skew 0.7s var(--ease-pounce),
+    --ear-squash 0.7s var(--ease-pounce);
+}
+/* At rest the ears stay in the skull, drawn once; while one moves (data-ears, set by useMascotLife,
+   or an expression that holds them) the skull is cut and the ears drawn on their own. */
+.fluff-ears {
+  visibility: hidden;
+}
+.fluff:is([data-ears]) .fluff-ears,
+.fluff-head[data-ears] .fluff-ears {
+  visibility: visible;
+}
+.fluff:is([data-ears]) .fluff-skull,
+.fluff-head[data-ears] .fluff-skull {
+  clip-path: url(#fluff-clip-skull);
+}
+/* A twitch that overshoots and settles; a lean held while he listens. */
+.fluff[data-flick='l'] .fluff-ear-l,
+.fluff[data-flick='r'] .fluff-ear-r {
+  animation: fluff-flick 0.7s linear;
+}
+.fluff-ear-listen {
+  transition: --ear-skew 0.9s var(--ease-pounce);
+}
+.fluff[data-listen='l'] .fluff-ear-l .fluff-ear-listen,
+.fluff[data-listen='r'] .fluff-ear-r .fluff-ear-listen {
+  --ear-skew: calc(var(--s) * 10deg);
+}
+
+/* The collar bell swings when touched. */
+.fluff[data-ring] .fluff-bell {
+  animation: fluff-ring 0.95s linear;
+}
+
+/* Sleep: zzz drift up and sway, one after another. */
+.fluff-z {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: fluff-z 3.9s var(--fluff-ease) infinite;
+}
+.fluff-z:nth-child(2) {
+  animation-delay: 1.3s;
+}
+.fluff-z:nth-child(3) {
+  animation-delay: 2.6s;
+}
+.fluff-prrr {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  fill: var(--fluff-note);
+  font-family: var(--font-display);
+  font-style: italic;
+}
+.fluff-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+/* Petting: slow-blink (asleep: a sleepy stir), ears relax, a nuzzle (JS), hearts, "prrr". */
+.fluff[data-pet][data-eyes='open'] .fluff-eyes-open {
+  animation: fluff-slow-blink 1.9s var(--ease-silk);
+}
+.fluff[data-pet][data-eyes='open'] .fluff-eyes-shut {
+  animation: fluff-fade-in 1.9s var(--ease-silk);
+}
+.fluff[data-pet][data-eyes='shut'] .fluff-eyes-open {
+  animation: fluff-fade-in 1.9s var(--ease-silk);
+}
+.fluff[data-pet][data-eyes='shut'] .fluff-eyes-shut {
+  animation: fluff-fade-out 1.9s var(--ease-silk);
+}
+.fluff[data-pet] .fluff-ear-relax {
+  animation: fluff-relax 1.9s var(--fluff-ease);
+}
+.fluff[data-pet] .fluff-purr {
+  animation: fluff-snuggle 1.9s var(--fluff-ease);
+}
+.fluff[data-pet] .fluff-prrr {
+  animation: fluff-prrr 1.9s var(--ease-fluff) 0.2s backwards;
+}
+.fluff[data-pet] .fluff-heart {
+  animation: fluff-heart 1.6s var(--ease-silk) backwards;
+}
+.fluff[data-pet] .fluff-heart-2 .fluff-heart {
+  animation-delay: 0.25s;
+}
+.fluff[data-pet] .fluff-heart-3 .fluff-heart {
+  animation-delay: 0.5s;
+}
+
+/* Off-screen: freeze. Reduced motion: a static pose; the blink and the pet snap. Off: still. */
+.fluff[data-paused] * {
+  animation-play-state: paused !important;
+}
+.fluff:is([data-motion='reduced'], [data-motion='off']) * {
+  animation: none !important;
+  transition: none !important;
+}
+.fluff[data-motion='reduced'][data-blink] .fluff-eye {
+  transform: scaleY(0.08);
+}
+.fluff[data-motion='reduced'][data-pet][data-eyes='open'] .fluff-eyes-open,
+.fluff[data-motion='reduced'][data-pet][data-eyes='shut'] .fluff-eyes-shut {
+  opacity: 0;
+}
+.fluff[data-motion='reduced'][data-pet][data-eyes='open'] .fluff-eyes-shut,
+.fluff[data-motion='reduced'][data-pet][data-eyes='shut'] .fluff-eyes-open,
+.fluff[data-motion='reduced'][data-pet] .fluff-prrr {
+  opacity: 1;
+}
+
+@keyframes fluff-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  42% {
+    transform: scale(1.007, 1.02);
+  }
+  58% {
+    transform: scale(1.006, 1.018);
+  }
+}
+@keyframes fluff-breathe-sleep {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  45% {
+    transform: scale(1.016, 1.032);
+  }
+  60% {
+    transform: scale(1.014, 1.028);
+  }
+}
+@keyframes fluff-drift {
+  0%,
+  100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  17% {
+    transform: rotate(1.6deg) translate(0.6px, -0.5px);
+  }
+  38% {
+    transform: rotate(-0.7deg) translate(-0.3px, 0.4px);
+  }
+  61% {
+    transform: rotate(1.1deg) translate(0.4px, -0.8px);
+  }
+  83% {
+    transform: rotate(-1.4deg) translate(-0.6px, 0.1px);
+  }
+}
+@keyframes fluff-blink {
+  0% {
+    transform: scaleY(1);
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 1);
+  }
+  38%,
+  52% {
+    transform: scaleY(0.08);
+    animation-timing-function: cubic-bezier(0, 0, 0.3, 1);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes fluff-slow-blink {
+  0% {
+    opacity: 1;
+    transform: scaleY(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  16% {
+    opacity: 1;
+    transform: scaleY(0.12);
+  }
+  20%,
+  72% {
+    opacity: 0;
+    transform: scaleY(0.12);
+  }
+  76% {
+    opacity: 1;
+    transform: scaleY(0.25);
+    animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+@keyframes fluff-flick {
+  0%,
+  100% {
+    --ear-skew: 0deg;
+    animation-timing-function: cubic-bezier(0.2, 0, 0.4, 1);
+  }
+  9% {
+    --ear-skew: calc(var(--s) * 16deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  22% {
+    --ear-skew: calc(var(--s) * -4deg);
+  }
+  33% {
+    --ear-skew: calc(var(--s) * 9deg);
+  }
+  52% {
+    --ear-skew: calc(var(--s) * -1.5deg);
+    animation-timing-function: var(--fluff-ease);
+  }
+}
+@keyframes fluff-relax {
+  0%,
+  100% {
+    --ear-skew: 0deg;
+    --ear-squash: 1;
+  }
+  22%,
+  72% {
+    --ear-skew: calc(var(--s) * 10deg);
+    --ear-squash: 0.92;
+  }
+}
+@keyframes fluff-snuggle {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.012, 0.985);
+  }
+  65% {
+    transform: scale(1.006, 0.992);
+  }
+}
+@keyframes fluff-ring {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(-22deg);
+  }
+  28% {
+    transform: rotate(16deg);
+  }
+  46% {
+    transform: rotate(-9deg);
+  }
+  64% {
+    transform: rotate(5deg);
+  }
+  82% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes fluff-fade-out {
+  18%,
+  70% {
+    opacity: 0;
+  }
+}
+@keyframes fluff-fade-in {
+  18%,
+  70% {
+    opacity: 1;
+  }
+}
+@keyframes fluff-prrr {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) scale(0.7);
+  }
+  22%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -18px) scale(1);
+  }
+}
+@keyframes fluff-heart {
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-2px, 0) scale(1.08);
+  }
+  45% {
+    transform: translate(3px, -9px) scale(1) rotate(8deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-3px, -18px) scale(0.95) rotate(-6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(1px, -28px) scale(0.85) rotate(4deg);
+  }
+}
+@keyframes fluff-z {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) scale(0.6) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(7px, -10px) scale(0.9) rotate(-8deg);
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(3px, -26px) scale(1.1) rotate(6deg);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

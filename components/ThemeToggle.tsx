@@ -24,6 +24,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
   const [theme, setTheme] = useState<Theme | null>(null)
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the theme is only known on the client, after hydration
     setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
   }, [])
 
@@ -32,7 +33,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next)
     } catch {
-      /* private mode — the choice simply isn't remembered */
+      /* private mode - the choice simply isn't remembered */
     }
     setTheme(next)
   }
@@ -83,7 +84,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
           height="18"
           viewBox="0 0 24 24"
           aria-hidden="true"
-          className="absolute transition-[opacity,transform] duration-700 ease-pounce dark:rotate-90 dark:scale-[0.4] dark:opacity-0"
+          className="absolute transition-[opacity,transform] duration-700 ease-pounce dark:scale-[0.4] dark:rotate-90 dark:opacity-0"
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
@@ -98,7 +99,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
           height="18"
           viewBox="0 0 24 24"
           aria-hidden="true"
-          className="absolute -rotate-[70deg] scale-[0.4] opacity-0 transition-[opacity,transform] duration-700 ease-pounce dark:rotate-0 dark:scale-100 dark:opacity-100"
+          className="absolute scale-[0.4] -rotate-[70deg] opacity-0 transition-[opacity,transform] duration-700 ease-pounce dark:scale-100 dark:rotate-0 dark:opacity-100"
           fill="currentColor"
         >
           <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z" />
