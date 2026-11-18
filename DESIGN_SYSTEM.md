@@ -1,6 +1,6 @@
 # Fluffinton Design System - v1.8
 
-Cat boarding. Playful, sophisticated, soft to the touch.
+Cat boarding for every cat. Playful, friendly, soft to the touch.
 Live, interactive spec: [Fluffinton - Phase 1 canvas](https://claude.ai/artifact/PaCSK2fFJoT7icShVnTZtg) (boards 01–04 + hero prototype).
 Code source of truth: `app/globals.css` (tokens) and `lib/gsap.ts` (motion).
 

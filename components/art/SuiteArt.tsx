@@ -136,7 +136,7 @@ export function ReadingNookArt() {
   )
 }
 
-export function PenthousePerchArt() {
+export function LookoutArt() {
   return (
     <svg {...svgProps}>
       <rect

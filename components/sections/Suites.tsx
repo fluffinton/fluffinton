@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import { Draggable, gsap, STAGGER, useGSAP } from '@/lib/gsap'
 import Clouds from '@/components/atmosphere/Clouds'
 import PawTrail, { type PawSegment } from '@/components/atmosphere/PawTrail'
-import { CloudLoftArt, PenthousePerchArt, ReadingNookArt, WindowSeatArt } from '@/components/art/SuiteArt'
+import { CloudLoftArt, LookoutArt, ReadingNookArt, WindowSeatArt } from '@/components/art/SuiteArt'
 import SectionHeading, { Em } from './SectionHeading'
 
 /**
@@ -56,11 +56,11 @@ const SUITES = [
     Art: ReadingNookArt,
   },
   {
-    slug: 'penthouse-perch',
-    name: 'The Penthouse Perch',
+    slug: 'lookout',
+    name: 'The Lookout',
     line: 'The tallest perch, for cats who like to supervise.',
     tag: 'Lofty',
-    Art: PenthousePerchArt,
+    Art: LookoutArt,
   },
 ]
 

@@ -2,6 +2,11 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.11.1 — 2026-11-10 · A cat hotel for every cat
+
+### Changed
+- **No luxury framing:** Fluffinton is an everyday cat hotel that every cat can enjoy, not a luxury one. The suite "The Penthouse Perch" is now "The Lookout" (`LookoutArt`, slug `lookout`), in the Suites rail and the Visit form's suite list. The design system's brand line no longer says "sophisticated".
+
 ## 1.11.0 — 2026-11-02 · New logo: Casper
 
 ### Changed

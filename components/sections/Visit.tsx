@@ -59,7 +59,7 @@ const CONTACT: { term: string; lines: [string, string?][] }[] = [
   },
 ]
 
-const SUITE_OPTIONS = ['The Window Seat', 'The Cloud Loft', 'The Reading Nook', 'The Penthouse Perch']
+const SUITE_OPTIONS = ['The Window Seat', 'The Cloud Loft', 'The Reading Nook', 'The Lookout']
 
 const field =
   'h-[52px] w-full rounded-2xl border-[1.5px] border-line-strong bg-surface px-[18px] text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-500 ease-silk placeholder:text-muted hover:border-ink focus:border-primary-deep focus:shadow-[0_0_0_4px_var(--primary-soft)]'
