@@ -1,14 +1,24 @@
 /**
- * Quiet cat sounds for "A day at Fluffinton", synthesised with Web Audio - no audio files.
- * Also `meow()`: a one-off meow when the cat is petted.
+ * Quiet cat sounds for "A day at Fluffinton". The purr and both meows are recordings of our own cat
+ * (public/sounds/); the bowl, the bell, the chirp and the lullaby are synthesised with Web Audio.
+ * Also `meow()`: a one-off meow when the cat is petted (a sleepy one when he is asleep).
  * Off until the visitor turns it on (browsers block sound before a click anyway).
- *   Morning    a sleepy mew and a bowl clink, now and then
- *   Midday     the yarn toy's little bell, a playful chirp
- *   Afternoon  a slow purr
- *   Evening    a softer purr under a music-box lullaby
+ *   Morning    a meow and a bowl clink, now and then
+ *   Midday     the yarn toy's little bell, a playful chirp, the odd meow
+ *   Afternoon  a slow purr, and a sleepy meow now and then
+ *   Evening    a softer purr under a music-box lullaby, and a sleepy meow now and then
  */
 
 const VOLUME = 0.2 // master level: soft background, never loud
+const PURR_FADE = 0.8 // seconds each pass of the purr overlaps the next, so the loop has no seam
+
+/** The recordings, and how loud each plays (the sleepy meow is recorded louder than the meow). */
+const CLIPS = {
+  purr: { url: '/sounds/purr.mp3', gain: 1 },
+  meow: { url: '/sounds/meow.mp3', gain: 1 },
+  sleepy: { url: '/sounds/meow-sleepy.mp3', gain: 0.7 },
+} as const
+type Clip = keyof typeof CLIPS
 
 export type CatSounds = {
   /** Crossfades to that moment's sounds (0 morning … 3 evening). */
@@ -18,37 +28,39 @@ export type CatSounds = {
   close: () => void
 }
 
-/** A soft "mew": the pitch rises then falls while a resonant filter opens and closes like a mouth. */
-function mewVoice(ctx: AudioContext, out: AudioNode) {
-  const at = ctx.currentTime
-  const len = 0.7 + Math.random() * 0.3
-  const p = 0.9 + Math.random() * 0.25
-  const o = ctx.createOscillator()
-  o.type = 'sawtooth'
-  o.frequency.setValueAtTime(470 * p, at)
-  o.frequency.linearRampToValueAtTime(700 * p, at + len * 0.35)
-  o.frequency.exponentialRampToValueAtTime(390 * p, at + len)
-  const vib = ctx.createOscillator()
-  vib.frequency.value = 6
-  const vibDepth = ctx.createGain()
-  vibDepth.gain.value = 8
-  vib.connect(vibDepth).connect(o.frequency)
-  const mouth = ctx.createBiquadFilter()
-  mouth.type = 'lowpass'
-  mouth.Q.value = 7
-  mouth.frequency.setValueAtTime(450, at)
-  mouth.frequency.linearRampToValueAtTime(2400, at + len * 0.3)
-  mouth.frequency.linearRampToValueAtTime(800, at + len)
-  const g = ctx.createGain()
-  g.gain.setValueAtTime(0.0001, at)
-  g.gain.exponentialRampToValueAtTime(0.28, at + 0.09)
-  g.gain.setValueAtTime(0.28, at + len * 0.6)
-  g.gain.exponentialRampToValueAtTime(0.0001, at + len)
-  o.connect(mouth).connect(g).connect(out)
-  for (const n of [o, vib]) {
-    n.start(at)
-    n.stop(at + len + 0.05)
+// Each file is downloaded once per page, then decoded once per audio context.
+const files = new Map<Clip, Promise<ArrayBuffer>>()
+const decoded = new WeakMap<BaseAudioContext, Map<Clip, Promise<AudioBuffer | null>>>()
+
+function loadClip(ctx: BaseAudioContext, name: Clip) {
+  let mine = decoded.get(ctx)
+  if (!mine) decoded.set(ctx, (mine = new Map()))
+  let buf = mine.get(name)
+  if (!buf) {
+    let file = files.get(name)
+    if (!file) {
+      file = fetch(CLIPS[name].url).then((r) => r.arrayBuffer())
+      files.set(name, file)
+    }
+    // decodeAudioData takes ownership of the bytes it is given, so each context decodes a copy.
+    buf = file.then((b) => ctx.decodeAudioData(b.slice(0))).catch(() => null)
+    mine.set(name, buf)
   }
+  return buf
+}
+
+/** Plays a recording once, at `level` times its own gain. Returns the source once it starts. */
+async function playClip(ctx: BaseAudioContext, out: AudioNode, name: Clip, level = 1) {
+  const buf = await loadClip(ctx, name)
+  if (!buf) return null
+  const src = ctx.createBufferSource()
+  src.buffer = buf
+  const g = ctx.createGain()
+  g.gain.value = CLIPS[name].gain * level
+  src.connect(g).connect(out)
+  src.onended = () => g.disconnect()
+  src.start()
+  return src
 }
 
 const getAC = () =>
@@ -56,12 +68,14 @@ const getAC = () =>
 
 let petCtx: AudioContext | null = null
 let petOut: GainNode | null = null
+let lastMeow: AudioBufferSourceNode | null = null
 
 /**
- * One meow, for petting the cat (hero "Pet", footer nose boop). Call it inside the click handler
- * so the browser lets sound start. Independent of the Rituals sound switch: petting is a direct ask.
+ * One meow, for petting the cat (hero "Pet", footer nose boop): `'sleepy'` when he is asleep
+ * (night mode). Call it inside the click handler so the browser lets sound start. Independent of
+ * the Rituals sound switch: petting is a direct ask. A new pet cuts off a meow still playing.
  */
-export function meow() {
+export function meow(kind: 'awake' | 'sleepy' = 'awake') {
   const AC = getAC()
   if (!AC) return
   if (!petCtx) {
@@ -71,7 +85,11 @@ export function meow() {
     petOut.connect(petCtx.destination)
   }
   void petCtx.resume()
-  mewVoice(petCtx, petOut!)
+  void playClip(petCtx, petOut!, kind === 'sleepy' ? 'sleepy' : 'meow').then((src) => {
+    if (!src) return
+    lastMeow?.stop()
+    lastMeow = src
+  })
 }
 
 export function createCatSounds(): CatSounds | null {
@@ -82,11 +100,6 @@ export function createCatSounds(): CatSounds | null {
   const master = ctx.createGain()
   master.gain.value = 0
   master.connect(ctx.destination)
-
-  // One second of white noise, looped, is the raw material of every purr.
-  const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate)
-  const samples = noise.getChannelData(0)
-  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
 
   let audible = false
   let bus: GainNode | null = null
@@ -108,7 +121,8 @@ export function createCatSounds(): CatSounds | null {
     o.stop(at + decay + 0.05)
   }
 
-  const mew = (out: AudioNode) => mewVoice(ctx, out)
+  const mew = (out: AudioNode) => void playClip(ctx, out, 'meow', 0.6)
+  const sleepyMew = (out: AudioNode) => void playClip(ctx, out, 'sleepy', 0.45)
 
   /** The breakfast bowl: a light ceramic clink. */
   const clink = (out: AudioNode) => {
@@ -153,36 +167,54 @@ export function createCatSounds(): CatSounds | null {
     }
   }
 
-  /** A purr: low noise pulsed ~24×/s, swelling and easing with each slow breath. Returns its stop. */
-  const purr = (out: AudioNode, level: number, rate = 24) => {
-    const src = ctx.createBufferSource()
-    src.buffer = noise
-    src.loop = true
-    const low = ctx.createBiquadFilter()
-    low.type = 'lowpass'
-    low.frequency.value = 340
-    const chest = ctx.createBiquadFilter()
-    chest.type = 'peaking'
-    chest.frequency.value = 110
-    chest.gain.value = 9
-    const pulse = ctx.createGain()
-    pulse.gain.value = 0.5
-    const pulseLfo = ctx.createOscillator()
-    pulseLfo.frequency.value = rate
-    const pulseDepth = ctx.createGain()
-    pulseDepth.gain.value = 0.5
-    pulseLfo.connect(pulseDepth).connect(pulse.gain)
-    const breath = ctx.createGain()
-    breath.gain.value = level * 0.65
-    const breathLfo = ctx.createOscillator()
-    breathLfo.frequency.value = 0.38 // one breath ≈ 2.6s
-    const breathDepth = ctx.createGain()
-    breathDepth.gain.value = level * 0.35
-    breathLfo.connect(breathDepth).connect(breath.gain)
-    src.connect(low).connect(chest).connect(pulse).connect(breath).connect(out)
-    const nodes = [src, pulseLfo, breathLfo]
-    nodes.forEach((n) => n.start())
-    return () => nodes.forEach((n) => n.stop())
+  /**
+   * The cat's purr: the recording on repeat. Each pass fades in over the end of the one before,
+   * so the 5-second clip loops without a click. Returns its stop.
+   */
+  const purr = (out: AudioNode, level: number) => {
+    const g = ctx.createGain()
+    g.gain.value = CLIPS.purr.gain * level
+    g.connect(out)
+    let stopped = false
+    let timer = 0
+    const live = new Set<AudioBufferSourceNode>()
+
+    const pass = (buf: AudioBuffer, at: number) => {
+      at = Math.max(at, now())
+      const end = at + buf.duration
+      const src = ctx.createBufferSource()
+      src.buffer = buf
+      const fade = ctx.createGain()
+      fade.gain.setValueAtTime(0, at)
+      fade.gain.linearRampToValueAtTime(1, at + PURR_FADE)
+      fade.gain.setValueAtTime(1, end - PURR_FADE)
+      fade.gain.linearRampToValueAtTime(0, end)
+      src.connect(fade).connect(g)
+      src.onended = () => {
+        live.delete(src)
+        fade.disconnect()
+      }
+      src.start(at)
+      src.stop(end)
+      live.add(src)
+      queue(buf, end - PURR_FADE)
+    }
+    // Starts the next pass about a second before it is due. While the context is suspended its
+    // clock stands still, so this just waits rather than piling passes up.
+    const queue = (buf: AudioBuffer, at: number) => {
+      if (stopped) return
+      const wait = at - now() - 1
+      if (wait > 0) timer = window.setTimeout(() => queue(buf, at), wait * 1000)
+      else pass(buf, at)
+    }
+
+    void loadClip(ctx, 'purr').then((buf) => buf && queue(buf, now() + 0.05))
+    return () => {
+      stopped = true
+      clearTimeout(timer)
+      live.forEach((src) => src.stop())
+      window.setTimeout(() => g.disconnect(), 100)
+    }
   }
 
   /** A slow music-box phrase in C major pentatonic. */
@@ -240,9 +272,11 @@ export function createCatSounds(): CatSounds | null {
       every(4, 7, () => (Math.random() < 0.5 ? bell(out) : Math.random() < 0.75 ? chirp(out) : mew(out)), 4)
     } else if (i === 2) {
       stops.push(purr(out, 0.9))
+      every(12, 20, () => sleepyMew(out), 6)
     } else {
-      stops.push(purr(out, 0.5, 22))
+      stops.push(purr(out, 0.5))
       every(7, 9, () => lullaby(out), 1.2)
+      every(14, 22, () => sleepyMew(out), 9)
     }
   }
 

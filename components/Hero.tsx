@@ -310,8 +310,10 @@ export default function Hero() {
       .to(el, { x: 0, y: 0, rotation: 0, duration: 1.3, ease: 'knead' })
   })
 
-  /** Petting him: he does his own thing (slow blink, a nuzzle, hearts, "prrr"); the hero adds the meow. */
+  /** Petting him: he does his own thing (slow blink, a nuzzle, hearts, "prrr"); the hero adds the meow
+   * (a sleepy one at night, when he is curled up asleep). */
   const pet = () => meow()
+  const petSleeping = () => meow('sleepy')
 
   return (
     <section
@@ -441,7 +443,7 @@ export default function Hero() {
               />
             </div>
             <div className="hidden w-[84%] dark:block">
-              <Fluffinton pose="loaf" onPet={pet} data-cursor="play" data-cursor-label="Pet" />
+              <Fluffinton pose="loaf" onPet={petSleeping} data-cursor="play" data-cursor-label="Pet" />
             </div>
             <Cushion />
           </div>

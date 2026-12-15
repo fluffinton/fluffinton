@@ -2,6 +2,15 @@
 
 All notable changes to Fluffinton. One entry per phase/iteration.
 
+## 1.11.2 — 2026-12-11 · Our cat's own purr
+
+### Changed
+- **Purr:** the Afternoon and Evening moments in "A day at Fluffinton" now play a 5-second recording of our own cat (`public/sounds/purr.mp3`, cut from 0:02 to 0:07 of the original) in place of the synthesised purr. Each pass fades into the next over 0.8 s, so the loop has no seam. - **Meows:** petting the cat (hero, footer) and the Morning and Midday moments play a recording of our own cat (`public/sounds/meow.mp3`, 0.8 s) in place of the synthesised mew. A new pet cuts off a meow still playing.
+
+### Added
+- **Sleepy meow:** when the cat is asleep he gives a sleepy meow (`public/sounds/meow-sleepy.mp3`, 1.95 s): when petted in night mode (hero and footer), and now and then under the purr in Afternoon and Evening.
+- The recordings had 0.13 to 0.14 s of room noise trimmed from the start (and the meow's quiet tail), are mixed to mono and fade in and out over a few milliseconds. The bowl, bell, chirp and lullaby stay synthesised.
+
 ## 1.11.1 — 2026-11-10 · A cat hotel for every cat
 
 ### Changed

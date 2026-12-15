@@ -160,8 +160,9 @@ export default function Footer() {
     { scope: root },
   )
 
-  /** Petting him: his own reaction (slow blink, hearts, "prrr"), plus a meow. */
+  /** Petting him: his own reaction (slow blink, hearts, "prrr"), plus a meow (a sleepy one at night, when he dozes). */
   const pet = () => meow()
+  const petSleeping = () => meow('sleepy')
 
   const toTop = () => (lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: 'smooth' }))
 
@@ -236,7 +237,7 @@ export default function Footer() {
                 pose="peek"
                 expression="content"
                 ledge={false}
-                onPet={pet}
+                onPet={petSleeping}
                 data-cursor="play"
                 data-cursor-label="Boop"
               />
